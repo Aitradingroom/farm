@@ -87,7 +87,7 @@ header .sub{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:
 .console{flex:none;order:1;grid-template-columns:minmax(120px,190px) auto auto auto;padding:6px 12px 8px;gap:4px 12px}
 [dir="rtl"] .console{order:-1}
 .cb.play{width:34px;height:34px}.cb{width:28px;height:28px}.vol input{width:64px}
-@media (max-width:760px){.stage{overflow-x:auto;-webkit-overflow-scrolling:touch}.stage svg{min-width:860px}header{flex-wrap:wrap}.console{order:-1!important;width:100%;grid-template-columns:1fr auto auto}.vol{display:none}.opts{border:0;padding:0}header .sub{white-space:normal}}
+@media (max-width:760px){.stage{overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}.stage svg{min-width:900px;width:900px}.stage .legend{position:sticky;left:0;right:0;width:calc(100vw - 34px);box-sizing:border-box}header{flex-wrap:wrap}.console{order:-1!important;width:100%;grid-template-columns:1fr auto auto}.vol{display:none}.opts{border:0;padding:0}header .sub{white-space:normal}}
 </style>
 <div class="wrap">
 <header>
@@ -265,6 +265,7 @@ function plant(id,user){timers.forEach(clearTimeout);timers=[];S.seed=id;sv.inne
     },700+n*STEP)));
   if(user&&alive.length)timers.push(setTimeout(()=>[2,4,6].forEach((q,i)=>tone(SCALE[q],2.6,0.022,'',i*0.35)),700+order.length*STEP+500));
   document.getElementById('ttl').innerHTML=`<span class="badge" style="background:${col(s.grade)};display:inline-grid;vertical-align:middle;margin-inline-end:8px">${s.grade}</span>${S.lang==='fa'?s.fa:s.en}`;
+  {const st=sv.parentElement,ex=st.scrollWidth-st.clientWidth;if(ex>4){st.scrollLeft=0;const z=st.scrollLeft;st.scrollLeft=1;const ltr=st.scrollLeft>0||getComputedStyle(st).direction!=='rtl';st.scrollLeft=z;st.scrollLeft=(ltr?1:-1)*ex/2}}
   demo(s,user);
   const rows=r.filter(c=>c.grade<'E').sort((a,b)=>G.indexOf(a.grade)-G.indexOf(b.grade)||b.pf-a.pf);
   document.getElementById('tb').innerHTML=rows.length?head(false)+rows.map(d=>line(d,false)).join(''):`<tr><td style="border:0;color:var(--mute)">${l.none}</td></tr>`}
