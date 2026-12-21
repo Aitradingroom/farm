@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>AI Trading Room Lab · honest strategy tests</title>
 <meta name="description" content="Hundreds of trading ideas tested honestly on 35 markets and about 7 years of data. See which ones failed, and why.">
-<meta name="theme-color" content="#0a0e14">
+<meta name="theme-color" content="#05070b">
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -14,193 +14,194 @@
 <meta name="format-detection" content="telephone=no">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=JetBrains+Mono:wght@500;700&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0a0e14;--bg2:#0f141c;--card:#131a24;--line:#1f2937;--ink:#f2f5f9;--soft:#c8d1dc;--mute:#8d9aab;--up:#22c38e;--down:#f0505a;--gold:#f5b041;
---fd:"Inter","Vazirmatn",system-ui,-apple-system,sans-serif;--fm:"JetBrains Mono",ui-monospace,Menlo,monospace}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+:root{color-scheme:dark;--bg:#05070b;--ink:#f4f1ea;--soft:#cfd3da;--mute:#8e96a3;--gold:#d9b56a;--gold2:#f3dca4;--up:#2fd39b;--down:#ff5d6c;--line:rgba(255,255,255,.14);
+--fs:"Cormorant Garamond","Vazirmatn",Georgia,serif;--fd:"Inter","Vazirmatn",system-ui,-apple-system,sans-serif;--fm:"JetBrains Mono",ui-monospace,Menlo,monospace;
+--noise:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--fd);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body.fa{direction:rtl;--fd:"Vazirmatn",system-ui,sans-serif}
-a{color:var(--up)}h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.02em;text-wrap:balance}
-body.fa h1,body.fa h2,body.fa h3{letter-spacing:0;line-height:1.4}
-.wrap{max-width:1140px;margin:0 auto;padding:0 20px}.num{font-family:var(--fm);font-variant-numeric:tabular-nums}
-.up{color:var(--up)}.down{color:var(--down)}.gold{color:var(--gold)}
-.tag{display:inline-flex;align-items:center;gap:8px;font:600 13px var(--fd);color:var(--up);background:rgba(34,195,142,.1);border:1px solid rgba(34,195,142,.3);padding:5px 12px;border-radius:999px}
-.tag i{width:7px;height:7px;border-radius:50%;background:var(--up);animation:pulse 1.6s infinite}
-@keyframes pulse{50%{opacity:.25}}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:12px;font:600 16px var(--fd);text-decoration:none;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink)}
-.btn.pri{background:var(--up);border-color:var(--up);color:#05130d}.btn:active{transform:translateY(1px)}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+body.fa{direction:rtl;--fs:"Vazirmatn",system-ui,sans-serif;--fd:"Vazirmatn",system-ui,sans-serif}
+body:before{content:"";position:fixed;inset:0;z-index:2;pointer-events:none;background-image:var(--noise);opacity:.05;mix-blend-mode:overlay}
+a{color:var(--gold2)}h1,h2,h3{margin:0;text-wrap:balance}
+.wrap{max-width:1180px;margin:0 auto;padding:0 22px}.num{font-family:var(--fm);font-variant-numeric:tabular-nums}
+.up{color:var(--up)}.down{color:var(--down)}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:0}
+#dim{position:fixed;inset:0;z-index:1;pointer-events:none;background:radial-gradient(120% 80% at 50% 40%,rgba(5,7,11,.35),rgba(5,7,11,.92));opacity:0;transition:opacity .2s}
+/* glass */
+.glass{position:relative;background:linear-gradient(135deg,rgba(255,255,255,.11),rgba(255,255,255,.035) 45%,rgba(255,255,255,.06));border-radius:24px;
+ backdrop-filter:blur(20px) saturate(150%);-webkit-backdrop-filter:blur(20px) saturate(150%);box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(255,255,255,.04)}
+.glass:before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:linear-gradient(140deg,rgba(243,220,164,.65),rgba(255,255,255,.08) 35%,rgba(255,255,255,.04) 65%,rgba(217,181,106,.45));
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.glass:after{content:"";position:absolute;inset:0;border-radius:inherit;background-image:var(--noise);opacity:.07;pointer-events:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:999px;font:600 15.5px var(--fd);letter-spacing:.01em;text-decoration:none;cursor:pointer;color:var(--ink);border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.btn.pri{color:#1b1406;border:0;background:linear-gradient(135deg,#f6e3b0,#d9b56a 45%,#b8893c);box-shadow:0 10px 30px rgba(217,181,106,.35),inset 0 1px 0 rgba(255,255,255,.6)}
+.btn:active{transform:translateY(1px)}:focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
+.eyebrow{font:600 12.5px var(--fd);letter-spacing:.32em;text-transform:uppercase;color:var(--gold)}
+body.fa .eyebrow{letter-spacing:0;font-size:14px}
 /* header */
-.bar{position:fixed;top:0;left:0;right:0;z-index:40;padding-top:env(safe-area-inset-top);background:rgba(10,14,20,.78);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid rgba(255,255,255,.06)}
-.bar .wrap{display:flex;align-items:center;gap:16px;height:60px}
-.logo{display:flex;align-items:center;gap:9px;font:800 16px var(--fd);color:var(--ink);text-decoration:none;letter-spacing:.02em;white-space:nowrap}
-.logo svg{flex:none}
-.bar nav{display:flex;gap:22px;margin-inline-start:auto}.bar nav a{color:var(--soft);text-decoration:none;font:500 14.5px var(--fd)}.bar nav a:hover{color:var(--ink)}
-.lg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}.lg button{min-height:34px;min-width:42px;border:0;background:transparent;color:var(--mute);font:600 13px var(--fd);cursor:pointer}
-.lg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-@media (max-width:780px){.bar nav{display:none}.lg{margin-inline-start:auto}}
-/* hero */
-.hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;overflow:hidden;padding:100px 0 70px}
-#hc{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,14,20,.94) 0%,rgba(10,14,20,.72) 48%,rgba(10,14,20,.15) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 30%);pointer-events:none}
-body.fa .hero:after{background:linear-gradient(270deg,rgba(10,14,20,.94) 0%,rgba(10,14,20,.72) 48%,rgba(10,14,20,.15) 100%),linear-gradient(0deg,var(--bg) 0%,transparent 30%)}
-.hero .wrap{position:relative;z-index:2;width:100%}
-.hero h1{font:800 clamp(38px,6.6vw,78px)/1.04 var(--fd);margin:20px 0 18px;max-width:13ch}
-body.fa .hero h1{line-height:1.3}
-.hero h1 .strike{position:relative;color:var(--down);white-space:nowrap}
-.hero h1 .strike:after{content:"";position:absolute;left:-2%;right:-2%;top:54%;height:.09em;background:var(--down);transform-origin:left;animation:strike 1s .9s cubic-bezier(.7,0,.2,1) both}
-body.fa .hero h1 .strike:after{transform-origin:right}
-@keyframes strike{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.hero p{font-size:clamp(17px,2vw,20px);color:var(--soft);max-width:34em;margin:0 0 28px}
+.bar{position:fixed;top:0;left:0;right:0;z-index:40;padding-top:env(safe-area-inset-top)}
+.bar .wrap{display:flex;align-items:center;gap:14px;height:72px}
+.logo{display:flex;align-items:center;gap:10px;font:600 22px var(--fs);color:var(--ink);text-decoration:none;letter-spacing:.04em;white-space:nowrap}
+.logo i{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(135deg,#f6e3b0,#b8893c);color:#1b1406;font:700 13px var(--fd);font-style:normal}
+.bar nav{display:flex;gap:4px;margin-inline-start:auto;padding:5px;border-radius:999px}
+.bar nav a{color:var(--soft);text-decoration:none;font:500 14px var(--fd);padding:8px 14px;border-radius:999px}.bar nav a:hover{color:var(--ink);background:rgba(255,255,255,.07)}
+.lg{display:flex;border-radius:999px;padding:4px}.lg button{min-height:32px;min-width:40px;border:0;border-radius:999px;background:transparent;color:var(--mute);font:600 13px var(--fd);cursor:pointer}
+.lg button[aria-pressed=true]{background:rgba(255,255,255,.9);color:#0b0d12}
+.bar .join{min-height:42px;padding:0 18px;font-size:14px}
+.me{font:500 13px var(--fd);color:var(--soft);max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:860px){.bar nav{display:none}.lg{margin-inline-start:auto}.bar .join{padding:0 14px}.logo span{display:none}}
+/* journey */
+#journey{position:relative;z-index:3;height:560vh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.hero{position:absolute;inset:0;display:flex;align-items:center;padding:90px 0 40px;transition:opacity .4s,transform .4s}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,7,11,.82),rgba(5,7,11,.35) 55%,transparent 80%);pointer-events:none}
+body.fa .hero:before{background:linear-gradient(270deg,rgba(5,7,11,.82),rgba(5,7,11,.35) 55%,transparent 80%)}
+.hero .wrap{position:relative;width:100%}.hero p{text-shadow:0 2px 16px rgba(0,0,0,.8)}
+.hero h1{font:500 clamp(48px,8.4vw,112px)/.98 var(--fs);letter-spacing:-.01em;margin:18px 0 20px;max-width:9.5em}
+body.fa .hero h1{font:800 clamp(40px,7vw,84px)/1.25 var(--fs)}
+.hero h1 em{font-style:italic;background:linear-gradient(120deg,#f6e3b0,#d9b56a 40%,#ff8c7a 75%);-webkit-background-clip:text;background-clip:text;color:transparent}
+body.fa .hero h1 em{font-style:normal}
+.hero p{font-size:clamp(17px,1.8vw,19.5px);color:var(--soft);max-width:31em;margin:0 0 30px}
 .cta{display:flex;gap:12px;flex-wrap:wrap}
-.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:44px;max-width:760px}
-.kpi{background:rgba(19,26,36,.82);border:1px solid var(--line);border-radius:14px;padding:14px 16px;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
-.kpi b{display:block;font:700 clamp(22px,3.2vw,32px) var(--fm)}.kpi span{font-size:13.5px;color:var(--mute);line-height:1.35;display:block}
-@media (max-width:620px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.hero:after{background:linear-gradient(0deg,var(--bg) 6%,rgba(10,14,20,.8) 55%,rgba(10,14,20,.55) 100%)!important}}
-/* ticker */
-.tape{border-block:1px solid var(--line);background:var(--bg2);overflow:hidden;white-space:nowrap;position:relative}
-.tape .run{display:inline-flex;gap:34px;padding:13px 0;animation:tape 70s linear infinite;will-change:transform}
-body.fa .tape .run{animation-name:tapefa}
-.tape span{font:500 14.5px var(--fd);color:var(--soft);display:inline-flex;gap:8px;align-items:center}
-.tape b{font:700 13px var(--fm)}
-@keyframes tape{to{transform:translateX(-50%)}}@keyframes tapefa{to{transform:translateX(50%)}}
-/* sections */
-section.s{padding:110px 0}
-.kick{font:700 13px var(--fm);letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
-body.fa .kick{letter-spacing:0}
-h2.big{font:800 clamp(30px,4.6vw,52px)/1.1 var(--fd);margin:12px 0 16px}
-body.fa h2.big{line-height:1.35}
-.lead{color:var(--soft);font-size:18px;max-width:40em;margin:0}
-/* story (sticky) */
-.story{position:relative;height:420vh}
-.stick{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px;align-items:center;padding:80px 0 30px}
-.stick .txt{position:relative;min-height:300px}
-.stp{position:absolute;inset:0 0 auto 0;opacity:0;transform:translateY(18px);transition:opacity .45s,transform .45s}
-.stp.on{opacity:1;transform:none}
-.stp .n{font:700 14px var(--fm);color:var(--mute)}
-.stp h3{font:800 clamp(26px,3.4vw,40px)/1.15 var(--fd);margin:10px 0 12px}
-body.fa .stp h3{line-height:1.4}
-.stp p{color:var(--soft);margin:0;font-size:17.5px}
-.chart{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:20px;overflow:hidden;aspect-ratio:16/11}
-#sc{width:100%;height:100%;display:block}
-.chart .lbl{position:absolute;top:14px;inset-inline-start:16px;font:600 13px var(--fd);color:var(--mute)}
-.chart .pf{position:absolute;top:10px;inset-inline-end:14px;text-align:end}
-.chart .pf b{display:block;font:700 28px var(--fm);transition:color .3s}.chart .pf span{font-size:12px;color:var(--mute)}
-.dots{display:flex;gap:8px;margin-top:22px}.dots i{width:34px;height:4px;border-radius:2px;background:var(--line);transition:background .3s}.dots i.on{background:var(--gold)}
-@media (max-width:860px){.stick{grid-template-columns:1fr;gap:18px;align-content:center;padding:74px 0 20px}.stick .txt{min-height:210px;order:2}.chart{aspect-ratio:16/12}}
-/* grade book */
-.book{display:grid;gap:10px;margin-top:34px;max-width:900px}
-.row{display:grid;grid-template-columns:44px 1fr 90px;gap:14px;align-items:center}
-.gd{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:10px;font:700 16px var(--fm);color:#071009}
-.track{height:22px;background:var(--bg2);border-radius:6px;overflow:hidden;position:relative}
-.track i{position:absolute;inset-block:0;inset-inline-start:0;border-radius:6px;width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
-.row .c{font:700 16px var(--fm);text-align:end}
-.verdict{margin-top:28px;padding:20px 22px;border-radius:16px;background:linear-gradient(90deg,rgba(245,176,65,.12),rgba(245,176,65,.03));border:1px solid rgba(245,176,65,.35);font-size:17px;max-width:900px}
-/* checks */
-.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:36px}
-.ck{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:transform .25s,border-color .25s}
-.ck:hover{transform:translateY(-4px);border-color:#334155}
-.ck svg{width:100%;height:84px;display:block}
-.ck .n{font:700 13px var(--fm);color:var(--gold)}.ck h3{font:700 20px var(--fd)}.ck p{margin:0;color:var(--soft);font-size:15.5px;flex:1}
-.ck button{align-self:flex-start;border:0;background:none;color:var(--up);font:600 14.5px var(--fd);padding:0;cursor:pointer;text-align:start}
-/* graveyard */
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:46px;max-width:760px;overflow:hidden}
+.kpis>div{padding:16px 18px}.kpis b{display:block;font:600 clamp(26px,3.6vw,40px)/1.1 var(--fs);color:var(--ink)}
+body.fa .kpis b{font-family:var(--fm);font-size:clamp(22px,3vw,30px)}
+.kpis span{font-size:13px;color:var(--mute);line-height:1.35;display:block;margin-top:4px}
+.kpis>div+div{border-inline-start:1px solid rgba(255,255,255,.08)}
+.scrollhint{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;font:500 12px var(--fd);letter-spacing:.24em;text-transform:uppercase;color:var(--mute)}
+.scrollhint i{width:1px;height:46px;background:linear-gradient(var(--gold),transparent);animation:drip 2s infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.steps{position:absolute;inset-inline-start:max(22px,calc(50vw - 568px));bottom:12vh;width:min(440px,calc(100vw - 44px));padding:28px 28px 24px;opacity:0;transform:translateY(30px);transition:opacity .5s,transform .5s}
+.steps.on{opacity:1;transform:none}
+.stp{display:none}.stp.on{display:block;animation:rise .6s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.stp .n{font:600 12.5px var(--fd);letter-spacing:.3em;color:var(--gold)}
+.stp h3{font:500 clamp(32px,3.8vw,46px)/1.05 var(--fs);margin:10px 0 12px}
+body.fa .stp h3{font:800 clamp(24px,3vw,32px)/1.4 var(--fs)}
+.stp p{margin:0;color:var(--soft);font-size:16.5px}
+.dots{display:flex;gap:8px;margin-top:20px}.dots i{flex:1;height:2px;border-radius:2px;background:rgba(255,255,255,.15);transition:background .4s}.dots i.on{background:var(--gold)}
+.hud{position:absolute;top:calc(92px + env(safe-area-inset-top));inset-inline-end:max(22px,calc(50vw - 568px));padding:16px 20px;min-width:180px;text-align:end;opacity:0;transition:opacity .5s}
+.hud.on{opacity:1}.hud small{display:block;font:500 11.5px var(--fd);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.hud b{display:block;font:700 40px/1.1 var(--fm);margin:4px 0 2px;transition:color .4s}.hud span{font-size:12.5px;color:var(--mute)}
+@media (max-width:700px){.hero h1{margin-top:12px}.hero .eyebrow{font-size:11px;letter-spacing:.2em}.kpis{margin-top:26px;grid-template-columns:repeat(2,minmax(0,1fr))}.kpis>div:nth-child(3){border-inline-start:0}.kpis>div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.08)}
+ .steps{bottom:calc(14px + env(safe-area-inset-bottom));padding:20px}.stp p{font-size:15.5px}.hud{min-width:0;padding:10px 14px}.hud b{font-size:28px}.hero{align-items:flex-end;padding-bottom:12vh}.hero:before,body.fa .hero:before{background:linear-gradient(0deg,rgba(5,7,11,.92) 10%,rgba(5,7,11,.55) 55%,rgba(5,7,11,.1) 85%)}.scrollhint{display:none}}
+/* content */
+.content{position:relative;z-index:3}
+section.s{padding:120px 0}
+h2.big{font:500 clamp(40px,5.6vw,72px)/1.02 var(--fs);margin:14px 0 18px;letter-spacing:-.01em}
+body.fa h2.big{font:800 clamp(30px,4.4vw,48px)/1.35 var(--fs)}
+.lead{color:var(--soft);font-size:18px;max-width:38em;margin:0}
+.panel{padding:34px}
+@media (max-width:620px){.panel{padding:22px}section.s{padding:90px 0}}
+.book{display:grid;gap:12px;margin-top:30px}
+.row{display:grid;grid-template-columns:42px 1fr 86px;gap:14px;align-items:center}
+.gd{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:12px;font:700 15px var(--fm);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 18px rgba(0,0,0,.35)}
+.track{height:14px;background:rgba(255,255,255,.06);border-radius:999px;overflow:hidden;position:relative}
+.track i{position:absolute;inset-block:0;inset-inline-start:0;border-radius:999px;width:0;transition:width 1.6s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 18px currentColor}
+.row .c{font:700 15px var(--fm);text-align:end}
+.verdict{margin-top:26px;padding-top:22px;border-top:1px solid rgba(255,255,255,.1);font-size:17px;color:var(--soft)}
+.verdict b{color:var(--gold2)}
+.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:38px}
+.ck{padding:24px;display:flex;flex-direction:column;gap:10px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.ck:hover{transform:translateY(-6px)}
+.ck svg{width:100%;height:80px;display:block}.ck .n{font:600 12px var(--fd);letter-spacing:.3em;color:var(--gold)}
+.ck h3{font:500 28px/1.1 var(--fs)}body.fa .ck h3{font:800 20px var(--fs)}.ck p{margin:0;color:var(--soft);font-size:15.5px;flex:1}
+.ck button{align-self:flex-start;border:0;background:none;color:var(--gold2);font:600 14.5px var(--fd);padding:0;cursor:pointer;text-align:start}
 .tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:34px 0 14px}
-.tools input{flex:1;min-width:0;min-height:50px;background:var(--card);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:0 16px;font:400 16px var(--fd)}
-.fam{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
-.fam button{min-height:38px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--soft);font:500 14px var(--fd);cursor:pointer}
-.fam button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.tools input{flex:1;min-width:0;min-height:52px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:999px;color:var(--ink);padding:0 20px;font:400 16px var(--fd);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.fam{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}
+.fam button{min-height:38px;padding:0 15px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:var(--soft);font:500 14px var(--fd);cursor:pointer}
+.fam button[aria-pressed=true]{background:rgba(255,255,255,.92);color:#0b0d12;border-color:transparent}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
 @media (max-width:400px){.grid{grid-template-columns:1fr}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden}
-.card.hl{border-color:var(--gold);box-shadow:0 0 0 3px rgba(245,176,65,.15)}
-.card .top{display:flex;gap:12px;align-items:flex-start}.card h3{flex:1;font:700 17px/1.35 var(--fd);letter-spacing:-.01em}
-.card .meta{font-size:13.5px;color:var(--mute)}
-.card .rule{margin:0;color:var(--soft);font-size:15px}
-.mini{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;background:var(--bg2);border-radius:12px;padding:12px 14px}
+.card{padding:22px;display:flex;flex-direction:column;gap:12px}
+.card.hl{box-shadow:0 0 0 2px var(--gold),0 30px 80px rgba(0,0,0,.45)}
+.card .top{display:flex;gap:12px;align-items:flex-start}.card h3{flex:1;font:600 17px/1.35 var(--fd)}
+.card .meta{font-size:13px;color:var(--mute)}.card .rule{margin:0;color:var(--soft);font-size:15px}
+.mini{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;background:rgba(0,0,0,.28);border-radius:14px;padding:12px 14px}
 .mini svg{width:96px;height:60px;display:block}
-.mini dl{margin:0;display:grid;grid-template-columns:auto auto;gap:3px 12px;font-size:13.5px}.mini dt{color:var(--mute)}.mini dd{margin:0;font:700 13.5px var(--fm);text-align:end}
+.mini dl{margin:0;display:grid;grid-template-columns:auto auto;gap:3px 12px;font-size:13px}.mini dt{color:var(--mute)}.mini dd{margin:0;font:700 13px var(--fm);text-align:end}
 .why{margin:0;padding:0;list-style:none;display:grid;gap:7px}
-.why li{font-size:14.5px;line-height:1.5;padding-inline-start:26px;position:relative;color:var(--ink)}
-.why li:before{content:"✕";position:absolute;inset-inline-start:0;top:1px;width:18px;height:18px;border-radius:5px;background:rgba(240,80,90,.15);color:var(--down);font:700 11px/18px var(--fd);text-align:center}
-.more{text-align:center;margin-top:26px}
-/* later + method */
-.later{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:34px}
-.later>div{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px}
-.later b{font:700 34px var(--fm);color:var(--up)}.later h3{font:700 18px var(--fd);margin:8px 0 6px}.later p{margin:0;color:var(--soft);font-size:15.5px}
-.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:30px}
-.rules p{margin:0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;color:var(--soft);font-size:15.5px}.rules b{display:block;color:var(--ink);font-size:17px;margin-bottom:6px}
-footer{border-top:1px solid var(--line);padding:40px 0 calc(70px + env(safe-area-inset-bottom));color:var(--mute);font-size:14px}
-.early{position:fixed;bottom:0;left:0;right:0;z-index:40;text-align:center;font:600 12.5px var(--fd);color:#1a1300;background:var(--gold);padding:6px 12px calc(6px + env(safe-area-inset-bottom))}
-
-/* sign-up */
-.join{margin-inline-start:12px}.bar .join{min-height:38px;padding:0 16px;font-size:14px;border-radius:10px}
-@media (max-width:780px){.bar .join{margin-inline-start:8px;padding:0 12px}}
-.me{font:500 13.5px var(--fd);color:var(--soft);white-space:nowrap;max-width:160px;overflow:hidden;text-overflow:ellipsis}
-dialog#jd{border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--ink);padding:0;width:min(460px,calc(100vw - 28px));max-height:calc(100dvh - 40px)}
-dialog#jd::backdrop{background:rgba(5,8,12,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
-.jf{padding:26px 24px;display:grid;gap:14px}.jf h3{font:800 24px var(--fd)}.jf p{margin:0;color:var(--soft);font-size:15.5px}
-.jf label{display:grid;gap:6px;font:600 13.5px var(--fd);color:var(--soft)}
-.jf input[type=email],.jf input[type=text]{min-height:50px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;color:var(--ink);padding:0 14px;font:400 16px var(--fd)}
-.jf .ok{display:flex;gap:10px;align-items:flex-start;font:400 14px var(--fd);color:var(--soft)}.jf .ok input{width:20px;height:20px;margin-top:2px;flex:none}
-.jf .msg{min-height:1.4em;font-size:15px}.jf .x{position:absolute;top:12px;inset-inline-end:12px;border:0;background:none;color:var(--mute);font-size:22px;cursor:pointer;min-width:40px;min-height:40px}
+.why li{font-size:14.5px;line-height:1.5;padding-inline-start:26px;position:relative}
+.why li:before{content:"✕";position:absolute;inset-inline-start:0;top:2px;width:18px;height:18px;border-radius:6px;background:rgba(255,93,108,.16);color:var(--down);font:700 11px/18px var(--fd);text-align:center}
+.more{text-align:center;margin-top:28px}
+.later{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-top:34px}
+.later>div{padding:26px}.later b{font:600 46px/1 var(--fs);background:linear-gradient(120deg,#f6e3b0,#d9b56a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.later h3{font:600 18px var(--fd);margin:10px 0 6px}.later p{margin:0;color:var(--soft);font-size:15.5px}
+.joinbox{margin-top:22px;padding:30px;display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.joinbox h3{font:500 34px/1.1 var(--fs)}body.fa .joinbox h3{font:800 24px var(--fs)}.joinbox p{margin:6px 0 0;color:var(--soft)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:30px}
+.rules p{margin:0;padding:22px;color:var(--soft);font-size:15.5px}.rules b{display:block;color:var(--ink);font:500 24px/1.2 var(--fs);margin-bottom:8px}
+body.fa .rules b{font:800 17px var(--fs)}
+.tape{position:relative;z-index:3;overflow:hidden;white-space:nowrap;border-block:1px solid rgba(255,255,255,.08);background:rgba(5,7,11,.55);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.tape .run{display:inline-flex;gap:36px;padding:14px 0;animation:tape 80s linear infinite}
+body.fa .tape .run{animation-name:tapefa}
+.tape span{font:500 14px var(--fd);color:var(--soft);display:inline-flex;gap:8px;align-items:center}.tape b{font:700 12.5px var(--fm)}
+@keyframes tape{to{transform:translateX(-50%)}}@keyframes tapefa{to{transform:translateX(50%)}}
+footer{position:relative;z-index:3;padding:50px 0 calc(80px + env(safe-area-inset-bottom));color:var(--mute);font-size:14px;border-top:1px solid rgba(255,255,255,.08);background:rgba(5,7,11,.7)}
+.early{position:fixed;bottom:0;left:0;right:0;z-index:40;text-align:center;font:600 12px var(--fd);letter-spacing:.04em;color:#1b1406;background:linear-gradient(90deg,#b8893c,#f3dca4,#b8893c);padding:6px 12px calc(6px + env(safe-area-inset-bottom))}
+.rv{opacity:0;transform:translateY(40px) scale(.98);transition:opacity 1s cubic-bezier(.2,.8,.2,1),transform 1s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+/* sign-up dialog */
+dialog#jd{border:0;border-radius:26px;color:var(--ink);padding:0;width:min(470px,calc(100vw - 28px));max-height:calc(100dvh - 40px);background:rgba(18,20,26,.82)}
+dialog#jd::backdrop{background:rgba(3,4,7,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.jf{padding:30px 26px;display:grid;gap:14px;position:relative}.jf h3{font:500 34px/1.1 var(--fs)}body.fa .jf h3{font:800 24px var(--fs)}.jf p{margin:0;color:var(--soft);font-size:15.5px}
+.jf label{display:grid;gap:6px;font:600 13px var(--fd);color:var(--soft)}
+.jf input[type=email],.jf input[type=text]{min-height:52px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);border-radius:14px;color:var(--ink);padding:0 16px;font:400 16px var(--fd)}
+.jf .ok{display:flex;gap:10px;align-items:flex-start;font:400 14px var(--fd);color:var(--soft)}.jf .ok input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:#d9b56a}
+.jf .msg{min-height:1.4em;font-size:15px}.jf .x{position:absolute;top:12px;inset-inline-end:12px;border:0;background:none;color:var(--mute);font-size:24px;cursor:pointer;min-width:44px;min-height:44px}
 .jf .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
-.joinbox{margin-top:30px;padding:26px;border-radius:20px;background:linear-gradient(120deg,rgba(34,195,142,.14),rgba(34,195,142,.03));border:1px solid rgba(34,195,142,.35);display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.joinbox h3{font:800 22px var(--fd)}.joinbox p{margin:4px 0 0;color:var(--soft)}
-.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.tape .run{animation:none}}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
 </style>
 </head>
 <body>
+<canvas id="gl" aria-hidden="true"></canvas><div id="dim"></div>
 <header class="bar"><div class="wrap">
-  <a class="logo" href="#top"><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect x="2" y="8" width="4" height="9" rx="1" fill="#f0505a"/><rect x="3.5" y="5" width="1" height="15" fill="#f0505a"/><rect x="9" y="5" width="4" height="10" rx="1" fill="#22c38e"/><rect x="10.5" y="2" width="1" height="16" fill="#22c38e"/><rect x="16" y="3" width="4" height="8" rx="1" fill="#22c38e"/><rect x="17.5" y="1" width="1" height="13" fill="#22c38e"/></svg>AITR Lab</a>
-  <nav aria-label="Main"><a href="#story" id="n1"></a><a href="#book" id="n2"></a><a href="#grave" id="n3"></a><a href="#method" id="n4"></a></nav>
-  <span class="me" id="me" hidden></span><div class="lg" role="group" aria-label="Language"><button type="button" id="lang-en">EN</button><button type="button" id="lang-fa">فا</button></div><button class="btn pri join" type="button" id="jb" data-join></button>
+  <a class="logo" href="#top"><i>AI</i><span>AITR Lab</span></a>
+  <nav class="glass" aria-label="Main"><a href="#journey" id="n1"></a><a href="#book" id="n2"></a><a href="#grave" id="n3"></a><a href="#method" id="n4"></a></nav>
+  <span class="me" id="me" hidden></span>
+  <div class="lg glass" role="group" aria-label="Language"><button type="button" id="lang-en">EN</button><button type="button" id="lang-fa">فا</button></div>
+  <button class="btn pri join" type="button" id="jb" data-join></button>
 </div></header>
-
 <main id="top">
-<section class="hero"><canvas id="hc" aria-hidden="true"></canvas><div class="wrap">
-  <span class="tag"><i></i><span id="h-tag"></span></span>
-  <h1 id="h1"></h1><p id="hp"></p>
-  <div class="cta"><a class="btn pri" href="#grave" id="h-a"></a><a class="btn" href="#story" id="h-b"></a></div>
-  <div class="kpis" id="kpis"></div>
-</div></section>
-
-<div class="tape" aria-hidden="true"><div class="run" id="tape"></div></div>
-
-<div class="story" id="story"><div class="wrap stick">
-  <div><div class="kick" id="s-k"></div><div class="txt" id="steps-t"></div><div class="dots" id="dots"><i></i><i></i><i></i><i></i></div></div>
-  <div class="chart"><canvas id="sc" aria-label="Illustration: how a strategy curve changes under each check" role="img"></canvas><div class="lbl" id="s-lbl"></div><div class="pf"><b class="num" id="s-pf">2.10</b><span id="s-pfl"></span></div></div>
+<div id="journey"><div class="stage">
+  <div class="hero" id="hero"><div class="wrap">
+    <div class="eyebrow" id="h-tag"></div><h1 id="h1"></h1><p id="hp"></p>
+    <div class="cta"><a class="btn pri" href="#grave" id="h-a"></a><a class="btn" href="#s1" id="h-b"></a></div>
+    <div class="kpis glass" id="kpis"></div>
+  </div><div class="scrollhint"><span id="sh"></span><i></i></div></div>
+  <div class="steps glass" id="steps"><div class="eyebrow" id="s-k" style="margin-bottom:12px"></div><div id="steps-t"></div><div class="dots" id="dots"><i></i><i></i><i></i><i></i></div></div>
+  <div class="hud glass" id="hud"><small id="s-pfl"></small><b class="num" id="s-pf">2.10</b><span id="s-lbl"></span></div>
 </div></div>
-
-<section class="s" id="book"><div class="wrap rv">
-  <div class="kick" id="b-k"></div><h2 class="big" id="b-h"></h2><p class="lead" id="b-s"></p>
+<div id="s1" style="position:absolute;top:120vh"></div>
+<div class="tape" aria-hidden="true"><div class="run" id="tape"></div></div>
+<div class="content">
+<section class="s" id="book"><div class="wrap"><div class="glass panel rv">
+  <div class="eyebrow" id="b-k"></div><h2 class="big" id="b-h"></h2><p class="lead" id="b-s"></p>
   <div class="book" id="bk"></div><div class="verdict" id="b-v"></div>
-</div></section>
-
-<section class="s" id="checks" style="background:var(--bg2)"><div class="wrap rv">
-  <div class="kick" id="c-k"></div><h2 class="big" id="c-h"></h2><p class="lead" id="c-s"></p>
+</div></div></section>
+<section class="s" id="checks"><div class="wrap"><div class="rv">
+  <div class="eyebrow" id="c-k"></div><h2 class="big" id="c-h"></h2><p class="lead" id="c-s"></p></div>
   <div class="checks" id="ck"></div>
 </div></section>
-
 <section class="s" id="grave"><div class="wrap">
-  <div class="rv"><div class="kick" id="g-k"></div><h2 class="big" id="g-h"></h2><p class="lead" id="g-s"></p></div>
+  <div class="rv"><div class="eyebrow" id="g-k"></div><h2 class="big" id="g-h"></h2><p class="lead" id="g-s"></p></div>
   <div class="tools"><input id="q" type="search" autocomplete="off"><span class="num" id="cnt" role="status" style="color:var(--mute);font-size:14px"></span></div>
   <div class="fam" id="chips"></div><div class="grid" id="cards"></div><div class="more"><button class="btn" id="more" type="button"></button></div>
 </div></section>
-
-<section class="s" style="background:var(--bg2)"><div class="wrap rv">
-  <div class="kick" id="l-k"></div><h2 class="big" id="l-h"></h2><p class="lead" id="l-s"></p><div class="later" id="later"></div><div class="joinbox"><div><h3 id="jx-h"></h3><p id="jx-p"></p></div><button class="btn pri" type="button" data-join id="jx-b"></button></div>
+<section class="s"><div class="wrap rv">
+  <div class="eyebrow" id="l-k"></div><h2 class="big" id="l-h"></h2><p class="lead" id="l-s"></p><div class="later" id="later"></div>
+  <div class="joinbox glass"><div><h3 id="jx-h"></h3><p id="jx-p"></p></div><button class="btn pri" type="button" data-join id="jx-b"></button></div>
 </div></section>
-
 <section class="s" id="method"><div class="wrap rv">
-  <div class="kick" id="m-k"></div><h2 class="big" id="m-h"></h2><div class="rules" id="rules"></div>
+  <div class="eyebrow" id="m-k"></div><h2 class="big" id="m-h"></h2><div class="rules" id="rules"></div>
 </div></section>
+</div>
 </main>
-<footer><div class="wrap"><div class="logo" style="margin-bottom:10px">AITR Lab</div><p id="foot" style="max-width:70ch;margin:0 0 8px"></p><p style="margin:0">© 2026 AI Trading Room Lab</p></div></footer>
-<dialog id="jd"><form class="jf" id="jf" method="dialog" novalidate style="position:relative">
+<footer><div class="wrap"><a class="logo" href="#top" style="margin-bottom:14px"><i>AI</i>AITR Lab</a><p id="foot" style="max-width:70ch;margin:0 0 8px"></p><p style="margin:0">© 2026 AI Trading Room Lab</p></div></footer>
+<dialog id="jd" class="glass"><form class="jf" id="jf" method="dialog" novalidate>
 <button class="x" type="button" id="jclose" aria-label="Close">×</button>
-<h3 id="j-h"></h3><p id="j-p"></p>
+<div class="eyebrow">AITR Lab</div><h3 id="j-h"></h3><p id="j-p"></p>
 <label><span id="j-nl"></span><input type="text" id="j-name" autocomplete="name" maxlength="60"></label>
 <label><span id="j-el"></span><input type="email" id="j-email" autocomplete="email" inputmode="email" required placeholder="you@example.com"></label>
 <input class="hp" type="text" id="j-web" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -208,6 +209,7 @@ dialog#jd::backdrop{background:rgba(5,8,12,.72);backdrop-filter:blur(4px);-webki
 <button class="btn pri" type="submit" id="j-go"></button><div class="msg" id="j-msg" role="status" aria-live="polite"></div>
 </form></dialog>
 <div class="early" id="early"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
 const P={"updated":"2026-12-20","seeds":166,"cells":13433,"markets":35,"tfs":["M15","H1","H4","D1"],"seedg":{"A":11,"B":24,"C":68,"D":18,"E":18,"F":10,"G":17},"cellg":{"A":16,"B":38,"C":248,"D":211,"E":937,"F":1978,"G":10005},"fam":{"mean-reversion":["برگشت به میانگین","Mean reversion"],"pullback":["پولبک","Pullback"],"breakout":["شکست","Breakout"],"momentum":["مومنتوم","Momentum"],"trend":["روند","Trend"],"pattern":["الگوی کندلی","Candle pattern"],"seasonal":["فصلی","Seasonal"],"oxfordstrat":["سایت Oxfordstrat","Oxfordstrat site"],"oscillator":["اسیلاتورها (RSI و استوکاستیک)","Oscillators (RSI and stochastic)"],"session":["ساعت‌محور (سشن)","Session clock"]},"rej":[{"id":"osc_dis_fade","no":66,"fa":"تضاد: RSI در حد نهایی ولی استوکاستیک در نیمه‌ی مقابل","en":"Disagreement: extreme RSI, stochastic on the other half","dfa":"RSI در اشباع فروش است ولی استوکاستیک از نیمه بالاتر برگشته (یا برعکس). یعنی برگشت شروع شده؛ در جهت برگشت وارد می‌شه.","den":"RSI is oversold but the stochastic has already climbed above its middle (or the reverse): the turn has started; it enters with the turn.","fam":"oscillator","g":"E","cells":140,"share":0.043,"b":{"pf":2.54,"pf1":2.49,"pf2":2.78,"n":38.0,"per_year":5.5,"nb_lo":16.46,"nb_hi":0.97,"mirror":0.29,"drift":0.94,"yrs_pos":4.0,"yrs":6.0,"sym":"GER40","tf":"H1"},"r":[["narrow",{"s":4}],["nb",{"lo":16.46,"hi":0.97}],["thin",{"n":38,"py":5.5}]]},{"id":"bollup","no":24,"fa":"بالای باند بولینگر (فروش)","en":"Above the Bollinger band (sell)","dfa":"وقتی قیمت بالای باند بالایی بولینگر بسته می‌شه، می‌فروشه و سه کندل نگه می‌داره.","den":"When price closes above the upper Bollinger band it sells short and holds three bars.","fam":"mean-reversion","g":"E","cells":140,"share":0.129,"b":{"pf":1.99,"pf1":1.69,"pf2":2.24,"n":47.0,"per_year":6.8,"nb_lo":1.63,"nb_hi":5.24,"mirror":0.37,"drift":0.8,"yrs_pos":7.0,"yrs":7.0,"sym":"GBPCHF","tf":"D1"},"r":[["narrow",{"s":13}],["thin",{"n":47,"py":6.8}]]},{"id":"osc_rsi_exit","no":67,"fa":"خروج RSI از ناحیه‌ی اشباع","en":"RSI leaves the oversold / overbought zone","dfa":"وقتی RSI از زیر ۳۰ به بالا برمی‌گرده می‌خره (و وقتی از بالای ۷۰ پایین میاد می‌فروشه). یعنی منتظر تأیید برگشت می‌مونه.","den":"Buys when RSI climbs back above 30 (sells when it drops back below 70): it waits for the turn to be confirmed.","fam":"oscillator","g":"E","cells":140,"share":0.157,"b":{"pf":1.82,"pf1":2.14,"pf2":1.38,"n":41.0,"per_year":5.9,"nb_lo":4.92,"nb_hi":0.76,"mirror":0.49,"drift":0.92,"yrs_pos":6.0,"yrs":7.0,"sym":"GBPUSD","tf":"D1"},"r":[["narrow",{"s":16}],["nb",{"lo":4.92,"hi":0.76}],["thin",{"n":41,"py":5.9}]]},{"id":"oops","no":28,"fa":"الگوی Oops (گپ و برگشت)","en":"Oops pattern (gap and return)","dfa":"کندل زیر کف کندل قبل باز می‌شه ولی بالای اون کف بسته می‌شه؛ می‌خره و کندل بعد می‌فروشه (برعکسش برای فروش).","den":"The bar opens below the previous low but closes back above it; it buys and sells on the next bar (the mirror sells).","fam":"pattern","g":"E","cells":70,"share":0.071,"b":{"pf":1.42,"pf1":1.52,"pf2":0.79,"n":137.0,"per_year":19.8,"nb_lo":1.19,"nb_hi":1.67,"mirror":0.53,"drift":0.96,"yrs_pos":5.0,"yrs":7.0,"sym":"GER40","tf":"H4"},"r":[["narrow",{"s":7}],["faded",{"p1":1.52,"p2":0.79}]]},{"id":"dow2","no":58,"fa":"اثر روز هفته: خرید بسته شدن چهارشنبه","en":"Day-of-week effect: buy Wednesday close","dfa":"در بسته شدن چهارشنبه می‌خره و در بسته شدن پنجشنبه می‌فروشه.","den":"It buys at Wednesday's close and sells at Thursday's close.","fam":"seasonal","g":"E","cells":35,"share":0.057,"b":{"pf":1.13,"pf1":0.95,"pf2":1.41,"n":357.0,"per_year":51.5,"nb_lo":1.13,"nb_hi":1.13,"mirror":0.78,"drift":1.13,"yrs_pos":3.0,"yrs":7.0,"sym":"XAUUSD","tf":"D1"},"r":[["narrow",{"s":6}],["recent",{"p1":0.95,"p2":1.41}],["drift",{"d":1.13,"pf":1.13}]]},{"id":"res_hour01","no":144,"fa":"اثر ساعت روز: خرید در ساعت ۰۱:۰۰ سرور، یک ساعت","en":"Hour-of-day effect: buy the 01:00 server hour","dfa":"هر روز کاری در ساعت ۰۱:۰۰ به وقت سرور می‌خره و یک ساعت بعد، در بسته شدن همون کندل یک‌ساعته (۰۲:۰۰)، می‌فروشه؛ حد ضرر و تنظیم نداره. ایده از اسکن فصلی قدیمی اومده: شاید بعضی ساعت‌های روز به‌طور ثابت به یک سمت تمایل داشته باشن.","den":"Every weekday it buys at 01:00 server time and sells one hour later, at the close of that one-hour bar (02:00); it has no stop and no setting. The idea comes from the old seasonality scan: some hours of the day might lean one way again and again.","fam":"seasonal","g":"E","cells":35,"share":0.029,"b":{"pf":1.1,"pf1":1.08,"pf2":1.13,"n":1799.0,"per_year":259.4,"nb_lo":1.1,"nb_hi":1.1,"mirror":0.19,"drift":0.72,"yrs_pos":5.0,"yrs":7.0,"sym":"GBPJPY","tf":"H1"},"r":[["narrow",{"s":3}]]},{"id":"res_fixfade","no":130,"fa":"فیکس لندن، خلاف حرکت روز: از ۱۸:۰۰ تا ۲۲:۵۰ سرور","en":"London fix, against the day's move: 18:00 to 22:50 server time","dfa":"حرکت روز از ساعت ۹ تا ۱۸ سرور (ساعت ۱۸ سرور = فیکس ساعت ۴ عصر لندن) رو اندازه می‌گیره؛ اگه از ۰٫۶ برابر دامنه‌ی معمول روزانه (ATR) بزرگ‌تر بود، ساعت ۱۸ خلاف جهت اون وارد می‌شه. حد ضرر نصف ATR و خروج آخر جلسه‌ی نیویورک (۲۲:۵۰)؛ معامله همون روز بسته می‌شه.","den":"It measures the day's move from 09:00 to 18:00 server time (18:00 server = the 4 pm London fix); if it is larger than 0.6 times the usual daily range (ATR), it enters against it at 18:00. The stop is half an ATR and the exit is near the New York close (22:50), so the trade ends the same day.","fam":"session","g":"E","cells":35,"share":0.029,"b":{"pf":1.09,"pf1":1.05,"pf2":1.19,"n":388.0,"per_year":55.9,"nb_lo":0.95,"nb_hi":1.25,"mirror":0.56,"drift":0.88,"yrs_pos":3.0,"yrs":7.0,"sym":"GBPJPY","tf":"M15"},"r":[["narrow",{"s":3}],["nb",{"lo":0.95,"hi":1.25}],["years",{"y":3,"t":7}]]},{"id":"res_nyasia_fade","no":132,"fa":"حرکت نیویورک، برعکس در آسیای بعد","en":"New York move, reversed in the next Asian session","dfa":"اگه بازار در جلسه‌ی نیویورک دیروز (۱۶:۳۰ تا ۲۲:۵۰ سرور) بیش از نصف دامنه‌ی معمول روزانه حرکت کرده باشه، ساعت ۱:۰۵ بامداد سرور خلاف اون حرکت وارد می‌شه. حد ضرر نصف ATR و خروج قبل از باز شدن اروپا (۸:۵۵).","den":"If the market moved by more than half its usual daily range during yesterday's New York session (16:30 to 22:50 server time), it enters against that move at 01:05 server time. The stop is half an ATR and the exit comes before Europe opens (08:55).","fam":"session","g":"E","cells":35,"share":0.057,"b":{"pf":1.09,"pf1":1.11,"pf2":1.09,"n":317.0,"per_year":49.7,"nb_lo":0.99,"nb_hi":0.98,"mirror":0.65,"drift":0.98,"yrs_pos":4.0,"yrs":6.0,"sym":"US500","tf":"M15"},"r":[["narrow",{"s":6}],["nb",{"lo":0.99,"hi":0.98}]]},{"id":"res_imom_am","no":139,"fa":"مومنتوم درون‌روزی: نیم‌ساعت اول، جهت نیم‌ساعت آخر","en":"Intraday momentum: the first half hour sets the direction of the last half hour","dfa":"جهت نیم‌ساعت اول نیویورک رو نگاه می‌کنه (قیمت ساعت ۱۷ سرور نسبت به قیمت پایانی دیروز) و در نیم‌ساعت آخر (۲۲:۳۰ تا ۲۳) در همون جهت معامله می‌کنه. حد ضرر نداره و فقط سی دقیقه در بازاره.","den":"It looks at the direction of the first half hour of New York (the 17:00 server-time price versus yesterday's close) and trades the last half hour (22:30 to 23:00) in the same direction. It has no stop and is in the market for thirty minutes only.","fam":"session","g":"E","cells":35,"share":0.029,"b":{"pf":1.06,"pf1":null,"pf2":1.06,"n":458.0,"per_year":66.0,"nb_lo":1.06,"nb_hi":1.06,"mirror":0.5,"drift":0.71,"yrs_pos":1.0,"yrs":3.0,"sym":"XAUUSD","tf":"M15"},"r":[["narrow",{"s":3}],["years",{"y":1,"t":3}]]},{"id":"res_gapfade","no":134,"fa":"پر شدن گپ باز شدن نیویورک","en":"New York opening gap, filled back","dfa":"اگه قیمت باز شدن نیویورک (۱۶:۳۰ سرور) دست‌کم ۰٫۳ درصد با قیمت پایانی دیروز (۲۲:۵۵) فاصله داشته باشه، خلاف جهت اون فاصله وارد می‌شه تا «گپ» پر بشه. هدف همون قیمت پایانی دیروزه، حد ضرر به اندازه‌ی خود گپ، و حداکثر تا ۱۸:۳۰ می‌مونه.","den":"If the New York open (16:30 server time) is at least 0.3% away from yesterday's closing price (22:55), it trades against that distance so that the \"gap\" gets filled. The target is yesterday's close, the stop is one gap size away, and it stays until 18:30 at the latest.","fam":"session","g":"E","cells":35,"share":0.086,"b":{"pf":1.05,"pf1":1.01,"pf2":1.08,"n":773.0,"per_year":121.1,"nb_lo":1.04,"nb_hi":1.06,"mirror":0.83,"drift":0.89,"yrs_pos":3.0,"yrs":6.0,"sym":"NAS100","tf":"M15"},"r":[["narrow",{"s":9}],["years",{"y":3,"t":6}]]},{"id":"prevhl","no":51,"fa":"بسته شدن بالای سقف / زیر کف کندل قبل","en":"Close above the previous high or below the previous low","dfa":"اگه کندل بالای سقف کندل قبل بسته بشه می‌خره و اگه زیر کفش بسته بشه می‌فروشه؛ یک کندل.","den":"If a bar closes above the previous bar's high it buys, below its low it sells; one bar.","fam":"momentum","g":"E","cells":140,"share":0.007,"b":{"pf":1.05,"pf1":1.05,"pf2":1.05,"n":859.0,"per_year":123.9,"nb_lo":1.05,"nb_hi":1.05,"mirror":0.83,"drift":1.13,"yrs_pos":5.0,"yrs":7.0,"sym":"XAUUSD","tf":"D1"},"r":[["narrow",{"s":1}],["drift",{"d":1.13,"pf":1.05}]]},{"id":"res_eugap_fade","no":135,"fa":"گپ باز شدن اروپا، خلاف گپ","en":"European opening gap, traded against the gap","dfa":"قیمت باز شدن ساعت ۱۰ سرور (شروع بازار نقدی اروپا) رو با قیمت ۱۸:۳۰ دیروز مقایسه می‌کنه؛ اگه دست‌کم ۰٫۳۵ درصد فاصله داشت، خلاف جهت گپ وارد می‌شه. حد ضرر نصف ATR روزانه و خروج ساعت ۱۸:۳۰ همون روز.","den":"It compares the 10:00 server-time open (start of the European cash session) with yesterday's 18:30 price; if they are at least 0.35% apart it trades against the gap. The stop is half a daily ATR and the exit is at 18:30 the same day.","fam":"session","g":"E","cells":35,"share":0.086,"b":{"pf":1.04,"pf1":0.98,"pf2":1.11,"n":927.0,"per_year":145.3,"nb_lo":1.06,"nb_hi":1.03,"mirror":0.87,"drift":1.02,"yrs_pos":4.0,"yrs":6.0,"sym":"NAS100","tf":"M15"},"r":[["narrow",{"s":9}],["recent",{"p1":0.98,"p2":1.11}]]},{"id":"heikin","no":45,"fa":"تغییر رنگ هیکن‌آشی","en":"Heikin-Ashi colour change","dfa":"بعد از سه کندل قرمز هیکن‌آشی، اولین کندل سبز رو می‌خره (و برعکس)؛ سه کندل نگه می‌داره.","den":"After three red Heikin-Ashi bars it buys the first green one (and the reverse); holds three bars.","fam":"pattern","g":"E","cells":105,"share":0.019,"b":{"pf":1.04,"pf1":1.06,"pf2":1.0,"n":1340.0,"per_year":210.0,"nb_lo":1.01,"nb_hi":1.1,"mirror":0.86,"drift":1.04,"yrs_pos":3.0,"yrs":7.0,"sym":"NAS100","tf":"H4"},"r":[["narrow",{"s":2}],["drift",{"d":1.04,"pf":1.04}],["years",{"y":3,"t":7}]]},{"id":"res_nyasia_follow","no":133,"fa":"حرکت نیویورک، ادامه در آسیای بعد","en":"New York move, continued in the next Asian session","dfa":"اگه بازار در جلسه‌ی نیویورک دیروز (۱۶:۳۰ تا ۲۲:۵۰ سرور) بیش از نصف دامنه‌ی معمول روزانه حرکت کرده باشه، ساعت ۱:۰۵ بامداد سرور هم‌جهت همون حرکت وارد می‌شه. حد ضرر نصف ATR و خروج قبل از باز شدن اروپا (۸:۵۵).","den":"If the market moved by more than half its usual daily range during yesterday's New York session (16:30 to 22:50 server time), it enters in the same direction at 01:05 server time. The stop is half an ATR and the exit comes before Europe opens (08:55).","fam":"session","g":"E","cells":35,"share":0.0,"b":{"pf":1.0,"pf1":0.91,"pf2":1.11,"n":218.0,"per_year":31.5,"nb_lo":0.84,"nb_hi":0.77,"mirror":0.53,"drift":0.79,"yrs_pos":4.0,"yrs":7.0,"sym":"EURAUD","tf":"M15"},"r":[["narrow",{"s":0}],["recent",{"p1":0.91,"p2":1.11}],["nb",{"lo":0.84,"hi":0.77}]]},{"id":"res_hour16","no":159,"fa":"اثر ساعت روز: خرید در ساعت ۱۶:۰۰ سرور، یک ساعت","en":"Hour-of-day effect: buy the 16:00 server hour","dfa":"هر روز کاری در ساعت ۱۶:۰۰ به وقت سرور می‌خره و یک ساعت بعد، در بسته شدن همون کندل یک‌ساعته (۱۷:۰۰)، می‌فروشه؛ حد ضرر و تنظیم نداره. ایده از اسکن فصلی قدیمی اومده: شاید بعضی ساعت‌های روز به‌طور ثابت به یک سمت تمایل داشته باشن.","den":"Every weekday it buys at 16:00 server time and sells one hour later, at the close of that one-hour bar (17:00); it has no stop and no setting. The idea comes from the old seasonality scan: some hours of the day might lean one way again and again.","fam":"seasonal","g":"E","cells":35,"share":0.0,"b":{"pf":1.0,"pf1":1.02,"pf2":0.98,"n":1794.0,"per_year":258.7,"nb_lo":1.0,"nb_hi":1.0,"mirror":0.81,"drift":0.87,"yrs_pos":4.0,"yrs":7.0,"sym":"US30","tf":"H1"},"r":[["narrow",{"s":0}],["faded",{"p1":1.02,"p2":0.98}]]},{"id":"res_hour18","no":161,"fa":"اثر ساعت روز: خرید در ساعت ۱۸:۰۰ سرور، یک ساعت","en":"Hour-of-day effect: buy the 18:00 server hour","dfa":"هر روز کاری در ساعت ۱۸:۰۰ به وقت سرور می‌خره و یک ساعت بعد، در بسته شدن همون کندل یک‌ساعته (۱۹:۰۰)، می‌فروشه؛ حد ضرر و تنظیم نداره. ایده از اسکن فصلی قدیمی اومده: شاید بعضی ساعت‌های روز به‌طور ثابت به یک سمت تمایل داشته باشن.","den":"Every weekday it buys at 18:00 server time and sells one hour later, at the close of that one-hour bar (19:00); it has no stop and no setting. The idea comes from the old seasonality scan: some hours of the day might lean one way again and again.","fam":"seasonal","g":"E","cells":35,"share":0.0,"b":{"pf":1.0,"pf1":0.99,"pf2":1.02,"n":1646.0,"per_year":257.9,"nb_lo":1.0,"nb_hi":1.0,"mirror":0.73,"drift":0.86,"yrs_pos":2.0,"yrs":7.0,"sym":"NAS100","tf":"H1"},"r":[["narrow",{"s":0}],["recent",{"p1":0.99,"p2":1.02}],["years",{"y":2,"t":7}]]},{"id":"res_ema12","no":138,"fa":"کندل ۵ دقیقه‌ای باز شدن نیویورک نسبت به EMA دوازده","en":"New York opening 5-minute candle versus the EMA 12","dfa":"اولین کندل ۵ دقیقه‌ای نیویورک (۱۶:۳۰ سرور) رو با میانگین نمایی ۱۲ مقایسه می‌کنه: بالای میانگین بسته بشه می‌خره، پایینش می‌فروشه، در باز شدن کندل بعد. حد ضرر کف (یا سقف) همون کندله و بعد از هر کندل تا کف کندل قبلی بالا میاد؛ یعنی با اولین کندلی که کف قبلی رو بشکنه خارج می‌شه.","den":"It compares the first 5-minute candle of New York (16:30 server time) with its 12-bar exponential average: a close above it buys, below it sells, at the next bar's open. The stop starts at that candle's low (or high) and is moved to the low of every finished bar, so it exits on the first bar that breaks the low of the bar before.","fam":"session","g":"F","cells":35,"share":0.0,"b":{"pf":0.97,"pf1":0.94,"pf2":1.01,"n":1505.0,"per_year":235.8,"nb_lo":0.99,"nb_hi":0.95,"mirror":0.67,"drift":0.7,"yrs_pos":3.0,"yrs":6.0,"sym":"NAS100","tf":"M15"},"r":[["narrow",{"s":0}],["loss",{"pf":0.97}],["recent",{"p1":0.94,"p2":1.01}]]},{"id":"res_imom_pm","no":140,"fa":"مومنتوم درون‌روزی: حرکت روز تا ۲۲:۳۰، جهت نیم‌ساعت آخر","en":"Intraday momentum: the day's move up to 22:30 sets the direction of the last half hour","dfa":"حرکت کل روز تا ساعت ۲۲:۳۰ سرور رو نسبت به قیمت پایانی دیروز نگاه می‌کنه و در نیم‌ساعت آخر (۲۲:۳۰ تا ۲۳) در همون جهت معامله می‌کنه. حد ضرر نداره و فقط سی دقیقه در بازاره.","den":"It looks at the whole day's move up to 22:30 server time versus yesterday's close and trades the last half hour (22:30 to 23:00) in the same direction. It has no stop and is in the market for thirty minutes only.","fam":"session","g":"F","cells":35,"share":0.0,"b":{"pf":0.97,"pf1":null,"pf2":0.97,"n":459.0,"per_year":66.2,"nb_lo":0.97,"nb_hi":0.97,"mirror":0.56,"drift":0.71,"yrs_pos":1.0,"yrs":3.0,"sym":"XAUUSD","tf":"M15"},"r":[["narrow",{"s":0}],["loss",{"pf":0.97}],["years",{"y":1,"t":3}]]},{"id":"res_hour21","no":164,"fa":"اثر ساعت روز: خرید در ساعت ۲۱:۰۰ سرور، یک ساعت","en":"Hour-of-day effect: buy the 21:00 server hour","dfa":"هر روز کاری در ساعت ۲۱:۰۰ به وقت سرور می‌خره و یک ساعت بعد، در بسته شدن همون کندل یک‌ساعته (۲۲:۰۰)، می‌فروشه؛ حد ضرر و تنظیم نداره. ایده از اسکن فصلی قدیمی اومده: شاید بعضی ساعت‌های روز به‌طور ثابت به یک سمت تمایل داشته باشن.","den":"Every weekday it buys at 21:00 server time and sells one hour later, at the close of that one-hour bar (22:00); it has no stop and no setting. The idea comes from the old seasonality scan: some hours of the day might lean one way again and again.","fam":"seasonal","g":"F","cells":35,"share":0.0,"b":{"pf":0.92,"pf1":0.99,"pf2":0.82,"n":1725.0,"per_year":248.7,"nb_lo":0.92,"nb_hi":0.92,"mirror":0.8,"drift":0.87,"yrs_pos":1.0,"yrs":7.0,"sym":"US30","tf":"H1"},"r":[["narrow",{"s":0}],["loss",{"pf":0.92}],["years",{"y":1,"t":7}]]},{"id":"res_hour20","no":163,"fa":"اثر ساعت روز: خرید در ساعت ۲۰:۰۰ سرور، یک ساعت","en":"Hour-of-day effect: buy the 20:00 server hour","dfa":"هر روز کاری در ساعت ۲۰:۰۰ به وقت سرور می‌خره و یک ساعت بعد، در بسته شدن همون کندل یک‌ساعته (۲۱:۰۰)، می‌فروشه؛ حد ضرر و تنظیم نداره. ایده از اسکن فصلی قدیمی اومده: شاید بعضی ساعت‌های روز به‌طور ثابت به یک سمت تمایل داشته باشن.","den":"Every weekday it buys at 20:00 server time and sells one hour later, at the close of that one-hour bar (21:00); it has no stop and no setting. The idea comes from the old seasonality scan: some hours of the day might lean one way again and again.","fam":"seasonal","g":"F","cells":35,"share":0.0,"b":{"pf":0.9,"pf1":0.82,"pf2":1.01,"n":1603.0,"per_year":251.2,"nb_lo":0.9,"nb_hi":0.9,"mirror":0.78,"drift":0.86,"yrs_pos":2.0,"yrs":7.0,"sym":"NAS100","tf":"H1"},"r":[["narrow",{"s":0}],["loss",{"pf":0.9}],["recent",{"p1":0.82,"p2":1.01}]]},{"id":"res_hour10","no":153,"fa":"اثر ساعت روز: خرید در ساعت ۱۰:۰۰ سرور، یک ساعت","en":"Hour-of-day effect: buy the 10:00 server hour","dfa":"هر روز کاری در ساعت ۱۰:۰۰ به وقت سرور می‌خره و یک ساعت بعد، در بسته شدن همون کندل یک‌ساعته (۱۱:۰۰)، می‌فروشه؛ حد ضرر و تنظیم نداره. ایده از اسکن فصلی قدیمی اومده: شاید بعضی ساعت‌های روز به‌طور ثابت به یک سمت تمایل داشته باشن.","den":"Every weekday it buys at 10:00 server time and sells one hour later, at the close of that one-hour bar (11:00); it has no stop and no setting. The idea comes from the old seasonality scan: some hours of the day might lean one way again and again.","fam":"seasonal","g":"F","cells":35,"share":0.0,"b":{"pf":0.88,"pf1":0.85,"pf2":0.92,"n":1768.0,"per_year":254.9,"nb_lo":0.88,"nb_hi":0.88,"mirror":0.86,"drift":0.86,"yrs_pos":1.0,"yrs":7.0,"sym":"GER40","tf":"H1"},"r":[["narrow",{"s":0}],["loss",{"pf":0.88}],["years",{"y":1,"t":7}]]},{"id":"res_hour15","no":158,"fa":"اثر ساعت روز: خرید در ساعت ۱۵:۰۰ سرور، یک ساعت","en":"Hour-of-day effect: buy the 15:00 server hour","dfa":"هر روز کاری در ساعت ۱۵:۰۰ به وقت سرور می‌خره و یک ساعت بعد، در بسته شدن همون کندل یک‌ساعته (۱۶:۰۰)، می‌فروشه؛ حد ضرر و تنظیم نداره. ایده از اسکن فصلی قدیمی اومده: شاید بعضی ساعت‌های روز به‌طور ثابت به یک سمت تمایل داشته باشن.","den":"Every weekday it buys at 15:00 server time and sells one hour later, at the close of that one-hour bar (16:00); it has no stop and no setting. The idea comes from the old seasonality scan: some hours of the day might lean one way again and again.","fam":"seasonal","g":"F","cells":35,"share":0.0,"b":{"pf":0.87,"pf1":0.89,"pf2":0.84,"n":1800.0,"per_year":259.6,"nb_lo":0.87,"nb_hi":0.87,"mirror":0.7,"drift":0.73,"yrs_pos":1.0,"yrs":7.0,"sym":"EURUSD","tf":"H1"},"r":[["narrow",{"s":0}],["loss",{"pf":0.87}],["years",{"y":1,"t":7}]]},{"id":"res_hour19","no":162,"fa":"اثر ساعت روز: خرید در ساعت ۱۹:۰۰ سرور، یک ساعت","en":"Hour-of-day effect: buy the 19:00 server hour","dfa":"هر روز کاری در ساعت ۱۹:۰۰ به وقت سرور می‌خره و یک ساعت بعد، در بسته شدن همون کندل یک‌ساعته (۲۰:۰۰)، می‌فروشه؛ حد ضرر و تنظیم نداره. ایده از اسکن فصلی قدیمی اومده: شاید بعضی ساعت‌های روز به‌طور ثابت به یک سمت تمایل داشته باشن.","den":"Every weekday it buys at 19:00 server time and sells one hour later, at the close of that one-hour bar (20:00); it has no stop and no setting. The idea comes from the old seasonality scan: some hours of the day might lean one way again and again.","fam":"seasonal","g":"F","cells":35,"share":0.0,"b":{"pf":0.86,"pf1":0.88,"pf2":0.83,"n":1646.0,"per_year":257.9,"nb_lo":0.86,"nb_hi":0.86,"mirror":0.81,"drift":0.86,"yrs_pos":1.0,"yrs":7.0,"sym":"NAS100","tf":"H1"},"r":[["narrow",{"s":0}],["loss",{"pf":0.86}],["drift",{"d":0.86,"pf":0.86}]]},{"id":"res_hour12","no":155,"fa":"اثر ساعت روز: خرید در ساعت ۱۲:۰۰ سرور، یک ساعت","en":"Hour-of-day effect: buy the 12:00 server hour","dfa":"هر روز کاری در ساعت ۱۲:۰۰ به وقت سرور می‌خره و یک ساعت بعد، در بسته شدن همون کندل یک‌ساعته (۱۳:۰۰)، می‌فروشه؛ حد ضرر و تنظیم نداره. ایده از اسکن فصلی قدیمی اومده: شاید بعضی ساعت‌های روز به‌طور ثابت به یک سمت تمایل داشته باشن.","den":"Every weekday it buys at 12:00 server time and sells one hour later, at the close of that one-hour bar (13:00); it has no stop and no setting. The idea comes from the old seasonality scan: some hours of the day might lean one way again and again.","fam":"seasonal","g":"F","cells":35,"share":0.0,"b":{"pf":0.85,"pf1":0.77,"pf2":0.94,"n":1770.0,"per_year":255.2,"nb_lo":0.85,"nb_hi":0.85,"mirror":0.75,"drift":0.86,"yrs_pos":2.0,"yrs":7.0,"sym":"GER40","tf":"H1"},"r":[["narrow",{"s":0}],["loss",{"pf":0.85}],["drift",{"d":0.86,"pf":0.85}]]},{"id":"res_hour17","no":160,"fa":"اثر ساعت روز: خرید در ساعت ۱۷:۰۰ سرور، یک ساعت","en":"Hour-of-day effect: buy the 17:00 server hour","dfa":"هر روز کاری در ساعت ۱۷:۰۰ به وقت سرور می‌خره و یک ساعت بعد، در بسته شدن همون کندل یک‌ساعته (۱۸:۰۰)، می‌فروشه؛ حد ضرر و تنظیم نداره. ایده از اسکن فصلی قدیمی اومده: شاید بعضی ساعت‌های روز به‌طور ثابت به یک سمت تمایل داشته باشن.","den":"Every weekday it buys at 17:00 server time and sells one hour later, at the close of that one-hour bar (18:00); it has no stop and no setting. The idea comes from the old seasonality scan: some hours of the day might lean one way again and again.","fam":"seasonal","g":"F","cells":35,"share":0.0,"b":{"pf":0.85,"pf1":0.81,"pf2":0.93,"n":1799.0,"per_year":259.4,"nb_lo":0.85,"nb_hi":0.85,"mirror":0.66,"drift":0.77,"yrs_pos":2.0,"yrs":7.0,"sym":"USDJPY","tf":"H1"},"r":[["narrow",{"s":0}],["loss",{"pf":0.85}],["years",{"y":2,"t":7}]]},{"id":"res_hour23","no":166,"fa":"اثر ساعت روز: خرید در ساعت ۲۳:۰۰ سرور، یک ساعت","en":"Hour-of-day effect: buy the 23:00 server hour","dfa":"هر روز کاری در ساعت ۲۳:۰۰ به وقت سرور می‌خره و یک ساعت بعد، در بسته شدن همون کندل یک‌ساعته (۰۰:۰۰)، می‌فروشه؛ حد ضرر و تنظیم نداره. ایده از اسکن فصلی قدیمی اومده: شاید بعضی ساعت‌های روز به‌طور ثابت به یک سمت تمایل داشته باشن.","den":"Every weekday it buys at 23:00 server time and sells one hour later, at the close of that one-hour bar (00:00); it has no stop and no setting. The idea comes from the old seasonality scan: some hours of the day might lean one way again and again.","fam":"seasonal","g":"F","cells":35,"share":0.0,"b":{"pf":0.85,"pf1":null,"pf2":0.85,"n":479.0,"per_year":75.1,"nb_lo":0.85,"nb_hi":0.85,"mirror":0.76,"drift":0.86,"yrs_pos":0.0,"yrs":3.0,"sym":"NAS100","tf":"H1"},"r":[["narrow",{"s":0}],["loss",{"pf":0.85}],["drift",{"d":0.86,"pf":0.85}]]},{"id":"ox_engulfAf","no":99,"fa":"پوشای صعودی نوع A زیر میانگین (خرید) (آکسفورد)","en":"Bullish engulfing type A below the average (buy) (Oxfordstrat)","dfa":"همون پوشای صعودی نوع A، ولی فقط وقتی قیمت زیر میانگین ۷۰ کندله؛ یعنی دنبال برگشت از یک افته. کندل بعد با سفارش استاپ بالای قیمت باز شدن می‌خره و حداکثر ۲۰ کندل نگه می‌داره.","den":"The same type A bullish engulfing, but only while price is below its 70-bar average, so it looks for a turn after a fall. On the next bar it buys with a stop order above the open and holds at most 20 bars.","fam":"oxfordstrat","g":"G","cells":70,"share":0.143,"b":{"pf":1.97,"pf1":2.16,"pf2":null,"n":32.0,"per_year":4.6,"nb_lo":1.44,"nb_hi":2.22,"mirror":0.38,"drift":1.14,"yrs_pos":3.0,"yrs":7.0,"sym":"EURJPY","tf":"H4"},"r":[["narrow",{"s":14}],["years",{"y":3,"t":7}],["thin",{"n":32,"py":4.6}]]},{"id":"res_hour00","no":143,"fa":"اثر ساعت روز: خرید در ساعت ۰۰:۰۰ سرور، یک ساعت","en":"Hour-of-day effect: buy the 00:00 server hour","dfa":"هر روز کاری در ساعت ۰۰:۰۰ به وقت سرور می‌خره و یک ساعت بعد، در بسته شدن همون کندل یک‌ساعته (۰۱:۰۰)، می‌فروشه؛ حد ضرر و تنظیم نداره. ایده از اسکن فصلی قدیمی اومده: شاید بعضی ساعت‌های روز به‌طور ثابت به یک سمت تمایل داشته باشن.","den":"Every weekday it buys at 00:00 server time and sells one hour later, at the close of that one-hour bar (01:00); it has no stop and no setting. The idea comes from the old seasonality scan: some hours of the day might lean one way again and again.","fam":"seasonal","g":"G","cells":35,"share":0.0,"b":{"pf":0.92,"pf1":null,"pf2":0.92,"n":59.0,"per_year":8.5,"nb_lo":0.92,"nb_hi":0.92,"mirror":0.29,"drift":0.65,"yrs_pos":1.0,"yrs":3.0,"sym":"JP225","tf":"H1"},"r":[["narrow",{"s":0}],["loss",{"pf":0.92}],["years",{"y":1,"t":3}]]},{"id":"res_hour09","no":152,"fa":"اثر ساعت روز: خرید در ساعت ۰۹:۰۰ سرور، یک ساعت","en":"Hour-of-day effect: buy the 09:00 server hour","dfa":"هر روز کاری در ساعت ۰۹:۰۰ به وقت سرور می‌خره و یک ساعت بعد، در بسته شدن همون کندل یک‌ساعته (۱۰:۰۰)، می‌فروشه؛ حد ضرر و تنظیم نداره. ایده از اسکن فصلی قدیمی اومده: شاید بعضی ساعت‌های روز به‌طور ثابت به یک سمت تمایل داشته باشن.","den":"Every weekday it buys at 09:00 server time and sells one hour later, at the close of that one-hour bar (10:00); it has no stop and no setting. The idea comes from the old seasonality scan: some hours of the day might lean one way again and again.","fam":"seasonal","g":"G","cells":35,"share":0.0,"b":{"pf":0.82,"pf1":0.64,"pf2":1.0,"n":1770.0,"per_year":255.2,"nb_lo":0.82,"nb_hi":0.82,"mirror":0.71,"drift":0.86,"yrs_pos":2.0,"yrs":7.0,"sym":"GER40","tf":"H1"},"r":[["narrow",{"s":0}],["loss",{"pf":0.82}],["recent",{"p1":0.64,"p2":1.0}]]},{"id":"res_hour02","no":145,"fa":"اثر ساعت روز: خرید در ساعت ۰۲:۰۰ سرور، یک ساعت","en":"Hour-of-day effect: buy the 02:00 server hour","dfa":"هر روز کاری در ساعت ۰۲:۰۰ به وقت سرور می‌خره و یک ساعت بعد، در بسته شدن همون کندل یک‌ساعته (۰۳:۰۰)، می‌فروشه؛ حد ضرر و تنظیم نداره. ایده از اسکن فصلی قدیمی اومده: شاید بعضی ساعت‌های روز به‌طور ثابت به یک سمت تمایل داشته باشن.","den":"Every weekday it buys at 02:00 server time and sells one hour later, at the close of that one-hour bar (03:00); it has no stop and no setting. The idea comes from the old seasonality scan: some hours of the day might lean one way again and again.","fam":"seasonal","g":"G","cells":35,"share":0.0,"b":{"pf":0.81,"pf1":0.68,"pf2":0.87,"n":1074.0,"per_year":154.9,"nb_lo":0.81,"nb_hi":0.81,"mirror":0.55,"drift":0.86,"yrs_pos":0.0,"yrs":5.0,"sym":"GER40","tf":"H1"},"r":[["narrow",{"s":0}],["loss",{"pf":0.81}],["drift",{"d":0.86,"pf":0.81}]]},{"id":"res_hour11","no":154,"fa":"اثر ساعت روز: خرید در ساعت ۱۱:۰۰ سرور، یک ساعت","en":"Hour-of-day effect: buy the 11:00 server hour","dfa":"هر روز کاری در ساعت ۱۱:۰۰ به وقت سرور می‌خره و یک ساعت بعد، در بسته شدن همون کندل یک‌ساعته (۱۲:۰۰)، می‌فروشه؛ حد ضرر و تنظیم نداره. ایده از اسکن فصلی قدیمی اومده: شاید بعضی ساعت‌های روز به‌طور ثابت به یک سمت تمایل داشته باشن.","den":"Every weekday it buys at 11:00 server time and sells one hour later, at the close of that one-hour bar (12:00); it has no stop and no setting. The idea comes from the old seasonality scan: some hours of the day might lean one way again and again.","fam":"seasonal","g":"G","cells":35,"share":0.0,"b":{"pf":0.8,"pf1":0.8,"pf2":0.8,"n":1770.0,"per_year":255.2,"nb_lo":0.8,"nb_hi":0.8,"mirror":0.86,"drift":0.86,"yrs_pos":0.0,"yrs":7.0,"sym":"GER40","tf":"H1"},"r":[["narrow",{"s":0}],["loss",{"pf":0.8}],["drift",{"d":0.86,"pf":0.8}]]},{"id":"res_hour03","no":146,"fa":"اثر ساعت روز: خرید در ساعت ۰۳:۰۰ سرور، یک ساعت","en":"Hour-of-day effect: buy the 03:00 server hour","dfa":"هر روز کاری در ساعت ۰۳:۰۰ به وقت سرور می‌خره و یک ساعت بعد، در بسته شدن همون کندل یک‌ساعته (۰۴:۰۰)، می‌فروشه؛ حد ضرر و تنظیم نداره. ایده از اسکن فصلی قدیمی اومده: شاید بعضی ساعت‌های روز به‌طور ثابت به یک سمت تمایل داشته باشن.","den":"Every weekday it buys at 03:00 server time and sells one hour later, at the close of that one-hour bar (04:00); it has no stop and no setting. The idea comes from the old seasonality scan: some hours of the day might lean one way again and again.","fam":"seasonal","g":"G","cells":35,"share":0.0,"b":{"pf":0.79,"pf1":0.59,"pf2":1.07,"n":1791.0,"per_year":258.3,"nb_lo":0.79,"nb_hi":0.79,"mirror":0.58,"drift":0.81,"yrs_pos":2.0,"yrs":7.0,"sym":"XAUUSD","tf":"H1"},"r":[["narrow",{"s":0}],["loss",{"pf":0.79}],["recent",{"p1":0.59,"p2":1.07}]]},{"id":"res_hour13","no":156,"fa":"اثر ساعت روز: خرید در ساعت ۱۳:۰۰ سرور، یک ساعت","en":"Hour-of-day effect: buy the 13:00 server hour","dfa":"هر روز کاری در ساعت ۱۳:۰۰ به وقت سرور می‌خره و یک ساعت بعد، در بسته شدن همون کندل یک‌ساعته (۱۴:۰۰)، می‌فروشه؛ حد ضرر و تنظیم نداره. ایده از اسکن فصلی قدیمی اومده: شاید بعضی ساعت‌های روز به‌طور ثابت به یک سمت تمایل داشته باشن.","den":"Every weekday it buys at 13:00 server time and sells one hour later, at the close of that one-hour bar (14:00); it has no stop and no setting. The idea comes from the old seasonality scan: some hours of the day might lean one way again and again.","fam":"seasonal","g":"G","cells":35,"share":0.0,"b":{"pf":0.79,"pf1":0.75,"pf2":0.83,"n":1770.0,"per_year":255.2,"nb_lo":0.79,"nb_hi":0.79,"mirror":0.76,"drift":0.86,"yrs_pos":1.0,"yrs":7.0,"sym":"GER40","tf":"H1"},"r":[["narrow",{"s":0}],["loss",{"pf":0.79}],["drift",{"d":0.86,"pf":0.79}]]},{"id":"res_hour08","no":151,"fa":"اثر ساعت روز: خرید در ساعت ۰۸:۰۰ سرور، یک ساعت","en":"Hour-of-day effect: buy the 08:00 server hour","dfa":"هر روز کاری در ساعت ۰۸:۰۰ به وقت سرور می‌خره و یک ساعت بعد، در بسته شدن همون کندل یک‌ساعته (۰۹:۰۰)، می‌فروشه؛ حد ضرر و تنظیم نداره. ایده از اسکن فصلی قدیمی اومده: شاید بعضی ساعت‌های روز به‌طور ثابت به یک سمت تمایل داشته باشن.","den":"Every weekday it buys at 08:00 server time and sells one hour later, at the close of that one-hour bar (09:00); it has no stop and no setting. The idea comes from the old seasonality scan: some hours of the day might lean one way again and again.","fam":"seasonal","g":"G","cells":35,"share":0.0,"b":{"pf":0.78,"pf1":0.53,"pf2":0.9,"n":1085.0,"per_year":156.5,"nb_lo":0.78,"nb_hi":0.78,"mirror":0.66,"drift":0.86,"yrs_pos":1.0,"yrs":5.0,"sym":"GER40","tf":"H1"},"r":[["narrow",{"s":0}],["loss",{"pf":0.78}],["drift",{"d":0.86,"pf":0.78}]]},{"id":"res_hour22","no":165,"fa":"اثر ساعت روز: خرید در ساعت ۲۲:۰۰ سرور، یک ساعت","en":"Hour-of-day effect: buy the 22:00 server hour","dfa":"هر روز کاری در ساعت ۲۲:۰۰ به وقت سرور می‌خره و یک ساعت بعد، در بسته شدن همون کندل یک‌ساعته (۲۳:۰۰)، می‌فروشه؛ حد ضرر و تنظیم نداره. ایده از اسکن فصلی قدیمی اومده: شاید بعضی ساعت‌های روز به‌طور ثابت به یک سمت تمایل داشته باشن.","den":"Every weekday it buys at 22:00 server time and sells one hour later, at the close of that one-hour bar (23:00); it has no stop and no setting. The idea comes from the old seasonality scan: some hours of the day might lean one way again and again.","fam":"seasonal","g":"G","cells":35,"share":0.0,"b":{"pf":0.77,"pf1":0.66,"pf2":0.94,"n":1556.0,"per_year":243.8,"nb_lo":0.77,"nb_hi":0.77,"mirror":0.93,"drift":0.86,"yrs_pos":0.0,"yrs":7.0,"sym":"NAS100","tf":"H1"},"r":[["narrow",{"s":0}],["loss",{"pf":0.77}],["drift",{"d":0.86,"pf":0.77}]]},{"id":"res_hour14","no":157,"fa":"اثر ساعت روز: خرید در ساعت ۱۴:۰۰ سرور، یک ساعت","en":"Hour-of-day effect: buy the 14:00 server hour","dfa":"هر روز کاری در ساعت ۱۴:۰۰ به وقت سرور می‌خره و یک ساعت بعد، در بسته شدن همون کندل یک‌ساعته (۱۵:۰۰)، می‌فروشه؛ حد ضرر و تنظیم نداره. ایده از اسکن فصلی قدیمی اومده: شاید بعضی ساعت‌های روز به‌طور ثابت به یک سمت تمایل داشته باشن.","den":"Every weekday it buys at 14:00 server time and sells one hour later, at the close of that one-hour bar (15:00); it has no stop and no setting. The idea comes from the old seasonality scan: some hours of the day might lean one way again and again.","fam":"seasonal","g":"G","cells":35,"share":0.0,"b":{"pf":0.76,"pf1":0.7,"pf2":0.84,"n":1770.0,"per_year":255.2,"nb_lo":0.76,"nb_hi":0.76,"mirror":0.78,"drift":0.86,"yrs_pos":0.0,"yrs":7.0,"sym":"GER40","tf":"H1"},"r":[["narrow",{"s":0}],["loss",{"pf":0.76}],["drift",{"d":0.86,"pf":0.76}]]},{"id":"res_hour04","no":147,"fa":"اثر ساعت روز: خرید در ساعت ۰۴:۰۰ سرور، یک ساعت","en":"Hour-of-day effect: buy the 04:00 server hour","dfa":"هر روز کاری در ساعت ۰۴:۰۰ به وقت سرور می‌خره و یک ساعت بعد، در بسته شدن همون کندل یک‌ساعته (۰۵:۰۰)، می‌فروشه؛ حد ضرر و تنظیم نداره. ایده از اسکن فصلی قدیمی اومده: شاید بعضی ساعت‌های روز به‌طور ثابت به یک سمت تمایل داشته باشن.","den":"Every weekday it buys at 04:00 server time and sells one hour later, at the close of that one-hour bar (05:00); it has no stop and no setting. The idea comes from the old seasonality scan: some hours of the day might lean one way again and again.","fam":"seasonal","g":"G","cells":35,"share":0.0,"b":{"pf":0.75,"pf1":0.71,"pf2":0.79,"n":1791.0,"per_year":258.3,"nb_lo":0.75,"nb_hi":0.75,"mirror":0.67,"drift":0.81,"yrs_pos":0.0,"yrs":7.0,"sym":"XAUUSD","tf":"H1"},"r":[["narrow",{"s":0}],["loss",{"pf":0.75}],["drift",{"d":0.81,"pf":0.75}]]},{"id":"res_hour06","no":149,"fa":"اثر ساعت روز: خرید در ساعت ۰۶:۰۰ سرور، یک ساعت","en":"Hour-of-day effect: buy the 06:00 server hour","dfa":"هر روز کاری در ساعت ۰۶:۰۰ به وقت سرور می‌خره و یک ساعت بعد، در بسته شدن همون کندل یک‌ساعته (۰۷:۰۰)، می‌فروشه؛ حد ضرر و تنظیم نداره. ایده از اسکن فصلی قدیمی اومده: شاید بعضی ساعت‌های روز به‌طور ثابت به یک سمت تمایل داشته باشن.","den":"Every weekday it buys at 06:00 server time and sells one hour later, at the close of that one-hour bar (07:00); it has no stop and no setting. The idea comes from the old seasonality scan: some hours of the day might lean one way again and again.","fam":"seasonal","g":"G","cells":35,"share":0.0,"b":{"pf":0.7,"pf1":0.72,"pf2":0.67,"n":1791.0,"per_year":258.3,"nb_lo":0.7,"nb_hi":0.7,"mirror":0.5,"drift":0.87,"yrs_pos":0.0,"yrs":7.0,"sym":"US30","tf":"H1"},"r":[["narrow",{"s":0}],["loss",{"pf":0.7}],["drift",{"d":0.87,"pf":0.7}]]},{"id":"res_hour05","no":148,"fa":"اثر ساعت روز: خرید در ساعت ۰۵:۰۰ سرور، یک ساعت","en":"Hour-of-day effect: buy the 05:00 server hour","dfa":"هر روز کاری در ساعت ۰۵:۰۰ به وقت سرور می‌خره و یک ساعت بعد، در بسته شدن همون کندل یک‌ساعته (۰۶:۰۰)، می‌فروشه؛ حد ضرر و تنظیم نداره. ایده از اسکن فصلی قدیمی اومده: شاید بعضی ساعت‌های روز به‌طور ثابت به یک سمت تمایل داشته باشن.","den":"Every weekday it buys at 05:00 server time and sells one hour later, at the close of that one-hour bar (06:00); it has no stop and no setting. The idea comes from the old seasonality scan: some hours of the day might lean one way again and again.","fam":"seasonal","g":"G","cells":35,"share":0.0,"b":{"pf":0.66,"pf1":0.53,"pf2":0.84,"n":1791.0,"per_year":258.3,"nb_lo":0.66,"nb_hi":0.66,"mirror":0.59,"drift":0.81,"yrs_pos":0.0,"yrs":7.0,"sym":"XAUUSD","tf":"H1"},"r":[["narrow",{"s":0}],["loss",{"pf":0.66}],["drift",{"d":0.81,"pf":0.66}]]},{"id":"res_hour07","no":150,"fa":"اثر ساعت روز: خرید در ساعت ۰۷:۰۰ سرور، یک ساعت","en":"Hour-of-day effect: buy the 07:00 server hour","dfa":"هر روز کاری در ساعت ۰۷:۰۰ به وقت سرور می‌خره و یک ساعت بعد، در بسته شدن همون کندل یک‌ساعته (۰۸:۰۰)، می‌فروشه؛ حد ضرر و تنظیم نداره. ایده از اسکن فصلی قدیمی اومده: شاید بعضی ساعت‌های روز به‌طور ثابت به یک سمت تمایل داشته باشن.","den":"Every weekday it buys at 07:00 server time and sells one hour later, at the close of that one-hour bar (08:00); it has no stop and no setting. The idea comes from the old seasonality scan: some hours of the day might lean one way again and again.","fam":"seasonal","g":"G","cells":35,"share":0.0,"b":{"pf":0.6,"pf1":0.55,"pf2":0.67,"n":1800.0,"per_year":259.6,"nb_lo":0.6,"nb_hi":0.6,"mirror":0.53,"drift":0.77,"yrs_pos":0.0,"yrs":7.0,"sym":"USDJPY","tf":"H1"},"r":[["narrow",{"s":0}],["loss",{"pf":0.6}],["drift",{"d":0.77,"pf":0.6}]]},{"id":"ox_gapA","no":16,"fa":"الگوی گپ نوع A با فیلتر روند (آکسفورد، رتبه‌ی B)","en":"Gap pattern type A with trend filter (Oxfordstrat, site rating B)","dfa":"وقتی کندل با شکاف بالای سقف کندل قبل باز و بسته می‌شه و هم‌زمان سقف ۲۰ کندل رو می‌شکنه، در باز شدن کندل بعد می‌خره و ده کندل نگه می‌داره.","den":"When a bar gaps completely above the previous high and also makes a new 20-bar high, it buys at the next open and holds ten bars.","fam":"oxfordstrat","g":"G","cells":35,"share":0.029,"b":null,"r":[["few",{}]]}]};
@@ -249,8 +251,9 @@ fa:{prev:'پیش‌نمایش فقط برای محسن - منتشر نشده',go
  m:['<b>داده.</b> تاریخچه‌ی قیمت ۵ دقیقه‌ای متاتریدر برای ۳۵ بازار (شاخص‌ها، طلا، نفت، فارکس)، حدود ۷ سال.','<b>یک آزمون برای همه.</b> قانون ثابت، بدون تنظیم جدا برای هر بازار، هزینه‌ها ۱٫۵ برابر، هر دو نیمه، تنظیم‌های همسایه، قانونِ برعکس و خودِ بازار به‌عنوان کنترل.','<b>چه چیزی حساب نشده.</b> سوآپ شبانه، لغزش بیشتر از مدل هزینه، و اجرای لحظه‌ای. نتیجه‌ها در بسته شدنِ کندل‌اند.','<b>گذشته آینده نیست.</b> آزمونِ خوب ایده‌های ضعیف را کنار می‌گذارد؛ قول سود نمی‌دهد. این آموزش است، نه مشاوره‌ی مالی.'],
  foot:'AI Trading Room Lab · داده‌ی پژوهشی آموزشی. فقط نتیجه‌ی بک‌تست. عملکرد گذشته آینده را تضمین نمی‌کند. مشاوره‌ی مالی نیست. معامله ریسک ضرر دارد.'}};
 
-const X={en:{n:['The test','Grades','Graveyard','Method'],tag:'Live research · updated every few hours',
- h1:'Most trading ideas <span class="strike">fail</span>.',hp:'We test published trading strategies the same strict way on 35 markets and about 7 years of data, costs included. Then we show you which ones failed, and exactly why.',
+let storyHook=()=>{};const extra=()=>{$('sh').textContent=L==='fa'?'اسکرول کن':'Scroll';$('h-tag').textContent=X[L].tag};
+const X={en:{n:['The test','Grades','Graveyard','Method'],tag:'AI Trading Room Lab · strategy research',
+ h1:'Most trading ideas <em>fail</em>.',hp:'We test published trading strategies the same strict way on 35 markets and about 7 years of data, costs included. Then we show you which ones failed, and exactly why.',
  a:'Open the graveyard',b:'Watch a strategy get tested',k:['strategies tested','market × timeframe tests','markets','survived every check'],
  sk:'Scroll · one idea, four checks',lbl:'Illustration · not a real strategy',pfl:'profit factor',
  st:[['01','It looks amazing.','A rule from a video or a book. On the chart it climbs and climbs. This is where most people stop and start trading it.'],
@@ -259,8 +262,8 @@ const X={en:{n:['The test','Grades','Graveyard','Method'],tag:'Live research · 
      ['04','Beat a random entry.','Enter the same market at random times, 100 times. If our curve sits inside that cloud, it was luck, not skill.']],
  fin:'Graveyard',bk:'The grade book',bh:(a,t)=>`${a} of ${t} tests survived.`,bs:'Every idea is tested on every market and timeframe. Each test gets a grade from A (strong) to G (no edge).',
  ck:'The 5 checks',gk:'Open to everyone',lk:'Coming later',mk:'Method',early:'Early version · the full farm opens later',jb:'Sign up',jh:'Join AITR Lab, free',jp:'One email to sign in, no password. You will be first to know when the full farm opens.',jn:'Name (optional)',je:'Email',jok:'I understand this is research and education, not financial advice. Backtests do not guarantee future results.',jgo:'Send my sign-up link',jsent:e=>`Done. We sent a link to ${e}. Open it on this device to finish.`,jbad:'Enter a full email address.',jtick:'Please tick the box first.',jerr:'Something went wrong. Please try again in a minute.',jsoon:'Sign-up opens in a few days. Please come back soon.',jin:e=>`Signed in · ${e}`,jout:'Sign out',jxh:'Be first in line.',jxp:'Free account. One email when the full farm opens. No spam.'},
-fa:{n:['آزمون','درجه‌ها','گورستان','روش'],tag:'پژوهش زنده · هر چند ساعت به‌روز می‌شود',
- h1:'بیشترِ ایده‌های معاملاتی <span class="strike">شکست</span> می‌خورند.',hp:'استراتژی‌های منتشرشده را با یک آزمون سخت و یکسان روی ۳۵ بازار و حدود ۷ سال داده، با هزینه‌ها، تست می‌کنیم. بعد نشان می‌دهیم کدام شکست خوردند و دقیقاً چرا.',
+fa:{n:['آزمون','درجه‌ها','گورستان','روش'],tag:'AI Trading Room Lab · پژوهش استراتژی',
+ h1:'بیشترِ ایده‌های معاملاتی <em>شکست</em> می‌خورند.',hp:'استراتژی‌های منتشرشده را با یک آزمون سخت و یکسان روی ۳۵ بازار و حدود ۷ سال داده، با هزینه‌ها، تست می‌کنیم. بعد نشان می‌دهیم کدام شکست خوردند و دقیقاً چرا.',
  a:'گورستان را باز کن',b:'ببین یک استراتژی چطور تست می‌شود',k:['استراتژیِ تست‌شده','آزمونِ بازار × تایم‌فریم','بازار','از همه‌ی آزمون‌ها رد شدند'],
  sk:'اسکرول کن · یک ایده، چهار آزمون',lbl:'نمونه‌ی تصویری · استراتژی واقعی نیست',pfl:'ضریب سود',
  st:[['۰۱','عالی به نظر می‌رسد.','قانونی از یک ویدیو یا کتاب. روی نمودار مدام بالا می‌رود. بیشترِ آدم‌ها همین‌جا متوقف می‌شوند و با آن معامله می‌کنند.'],
@@ -269,7 +272,7 @@ fa:{n:['آزمون','درجه‌ها','گورستان','روش'],tag:'پژوهش
      ['۰۴','از ورودِ تصادفی بهتر باش.','همان بازار را ۱۰۰ بار در زمان‌های تصادفی وارد شو. اگر منحنیِ ما داخل آن ابر باشد، شانس بوده، نه مهارت.']],
  fin:'گورستان',bk:'دفترِ درجه‌ها',bh:(a,t)=>`${a} آزمون از ${t} زنده ماندند.`,bs:'هر ایده روی همه‌ی بازارها و تایم‌فریم‌ها تست می‌شود و هر آزمون درجه‌ای از A (قوی) تا G (بی‌لبه) می‌گیرد.',
  ck:'۵ آزمون',gk:'برای همه باز',lk:'به‌زودی',mk:'روش',early:'نسخه‌ی اولیه · مزرعه‌ی کامل بعداً باز می‌شود',jb:'ثبت‌نام',jh:'عضو AITR Lab شو، رایگان',jp:'ورود فقط با ایمیل، بدون رمز. وقتی مزرعه‌ی کامل باز شود اولین نفر خبردار می‌شوی.',jn:'نام (اختیاری)',je:'ایمیل',jok:'می‌دانم این پژوهش و آموزش است، نه مشاوره‌ی مالی. بک‌تست آینده را تضمین نمی‌کند.',jgo:'لینک ثبت‌نام را بفرست',jsent:e=>`انجام شد. یک لینک به ${e} فرستادیم. روی همین دستگاه بازش کن تا ثبت‌نام کامل شود.`,jbad:'یک ایمیل کامل وارد کن.',jtick:'لطفاً اول تیک را بزن.',jerr:'مشکلی پیش آمد. یک دقیقه‌ی دیگر دوباره امتحان کن.',jsoon:'ثبت‌نام تا چند روز دیگر باز می‌شود. لطفاً به‌زودی سر بزن.',jin:e=>`وارد شده · ${e}`,jout:'خروج',jxh:'جزو اولین‌ها باش.',jxp:'حساب رایگان. فقط یک ایمیل وقتی مزرعه‌ی کامل باز شود. بدون اسپم.'}};
-const GC={A:'#22c38e',B:'#7fd67a',C:'#c7d35a',D:'#f5b041',E:'#f08a4b',F:'#f0505a',G:'#8b5560'};
+const GC={A:'#2fd39b',B:'#8fe07c',C:'#cfd86a',D:'#e9b050',E:'#d9824a',F:'#e5525f',G:'#8b5560'};
 let L='en',F='all',Q='',SHOW=12,HL=null;try{const s=localStorage.getItem('aitr-pub-lang');if(s==='fa'||s==='en')L=s;else if((navigator.language||'').startsWith('fa'))L='fa'}catch(_){}
 const $=i=>document.getElementById(i),fmt=(n,d)=>Number(n).toLocaleString(L==='fa'?'fa-IR':'en-US',d==null?{}:{minimumFractionDigits:d,maximumFractionDigits:d}),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fx=o=>{const r={};for(const k in o){const v=o[k];r[k]=typeof v==='number'?fmt(v):esc(v)}return r};
@@ -287,22 +290,22 @@ function draw(){const t=T[L],x=X[L];document.documentElement.lang=L;document.doc
  const tp=P.rej.slice(0,24).map(r=>`<span>${esc(nm(r))} <b style="color:${GC[r.g]}">${r.g}</b>${r.b&&r.b.pf!=null?` <b class="${r.b.pf>=1?'up':'down'}">PF ${fmt(r.b.pf,2)}</b>`:''}</span>`).join('');$('tape').innerHTML=tp+tp;
  $('s-k').textContent=x.sk;$('s-lbl').textContent=x.lbl;$('s-pfl').textContent=x.pfl;$('steps-t').innerHTML=x.st.map((s,i)=>`<div class="stp" data-i="${i}"><div class="n">${s[0]} / ${L==='fa'?'۰۴':'04'}</div><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
  $('b-k').textContent=x.bk;$('b-h').textContent=x.bh(fmt(AB),fmt(TOT));$('b-s').textContent=x.bs;const mx=Math.max(...'ABCDEFG'.split('').map(g=>P.cellg[g]));
- $('bk').innerHTML='ABCDEFG'.split('').map(g=>`<div class="row"><span class="gd" style="background:${GC[g]}">${g}</span><div class="track"><i data-w="${Math.max(.8,100*Math.sqrt(P.cellg[g]/mx))}" style="background:${GC[g]}"></i></div><span class="c num">${fmt(P.cellg[g])}</span></div>`).join('');$('b-v').innerHTML=t.gc(fmt(AB),fmt(TOT));
+ $('bk').innerHTML='ABCDEFG'.split('').map(g=>`<div class="row"><span class="gd" style="background:${GC[g]}">${g}</span><div class="track"><i data-w="${Math.max(.8,100*Math.sqrt(P.cellg[g]/mx))}" style="background:${GC[g]};color:${GC[g]}"></i></div><span class="c num">${fmt(P.cellg[g])}</span></div>`).join('');$('b-v').innerHTML=t.gc(fmt(AB),fmt(TOT));
  $('c-k').textContent=x.ck;$('c-h').textContent=t.ph;$('c-s').textContent=t.ps;const used=new Set();
- $('ck').innerHTML=t.steps.map((s,i)=>{const ex=P.rej.find(r=>!used.has(r.id)&&r.r.some(z=>z[0]===s[2]))||P.rej.find(r=>r.r.some(z=>z[0]===s[2]));if(ex)used.add(ex.id);return `<div class="ck"><svg viewBox="0 0 200 84" preserveAspectRatio="none" aria-hidden="true">${ICON[s[2]]||''}</svg><div class="n">${fmt(i+1)} / ${fmt(5)}</div><h3>${s[0]}</h3><p>${s[1]}</p>${ex?`<button type="button" data-go="${ex.id}">${t.ex} ${esc(nm(ex))}</button>`:''}</div>`}).join('');
+ $('ck').innerHTML=t.steps.map((s,i)=>{const ex=P.rej.find(r=>!used.has(r.id)&&r.r.some(z=>z[0]===s[2]))||P.rej.find(r=>r.r.some(z=>z[0]===s[2]));if(ex)used.add(ex.id);return `<div class="ck glass"><svg viewBox="0 0 200 84" preserveAspectRatio="none" aria-hidden="true">${ICON[s[2]]||''}</svg><div class="n">${fmt(i+1)} / ${fmt(5)}</div><h3>${s[0]}</h3><p>${s[1]}</p>${ex?`<button type="button" data-go="${ex.id}">${t.ex} ${esc(nm(ex))}</button>`:''}</div>`}).join('');
  $('g-k').textContent=x.gk;$('g-h').textContent=t.rh;$('g-s').textContent=t.rs(fmt(P.rej.length));$('q').placeholder=t.q;$('more').textContent=t.more;
  const fams=[...new Set(P.rej.map(r=>r.fam))];$('chips').innerHTML=['all'].concat(fams).map(f=>`<button type="button" aria-pressed="${F===f}" data-f="${f}">${f==='all'?t.all:esc((P.fam[f]||[f,f])[L==='fa'?0:1])}</button>`).join('');cards();
- $('l-k').textContent=x.lk;$('l-h').textContent=t.lh;$('l-s').textContent=t.ls;$('later').innerHTML=[AB,18,'—'].map((v,i)=>`<div><b>${typeof v==='number'?fmt(v):v}</b><h3>${t.lk[i][0]}</h3><p>${t.lk[i][1]}</p></div>`).join('');
- $('m-k').textContent=x.mk;$('m-h').textContent=t.mh;$('rules').innerHTML=t.m.map(z=>`<p>${z.replace(/^<b>(.*?)<\/b>\s*/,'<b>$1</b>')}</p>`).join('');$('foot').textContent=t.foot;$('early').textContent=x.early;
- obs();story(true)}
+ $('l-k').textContent=x.lk;$('l-h').textContent=t.lh;$('l-s').textContent=t.ls;$('later').innerHTML=[AB,18,'—'].map((v,i)=>`<div class="glass"><b>${typeof v==='number'?fmt(v):v}</b><h3>${t.lk[i][0]}</h3><p>${t.lk[i][1]}</p></div>`).join('');
+ $('m-k').textContent=x.mk;$('m-h').textContent=t.mh;$('rules').innerHTML=t.m.map(z=>`<p class="glass">${z.replace(/^<b>(.*?)<\/b>\s*/,'<b>$1</b>')}</p>`).join('');$('foot').textContent=t.foot;$('early').textContent=x.early;
+ obs();storyHook();extra()}
 function spark(b){// before/after 2024 profit factor as two candles around the 1.0 line
  if(!b||b.pf1==null||b.pf2==null)return'';const y=v=>Math.max(4,Math.min(56,30-(Math.log(Math.max(.2,v))/Math.log(3))*26));const c=(x,v)=>{const top=Math.min(30,y(v)),h=Math.max(2,Math.abs(y(v)-30));return `<rect x="${x}" y="${top}" width="26" height="${h}" rx="3" fill="${v>=1?'#22c38e':'#f0505a'}"/>`};
  return `<svg viewBox="0 0 96 60" aria-hidden="true"><line x1="0" y1="30" x2="96" y2="30" stroke="#475569" stroke-width="1.5" stroke-dasharray="3 3"/>${c(16,b.pf1)}${c(56,b.pf2)}</svg>`}
 function cards(){const t=T[L],q=Q.trim().toLowerCase();let A=P.rej.filter(r=>(F==='all'||r.fam===F)&&(!q||(r.en+' '+r.fa+' '+r.den+' '+r.dfa).toLowerCase().includes(q)));if(HL&&!A.slice(0,SHOW).some(r=>r.id===HL)){const h=P.rej.find(r=>r.id===HL);if(h)A=[h].concat(A.filter(r=>r.id!==HL))}
  $('cnt').textContent=fmt(Math.min(SHOW,A.length))+' / '+fmt(A.length);
- $('cards').innerHTML=A.slice(0,SHOW).map(r=>{const b=r.b;return `<article class="card${r.id===HL?' hl':''}" id="c-${r.id}"><div class="top"><h3>${esc(nm(r))}</h3><span class="gd" style="background:${GC[r.g]};color:#fff">${r.g}</span></div><div class="meta">${esc((P.fam[r.fam]||[r.fam,r.fam])[L==='fa'?0:1])} · ${t.cells(fmt(r.cells))} · ${t.pos(fmt(Math.round(r.share*100)))}</div><p class="rule">${esc(L==='fa'?r.dfa:r.den)}</p>${b?`<div class="mini">${spark(b)}<dl><dt>${t.nm[0]}</dt><dd>${esc(b.sym)} ${esc(b.tf)}</dd><dt>${t.nm[1]}</dt><dd class="${(b.pf||0)>=1?'up':'down'}">${b.pf==null?'—':fmt(b.pf,2)}</dd><dt>${t.nm[2]}</dt><dd>${b.pf1==null?'—':fmt(b.pf1,2)} / ${b.pf2==null?'—':fmt(b.pf2,2)}</dd><dt>${t.nm[3]}</dt><dd>${b.per_year==null?'—':fmt(b.per_year)}</dd></dl></div>`:''}<ul class="why">${r.r.map(z=>`<li>${t.R[z[0]](fx(z[1]))}</li>`).join('')}</ul></article>`}).join('');$('more').hidden=A.length<=SHOW}
+ $('cards').innerHTML=A.slice(0,SHOW).map(r=>{const b=r.b;return `<article class="card glass${r.id===HL?' hl':''}" id="c-${r.id}"><div class="top"><h3>${esc(nm(r))}</h3><span class="gd" style="background:${GC[r.g]};color:#fff">${r.g}</span></div><div class="meta">${esc((P.fam[r.fam]||[r.fam,r.fam])[L==='fa'?0:1])} · ${t.cells(fmt(r.cells))} · ${t.pos(fmt(Math.round(r.share*100)))}</div><p class="rule">${esc(L==='fa'?r.dfa:r.den)}</p>${b?`<div class="mini">${spark(b)}<dl><dt>${t.nm[0]}</dt><dd>${esc(b.sym)} ${esc(b.tf)}</dd><dt>${t.nm[1]}</dt><dd class="${(b.pf||0)>=1?'up':'down'}">${b.pf==null?'—':fmt(b.pf,2)}</dd><dt>${t.nm[2]}</dt><dd>${b.pf1==null?'—':fmt(b.pf1,2)} / ${b.pf2==null?'—':fmt(b.pf2,2)}</dd><dt>${t.nm[3]}</dt><dd>${b.per_year==null?'—':fmt(b.per_year)}</dd></dl></div>`:''}<ul class="why">${r.r.map(z=>`<li>${t.R[z[0]](fx(z[1]))}</li>`).join('')}</ul></article>`}).join('');$('more').hidden=A.length<=SHOW}
 const save=()=>{try{localStorage.setItem('aitr-pub-lang',L)}catch(_){}};
-$('lang-en').onclick=()=>{L='en';save();draw();hero.relabel()};$('lang-fa').onclick=()=>{L='fa';save();draw();hero.relabel()};
+$('lang-en').onclick=()=>{L='en';save();draw()};$('lang-fa').onclick=()=>{L='fa';save();draw()};
 $('chips').onclick=e=>{const b=e.target.closest('[data-f]');if(!b)return;F=b.dataset.f;SHOW=12;HL=null;draw()};
 $('q').oninput=e=>{Q=e.target.value;SHOW=12;HL=null;cards()};$('more').onclick=()=>{SHOW+=12;cards()};
 $('ck').onclick=e=>{const b=e.target.closest('[data-go]');if(!b)return;HL=b.dataset.go;F='all';Q='';$('q').value='';draw();setTimeout(()=>{const c=$('c-'+HL);if(c)c.scrollIntoView({behavior:'smooth',block:'center'})},60)};
@@ -313,51 +316,6 @@ let io;function obs(){if(!('IntersectionObserver'in window)){document.querySelec
  document.querySelectorAll('.rv:not(.in)').forEach(e=>io.observe(e));document.querySelectorAll('.rv.in .track i').forEach(i=>i.style.width=i.dataset.w+'%')}
 function countUp(){if(still)return;document.querySelectorAll('.kpi b[data-to]').forEach((b,k)=>{const to=+b.dataset.to,t0=performance.now()+k*120;const f=n=>{const p=Math.min(1,Math.max(0,(n-t0)/1400)),e=1-Math.pow(1-p,3);b.textContent=fmt(Math.round(to*e));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
 
-// ---------- HERO: a live candle chart that keeps printing ----------
-const hero=(()=>{const cv=$('hc'),cx=cv.getContext('2d');let W=0,H=0,dpr=1,C=[],px=-1,py=-1,last=0,lab='';let s=20261221;const rnd=()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296};
- const gauss=()=>{let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(6.283*v)};
- let price=100,vol=.9,trend=0;const next=()=>{vol=.85*vol+.15*(.6+rnd()*1.2);trend=.92*trend+.08*gauss()*.5;const o=price,c=o+trend+gauss()*vol,h=Math.max(o,c)+Math.abs(gauss())*vol*.7,l=Math.min(o,c)-Math.abs(gauss())*vol*.7;price=c;return{o,h,l,c,t:0}};
- for(let i=0;i<160;i++){const k=next();k.t=1;C.push(k)}
- const fit=()=>{dpr=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;cx.setTransform(dpr,0,0,dpr,0,0)};
- function frame(now){if(!W)fit();const cw=W<620?9:12,n=Math.ceil(W/cw)+2,vis=C.slice(-n);let lo=Infinity,hi=-Infinity;vis.forEach(k=>{lo=Math.min(lo,k.l);hi=Math.max(hi,k.h)});const pad=(hi-lo)*.12;lo-=pad;hi+=pad;
-  const top=H*.12,bot=H*.88,Y=v=>bot-(v-lo)/(hi-lo)*(bot-top);cx.clearRect(0,0,W,H);
-  cx.strokeStyle='rgba(255,255,255,.045)';cx.lineWidth=1;for(let g=0;g<6;g++){const y=top+(bot-top)*g/5;cx.beginPath();cx.moveTo(0,y);cx.lineTo(W,y);cx.stroke()}
-  // moving average
-  cx.beginPath();cx.strokeStyle='rgba(245,176,65,.55)';cx.lineWidth=1.6;vis.forEach((k,i)=>{const a=C.slice(Math.max(0,C.length-n+i-19),C.length-n+i+1),m=a.reduce((q,z)=>q+z.c,0)/a.length,x=W-(vis.length-i)*cw+cw/2;i?cx.lineTo(x,Y(m)):cx.moveTo(x,Y(m))});cx.stroke();
-  vis.forEach((k,i)=>{const x=W-(vis.length-i)*cw+cw/2,up=k.c>=k.o,col=up?'#22c38e':'#f0505a',a=Math.min(1,k.t);cx.globalAlpha=.5+.5*a;cx.strokeStyle=col;cx.fillStyle=col;cx.beginPath();cx.moveTo(x,Y(k.h));cx.lineTo(x,Y(k.l));cx.lineWidth=1.2;cx.stroke();
-   const yo=Y(k.o),yc=Y(k.o+(k.c-k.o)*a);cx.fillRect(x-cw*.34,Math.min(yo,yc),cw*.68,Math.max(1.5,Math.abs(yc-yo)))});cx.globalAlpha=1;
-  const lk=C[C.length-1],ly=Y(lk.o+(lk.c-lk.o)*Math.min(1,lk.t));cx.setLineDash([4,4]);cx.strokeStyle='rgba(242,245,249,.35)';cx.beginPath();cx.moveTo(0,ly);cx.lineTo(W,ly);cx.stroke();cx.setLineDash([]);
-  if(px>=0){cx.strokeStyle='rgba(242,245,249,.28)';cx.setLineDash([3,4]);cx.beginPath();cx.moveTo(px,0);cx.lineTo(px,H);cx.moveTo(0,py);cx.lineTo(W,py);cx.stroke();cx.setLineDash([]);
-   const tx=lab,tw=cx.measureText(tx).width;cx.font='600 12px Inter,system-ui';const bw=cx.measureText(tx).width+16;cx.fillStyle='#f5b041';cx.fillRect(Math.min(W-bw-4,px+10),py-24,bw,20);cx.fillStyle='#1a1300';cx.fillText(tx,Math.min(W-bw-4,px+10)+8,py-10)}
-  if(!still){const dt=Math.min(60,now-(last||now));last=now;lk.t+=dt/900;if(lk.t>=1){lk.t=1;C.push(next());if(C.length>400)C.shift()}}}
- let raf=0,on=true;const loop=t=>{frame(t);raf=on&&!document.hidden?requestAnimationFrame(loop):0};
- new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on&&!raf)raf=requestAnimationFrame(loop)}).observe(cv);
- addEventListener('resize',()=>{fit()});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&on&&!raf)raf=requestAnimationFrame(loop)});
- const mv=e=>{const r=cv.getBoundingClientRect(),p=e.touches?e.touches[0]:e;px=p.clientX-r.left;py=p.clientY-r.top};cv.parentElement.addEventListener('pointermove',mv,{passive:true});cv.parentElement.addEventListener('pointerleave',()=>{px=-1});
- const relabel=()=>{lab=L==='fa'?'شکست یا لبه؟':'edge or luck?'};relabel();fit();raf=requestAnimationFrame(loop);return{relabel}})();
-
-// ---------- STORY: one illustrative curve, four checks, driven by scroll ----------
-const story=(()=>{const cv=$('sc'),cx=cv.getContext('2d');let W=0,H=0,cur=-1,P0=0,Pt=0,raf=0;let s=7;const rnd=()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296};const g=()=>{let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(6.283*v)};
- const N=240,noise=[],RW=[];for(let i=0;i<N;i++)noise.push(g());for(let r=0;r<40;r++){const a=[0];for(let i=1;i<N;i++)a.push(a[i-1]+g()*1.05+.06);RW.push(a)}
- const curve=p=>{// p: 0..3 continuous stage
-  const cost=Math.min(1,Math.max(0,p-0.6)),half=Math.min(1,Math.max(0,p-1.6));const a=[0];for(let i=1;i<N;i++){const drift=.42-.28*cost-(i>N/2?.24*half:0);a.push(a[i-1]+drift+noise[i]*1.05)}return a};
- const fit=()=>{const d=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;cx.setTransform(d,0,0,d,0,0)};
- function paint(p){if(!W)fit();const a=curve(p),rw=Math.min(1,Math.max(0,(p-2.2)/.6)),show=Math.min(1,p*1.6+.25);let lo=-30,hi=110;const X=i=>14+(W-28)*i/(N-1),Y=v=>H-26-(v-lo)/(hi-lo)*(H-70);
-  cx.clearRect(0,0,W,H);cx.strokeStyle='rgba(255,255,255,.05)';for(let k=0;k<5;k++){const y=50+(H-76)*k/4;cx.beginPath();cx.moveTo(0,y);cx.lineTo(W,y);cx.stroke()}
-  cx.strokeStyle='rgba(255,255,255,.18)';cx.setLineDash([4,4]);cx.beginPath();cx.moveTo(0,Y(0));cx.lineTo(W,Y(0));cx.stroke();cx.setLineDash([]);
-  const half=Math.min(1,Math.max(0,p-1.6));if(half>0){cx.fillStyle=`rgba(240,80,90,${.08*half})`;cx.fillRect(X(N/2),40,W-X(N/2),H-60);cx.globalAlpha=half;cx.fillStyle='#f0505a';cx.font='700 12px Inter,system-ui';cx.fillText('2024 →',X(N/2)+8,58);cx.globalAlpha=1;cx.strokeStyle='rgba(240,80,90,.6)';cx.beginPath();cx.moveTo(X(N/2),40);cx.lineTo(X(N/2),H-20);cx.stroke()}
-  if(rw>0){RW.forEach(r=>{cx.strokeStyle=`rgba(160,174,192,${.38*rw})`;cx.lineWidth=1.3;cx.beginPath();r.forEach((v,i)=>i?cx.lineTo(X(i),Y(v)):cx.moveTo(X(i),Y(v)));cx.stroke()})}
-  const m=Math.floor((N-1)*show),endv=a[m],col=endv>40?'#22c38e':endv>10?'#f5b041':'#f0505a';
-  const gr=cx.createLinearGradient(0,40,0,H);gr.addColorStop(0,col+'55');gr.addColorStop(1,col+'00');cx.beginPath();cx.moveTo(X(0),Y(0));for(let i=0;i<=m;i++)cx.lineTo(X(i),Y(a[i]));cx.lineTo(X(m),Y(lo));cx.lineTo(X(0),Y(lo));cx.closePath();cx.fillStyle=gr;cx.fill();
-  cx.beginPath();for(let i=0;i<=m;i++)i?cx.lineTo(X(i),Y(a[i])):cx.moveTo(X(i),Y(a[i]));cx.strokeStyle=col;cx.lineWidth=3;cx.lineJoin='round';cx.stroke();
-  cx.fillStyle=col;cx.beginPath();cx.arc(X(m),Y(a[m]),5,0,6.283);cx.fill();cx.strokeStyle=col+'66';cx.lineWidth=6;cx.beginPath();cx.arc(X(m),Y(a[m]),10,0,6.283);cx.stroke();
-  // illustrative profit factor readout follows the stage
-  const pf=[2.1,1.12,.97,.97][Math.min(3,Math.round(p))];const el=$('s-pf');el.textContent=fmt(pf,2);el.style.color=pf>=1.3?'#22c38e':pf>=1?'#f5b041':'#f0505a'}
- const prog=()=>{const st=$('story'),r=st.getBoundingClientRect(),h=st.offsetHeight-innerHeight;return Math.min(1,Math.max(0,-r.top/h))};
- const tick=()=>{Pt=prog()*3.6;P0+=(Pt-P0)*(still?1:.12);paint(Math.min(3,P0));const i=Math.min(3,Math.floor(P0+.25));if(i!==cur){cur=i;document.querySelectorAll('.stp').forEach(e=>e.classList.toggle('on',+e.dataset.i===i));document.querySelectorAll('#dots i').forEach((d,k)=>d.classList.toggle('on',k<=i))}
-  raf=Math.abs(Pt-P0)>.002?requestAnimationFrame(tick):0};
- addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(tick)},{passive:true});addEventListener('resize',()=>{fit();if(!raf)raf=requestAnimationFrame(tick)});
- return f=>{if(f)cur=-1;fit();if(!raf)raf=requestAnimationFrame(tick)}})();
 draw();countUp();
 // ---------- sign-up (Supabase email link, no password) ----------
 const sb=(SB.url.startsWith('https://')&&SB.key.length>20&&window.supabase)?supabase.createClient(SB.url,SB.key):null;let USER=null;
@@ -373,6 +331,99 @@ let lastSend=0;$('jf').addEventListener('submit',async e=>{e.preventDefault();co
   if(error)throw error;lastSend=Date.now();say(x.jsent(em),1)}catch(err){say(x.jerr)}finally{$('j-go').disabled=false}});
 if(sb){sb.auth.getSession().then(({data})=>{USER=data.session?data.session.user:null;joinText()});sb.auth.onAuthStateChange((_,ses)=>{USER=ses?ses.user:null;joinText()})}
 joinText();$('lang-en').addEventListener('click',joinText);$('lang-fa').addEventListener('click',joinText);
+
+// ---------- 3D: one scene that transforms as you scroll ----------
+(function(){const cv=$('gl');if(!window.THREE){cv.style.display='none';$('dim').style.opacity=.0;return}
+ let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'})}catch(e){cv.style.display='none';return}
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches,mob=matchMedia('(max-width:700px)').matches;
+ R.outputEncoding=THREE.sRGBEncoding;R.toneMapping=THREE.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
+ const S=new THREE.Scene();S.background=new THREE.Color(0x05070b);S.fog=new THREE.FogExp2(0x05070b,0.012);
+ const cam=new THREE.PerspectiveCamera(40,1,0.1,400);
+ // studio environment for glossy reflections
+ {const env=new THREE.Scene();env.add(new THREE.Mesh(new THREE.SphereGeometry(50,32,16),new THREE.MeshBasicMaterial({color:0x07090d,side:THREE.BackSide})));
+  const pan=(w,h,c,x,y,z)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:c,side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);env.add(m)};
+  pan(30,6,0xffffff,0,30,10);pan(8,30,0xf3dca4,-34,4,-8);pan(8,24,0x9fd8ff,36,2,6);pan(40,3,0xffe6b0,0,-20,-30);pan(14,14,0x2fd39b,10,10,-40);
+  const pm=new THREE.PMREMGenerator(R);S.environment=pm.fromScene(env,0.03).texture}
+ S.add(new THREE.AmbientLight(0xffffff,0.15));const key=new THREE.DirectionalLight(0xfff1d6,1.4);key.position.set(10,20,14);S.add(key);
+ const rimG=new THREE.PointLight(0xd9b56a,2.2,80);rimG.position.set(-18,6,-6);S.add(rimG);const rimB=new THREE.PointLight(0x2fd39b,1.2,70);rimB.position.set(20,-4,8);S.add(rimB);
+ let sd=20261221;const rnd=()=>{sd=(sd*1664525+1013904223)>>>0;return sd/4294967296};const gs=()=>{let u=0,v=0;while(!u)u=rnd();while(!v)v=rnd();return Math.sqrt(-2*Math.log(u))*Math.cos(6.283*v)};
+ const sm=t=>{t=Math.min(1,Math.max(0,t));return t*t*(3-2*t)},mix=(a,b,t)=>a+(b-a)*t,clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
+ // candles (decorative random walk)
+ const N=mob?30:50,W=mob?22:40,dx=W/(N-1),C=[];{let p=0,tr=0;for(let i=0;i<N;i++){tr=.9*tr+.1*gs()*.9+.035;const o=p,c=o+tr+gs()*.55,h=Math.max(o,c)+Math.abs(gs())*.35,l=Math.min(o,c)-Math.abs(gs())*.35;p=c;C.push({o,c,h,l})}}
+ const lo=Math.min(...C.map(k=>k.l)),hi=Math.max(...C.map(k=>k.h)),ky=(mob?13:15)/(hi-lo),cy=v=>(v-lo)*ky-4;
+ const noise=[];for(let i=0;i<N;i++)noise.push(gs());
+ const mat=new THREE.MeshPhysicalMaterial({metalness:.35,roughness:.12,clearcoat:1,clearcoatRoughness:.04,envMapIntensity:1.6,reflectivity:.9});
+ const box=new THREE.BoxGeometry(1,1,1);{const p=box.attributes.position;for(let i=0;i<p.count;i++){}}
+ const bodies=new THREE.InstancedMesh(box,mat,N),wicks=new THREE.InstancedMesh(new THREE.CylinderGeometry(.06,.06,1,8),new THREE.MeshPhysicalMaterial({color:0xd9b56a,metalness:1,roughness:.2,envMapIntensity:1.5}),N);
+ bodies.instanceMatrix.setUsage(THREE.DynamicDrawUsage);wicks.instanceMatrix.setUsage(THREE.DynamicDrawUsage);const G=new THREE.Group();G.add(bodies,wicks);S.add(G);
+ const cUp=new THREE.Color(0x2fd39b),cDn=new THREE.Color(0xff4d5e),cGold=new THREE.Color(0xe7c47a),cTmp=new THREE.Color(),cTmp2=new THREE.Color();
+ for(let i=0;i<N;i++)bodies.setColorAt(i,C[i].c>=C[i].o?cUp:cDn);
+ // illustrative equity curves
+ const yUp=i=>{const t=i/(N-1);return -3+13*Math.pow(t,1.15)+noise[i]*.35},yCost=i=>{const t=i/(N-1);return -3+4.2*t+noise[i]*.45},
+  fall=i=>{const t=i/(N-1);return t<=.5?0:-(t-.5)*2*6.5};
+ // ghost random-entry curves
+ const ghosts=new THREE.Group();S.add(ghosts);const gMat=new THREE.LineBasicMaterial({color:0xaeb6c4,transparent:true,opacity:0,depthWrite:false});
+ for(let r=0;r<(mob?18:30);r++){let y=-3;const pts=[];for(let i=0;i<N;i++){y+=gs()*.62+.05;pts.push(new THREE.Vector3(-W/2+i*dx,y,(rnd()-.5)*5))}ghosts.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts),gMat))}
+ // 2024 split: a red glass blade
+ const blade=new THREE.Mesh(new THREE.PlaneGeometry(.12,26),new THREE.MeshBasicMaterial({color:0xff4d5e,transparent:true,opacity:0}));blade.position.set(0,3,0);S.add(blade);
+ const veil=new THREE.Mesh(new THREE.PlaneGeometry(W/2+2,26),new THREE.MeshBasicMaterial({color:0xff4d5e,transparent:true,opacity:0,depthWrite:false}));veil.position.set(W/4+1,3,-3);S.add(veil);
+ // luxury decor: golden orbit rings + floating glass shards + dust
+ const rings=new THREE.Group();S.add(rings);const rMat=new THREE.MeshPhysicalMaterial({color:0xd9b56a,metalness:1,roughness:.18,envMapIntensity:2});
+ [[24,.06,1.2],[30,.04,-.8],[19,.05,.5]].forEach(([r,t,tilt],k)=>{const m=new THREE.Mesh(new THREE.TorusGeometry(r,t,12,180),rMat);m.rotation.x=Math.PI/2+tilt*.35;m.rotation.y=tilt*.2;m.userData.s=.04+k*.02;rings.add(m)});
+ const shards=new THREE.Group();S.add(shards);const shMat=new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:.05,transmission:.92,thickness:1.2,clearcoat:1,envMapIntensity:2,transparent:true,opacity:.95});
+ for(let k=0;k<(mob?7:12);k++){const g=[new THREE.OctahedronGeometry(1.2),new THREE.TetrahedronGeometry(1.4),new THREE.IcosahedronGeometry(1,0)][k%3];const m=new THREE.Mesh(g,shMat);
+  const a=rnd()*6.283,r=16+rnd()*16;m.position.set(Math.cos(a)*r,-4+rnd()*18,Math.sin(a)*r-6);m.userData={a,r,y:m.position.y,sp:.05+rnd()*.1,rx:rnd(),ry:rnd()};m.scale.setScalar(.5+rnd()*1.1);shards.add(m)}
+ {const n=mob?700:1500,p=new Float32Array(n*3);for(let i=0;i<n;i++){p[i*3]=(rnd()-.5)*140;p[i*3+1]=(rnd()-.3)*80;p[i*3+2]=(rnd()-.7)*120}const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));
+  S.add(new THREE.Points(g,new THREE.PointsMaterial({color:0xf3dca4,size:.18,transparent:true,opacity:.55,depthWrite:false})))}
+ // the field: one block per tested cell, graded A..G
+ const GR=[['A',P.cellg.A,0x2fd39b,3.4],['B',P.cellg.B,0x8fe07c,2.2],['C',P.cellg.C,0xcfd86a,.9],['D',P.cellg.D,0xe9b050,.6],['E',P.cellg.E,0x8a5a3c,.3],['F',P.cellg.F,0x5a3530,.2],['G',P.cellg.G,0x2a2226,.12]];
+ const TOTc=GR.reduce((a,g)=>a+g[1],0),FN=Math.ceil(Math.sqrt(TOTc)),sp=.42,field=new THREE.InstancedMesh(new THREE.BoxGeometry(sp*.86,1,sp*.86).translate(0,.5,0),new THREE.MeshPhysicalMaterial({metalness:.3,roughness:.25,clearcoat:.6,envMapIntensity:1.2}),TOTc);
+ const FH=new Float32Array(TOTc),FP=new Float32Array(TOTc*2);{const idx=[...Array(FN*FN).keys()];for(let i=idx.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[idx[i],idx[j]]=[idx[j],idx[i]]}let k=0;const c=new THREE.Color();
+  GR.forEach(g=>{for(let n=0;n<g[1];n++,k++){const q=idx[k];FP[k*2]=(q%FN-FN/2)*sp;FP[k*2+1]=(Math.floor(q/FN)-FN/2)*sp;FH[k]=g[3]*(.75+rnd()*.5);c.set(g[2]);field.setColorAt(k,c)}})}
+ field.position.set(0,-16,-4);field.instanceMatrix.setUsage(THREE.DynamicDrawUsage);S.add(field);const fm=new THREE.Matrix4();let fieldGrow=-1;
+ const setField=gk=>{if(Math.abs(gk-fieldGrow)<.004)return;fieldGrow=gk;for(let k=0;k<TOTc;k++){const d=Math.hypot(FP[k*2],FP[k*2+1])/(FN*sp*.7),loc=sm((gk*1.4-d*.6)/.5);fm.makeScale(1,Math.max(.001,FH[k]*loc),1);fm.setPosition(FP[k*2],0,FP[k*2+1]);field.setMatrixAt(k,fm)}field.instanceMatrix.needsUpdate=true};setField(0);
+ const glow=new THREE.PointLight(0x2fd39b,0,60);glow.position.set(0,-6,-4);S.add(glow);
+ // camera path over journey progress
+ const K=mob?[[0,[0,2,40],[0,-6,0]],[.16,[0,2,40],[0,-6,0]],[.38,[-9,6,38],[0,-1,0]],[.56,[9,4,36],[0,-1,0]],[.74,[0,3,38],[0,-2,0]],[.9,[-5,8,40],[0,-3,0]],[1,[0,18,32],[0,-15,-4]]]
+  :[[0,[-2,4,31],[-9,3.5,0]],[.16,[-2,4,31],[-9,3.5,0]],[.24,[2,4,32],[0,3,0]],[.38,[-14,8,28],[0,3,0]],[.56,[14,5,27],[0,2,0]],[.74,[0,4,30],[0,1,0]],[.9,[-8,10,32],[0,0,0]],[1,[0,16,24],[0,-15,-4]]];
+ const va=new THREE.Vector3(),vb=new THREE.Vector3(),lk=new THREE.Vector3(),la=new THREE.Vector3(),M=new THREE.Matrix4(),Q=new THREE.Quaternion(),E=new THREE.Euler(),Pv=new THREE.Vector3(),Sv=new THREE.Vector3();
+ let Pp=0,mx=0,my=0,T=0;const prog=()=>{const j=$('journey'),h=j.offsetHeight-innerHeight;return clamp(scrollY/h,0,1)};
+ const fit=()=>{const w=innerWidth,h=innerHeight;R.setPixelRatio(Math.min(devicePixelRatio||1,mob?1.6:1.8));R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?52:40;cam.updateProjectionMatrix()};
+ const ys=new Float32Array(N);let curStep=-1;
+ function frame(){const target=isFinite(FORCE)?FORCE:prog();Pp+=(target-Pp)*(still?1:.075);const p=Pp;
+  const s1=sm((p-.16)/.14),s2=sm((p-.42)/.1),s3=sm((p-.6)/.1),s4=sm((p-.76)/.08),s5=sm((p-.9)/.1);
+  for(let i=0;i<N;i++)ys[i]=mix(yUp(i),yCost(i),s2)+fall(i)*s3;
+  for(let i=0;i<N;i++){const k=C[i],st=clamp(s1*1.6-(i/N)*.6,0,1),e=sm(st),x=-W/2+i*dx;
+   const ang=Math.atan2((ys[Math.min(N-1,i+1)]-ys[Math.max(0,i-1)]),2*dx);
+   const cyo=(cy(k.o)+cy(k.c))/2,ch=Math.max(.12,Math.abs(cy(k.c)-cy(k.o)));
+   const fly=sm(s5*1.3-(i/N)*.3);
+   Pv.set(x,mix(cyo,ys[i],e),0);Pv.y=mix(Pv.y,-16,fly);Pv.z=mix(0,-4+(rnd()-.5)*.0,fly);
+   E.set(0,e*.0,ang*e+fly*2.5*(i%2?1:-1));Q.setFromEuler(E);
+   Sv.set(mix(.78,dx*1.12/Math.cos(ang),e),mix(ch,.42,e),mix(.78,1.3,e));Sv.multiplyScalar(1-fly*.85);M.compose(Pv,Q,Sv);bodies.setMatrixAt(i,M);
+   const wh=(cy(k.h)-cy(k.l))*(1-e);Pv.set(x,(cy(k.h)+cy(k.l))/2,0);Q.identity();Sv.set(1,Math.max(.001,wh),1);M.compose(Pv,Q,Sv);wicks.setMatrixAt(i,M);
+   const base=k.c>=k.o?cUp:cDn;cTmp.copy(base).lerp(i/N>.5&&s3>0?cDn:(s2>.5?cGold:cUp),e);if(i/N<=.5&&s2>0)cTmp.lerp(cGold,s2*e);bodies.setColorAt(i,cTmp)}
+  bodies.instanceMatrix.needsUpdate=true;wicks.instanceMatrix.needsUpdate=true;bodies.instanceColor.needsUpdate=true;
+  gMat.opacity=.42*s4*(1-s5);ghosts.visible=gMat.opacity>.01;blade.material.opacity=.85*s3*(1-s5);veil.material.opacity=.08*s3*(1-s5);
+  setField(s5);glow.intensity=2.2*s5;
+  // camera
+  let i=0;while(i<K.length-2&&p>K[i+1][0])i++;const a=K[i],b=K[i+1],t=sm((p-a[0])/(b[0]-a[0]));va.fromArray(a[1]).lerp(vb.fromArray(b[1]),t);lk.fromArray(a[2]).lerp(la.fromArray(b[2]),t);
+  const orb=still?0:Math.sin(T*.00018)*1.6;cam.position.set(va.x+mx*2.2+orb,va.y-my*1.4,va.z);cam.lookAt(lk);
+  rings.children.forEach((r,k)=>{r.rotation.z=T*.0001*(k%2?-1:1)*(1+k*.4)});rings.position.y=3-s5*6;
+  shards.children.forEach(m=>{const u=m.userData,a=u.a+T*.00004*u.sp*10;m.position.x=Math.cos(a)*u.r;m.position.z=Math.sin(a)*u.r-6;m.position.y=u.y+Math.sin(T*.0006+u.a)*.8;m.rotation.x=T*.0003*u.rx;m.rotation.y=T*.0004*u.ry});
+  R.render(S,cam);
+  // overlay
+  const heroOn=p<.13;$('hero').style.opacity=heroOn?1-sm((p-.06)/.07):0;$('hero').style.transform=`translateY(${-p*120}px)`;$('hero').style.pointerEvents=heroOn?'':'none';
+  const stOn=p>.17&&p<.94;$('steps').classList.toggle('on',stOn);$('hud').classList.toggle('on',stOn);
+  const step=p<.42?0:p<.6?1:p<.76?2:3;if(step!==curStep){curStep=step;document.querySelectorAll('.stp').forEach(e=>e.classList.toggle('on',+e.dataset.i===step));document.querySelectorAll('#dots i').forEach((d,k)=>d.classList.toggle('on',k<=step))}
+  const pf=[2.1,1.12,.97,.97][step],el=$('s-pf');if(el.dataset.v!=String(pf)){el.dataset.v=pf;el.textContent=fmt(pf,2);el.style.color=pf>=1.3?'#2fd39b':pf>=1?'#e7c47a':'#ff5d6c'}
+  const after=clamp((scrollY-($('journey').offsetHeight-innerHeight))/(innerHeight*.8),0,1);$('dim').style.opacity=(.12+.72*after).toFixed(3)}
+ const FORCE=parseFloat(new URLSearchParams(location.search).get('p'));
+ let raf=0,vis=true,last=0;function loop(t){T=t;const below=scrollY>$('journey').offsetHeight+innerHeight*2;if(!below||t-last>66){last=t;frame()}raf=vis&&!still?requestAnimationFrame(loop):0}
+ storyHook=()=>{curStep=-1};addEventListener('resize',()=>{fit()});addEventListener('scroll',()=>{if(still||!raf)requestAnimationFrame(t=>{T=t;frame()})},{passive:true});
+ addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5},{passive:true});
+ document.addEventListener('visibilitychange',()=>{vis=!document.hidden;if(vis&&!raf&&!still)raf=requestAnimationFrame(loop)});
+ fit();raf=requestAnimationFrame(loop);if(still)frame()})();
+
 </script>
 </body>
 </html>
