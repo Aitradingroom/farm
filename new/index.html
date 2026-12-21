@@ -110,6 +110,8 @@ h2.big{font:800 clamp(32px,4.8vw,56px)/1.05 var(--fd);margin:12px 0 14px}body.fa
 .sc .lockd{font-size:12.5px;color:var(--mute)}
 .sc path.ln{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);transition:stroke-dashoffset 1.8s cubic-bezier(.3,.7,.2,1)}.sc.in path.ln{stroke-dashoffset:0}
 .sc path.ar{opacity:0;transition:opacity 1.2s .8s}.sc.in path.ar{opacity:1}
+.ctab{margin-top:26px;padding:24px;border-radius:22px;background:linear-gradient(120deg,#0e9f6e,#0b7d57);color:#fff;display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}.ctab h3{font:800 22px var(--fd)}.ctab p{margin:6px 0 0;color:#d9f5ea;max-width:46em}.ctab .btn{background:#fff;color:#0b7d57;border-color:#fff}
+.sc{cursor:pointer;transition:transform .2s}.sc:hover{transform:translateY(-3px)}
 .shownote{font-size:13.5px;color:var(--mute);max-width:60em;margin:0 0 6px}
 .card,.later>div,.rules p{transition:transform .25s ease,box-shadow .25s}.tilt{box-shadow:0 22px 50px rgba(60,45,20,.16)!important}
 .card.hl{border-color:var(--brand);box-shadow:0 0 0 3px rgba(14,159,110,.2)}
@@ -166,12 +168,12 @@ dialog#jd::backdrop{background:rgba(22,24,29,.45);backdrop-filter:blur(4px);-web
 <div class="tape" aria-hidden="true"><div class="run" id="tape"></div></div>
 <div class="hide"><span id="s-k"></span><span id="s-lbl"></span><span id="s-pfl"></span><div id="steps-t"></div><div id="ck"></div><span id="c-k"></span><span id="c-h"></span><span id="c-s"></span></div>
 <section class="s" id="book"><div class="wrap rv">
-  <div class="kick" id="b-k"></div><h2 class="big" id="b-h"></h2><p class="lead" id="b-s"></p><div class="book" id="bk"></div><div class="verdict" id="b-v"></div>
+  <div class="kick" id="b-k"></div><h2 class="big" id="b-h"></h2><p class="lead" id="b-s"></p><div class="book" id="bk"></div><div class="verdict" id="b-v"></div><div class="ctab"><div><h3 data-cta-h></h3><p data-cta-p></p></div><button class="btn br" type="button" data-cta data-cta-b></button></div>
 </div></section>
 <section class="s" id="grave" style="background:var(--bg2)"><div class="wrap">
   <div class="rv"><div class="kick" id="g-k"></div><h2 class="big" id="g-h"></h2><p class="lead" id="g-s"></p></div>
-  <h3 id="sh-h" style="font:800 24px var(--fd);margin-top:30px"></h3><p class="shownote" id="sh-n"></p><div class="show" id="show"></div><div class="tools"><input id="q" type="search" autocomplete="off"><span class="num" id="cnt" role="status" style="color:var(--mute);font-size:14px"></span></div>
-  <div class="fam" id="chips"></div><div class="grid" id="cards"></div><div class="more"><button class="btn" id="more" type="button"></button></div>
+  <h3 id="sh-h" style="font:800 24px var(--fd);margin-top:30px"></h3><p class="shownote" id="sh-n"></p><p class="shownote" style="color:var(--brand2);font-weight:700">👆 <span id="sh-t"></span></p><div class="show" id="show"></div><div class="tools"><input id="q" type="search" autocomplete="off"><span class="num" id="cnt" role="status" style="color:var(--mute);font-size:14px"></span></div>
+  <div class="fam" id="chips"></div><div class="grid" id="cards"></div><div class="more"><button class="btn" id="more" type="button"></button></div><div class="ctab"><div><h3 data-cta-h></h3><p data-cta-p></p></div><button class="btn br" type="button" data-cta data-cta-b></button></div>
 </div></section>
 <section class="s"><div class="wrap rv">
   <div class="kick" id="l-k"></div><h2 class="big" id="l-h"></h2><p class="lead" id="l-s"></p><div class="later" id="later"></div>
@@ -344,6 +346,27 @@ const OA={en:['Continue with Google','Continue with Microsoft','or with email'],
 const oaText=()=>{const o=OA[L]||OA.en;$('oa-g').textContent=o[0];$('oa-m').textContent=o[1];$('oa-or').textContent=o[2]};oaText();$('lang').addEventListener('change',oaText);
 document.querySelectorAll('[data-oa]').forEach(b=>b.addEventListener('click',async()=>{if(!sb)return say(X[L].jsoon,1);if(!$('j-ok').checked)return say(X[L].jtick);
  try{const {error}=await sb.auth.signInWithOAuth({provider:b.dataset.oa,options:{redirectTo:location.origin+'/',scopes:b.dataset.oa==='azure'?'email':undefined}});if(error)throw error}catch(err){say(X[L].jerr)}}));
+const CT={en:['Want more grade A ideas?','Sign up free and be first in line when more strong strategies and their full curves open.','Sign up free','Want to see grade A, B and C strategies?','Tap any curve to join'],
+fa:['ایده‌های درجه A بیشتری می‌خواهی؟','رایگان ثبت‌نام کن تا وقتی استراتژی‌های قوی بیشتر و منحنی کاملشان باز می‌شود، جزو اولین‌ها باشی.','ثبت‌نام رایگان','می‌خواهی استراتژی‌های درجه A، B و C را ببینی؟','روی هر منحنی بزن تا عضو شوی'],
+zh:['想要更多 A 级想法吗？','免费注册，在更多强策略及其完整曲线开放时抢先看到。','免费注册','想看 A、B、C 级策略吗？','点击任意曲线加入'],
+hi:['और ग्रेड A आइडिया चाहिए?','मुफ़्त साइन अप करें और जब और मज़बूत रणनीतियाँ व उनके पूरे कर्व खुलें, सबसे पहले देखें।','मुफ़्त साइन अप करें','ग्रेड A, B और C रणनीतियाँ देखना चाहते हैं?','जुड़ने के लिए किसी भी कर्व पर टैप करें'],
+es:['¿Quieres más ideas de nota A?','Regístrate gratis y sé de los primeros cuando se abran más estrategias fuertes con sus curvas completas.','Regístrate gratis','¿Quieres ver estrategias de nota A, B y C?','Toca cualquier curva para unirte'],
+ar:['تريد المزيد من أفكار الدرجة A؟','سجّل مجانًا وكن من الأوائل عند فتح المزيد من الاستراتيجيات القوية ومنحنياتها الكاملة.','سجّل مجانًا','تريد رؤية استراتيجيات الدرجات A وB وC؟','اضغط على أي منحنى للانضمام'],
+pt:['Quer mais ideias nota A?','Cadastre-se grátis e esteja entre os primeiros quando mais estratégias fortes e suas curvas completas forem abertas.','Cadastre-se grátis','Quer ver estratégias nota A, B e C?','Toque em qualquer curva para entrar'],
+ru:['Хотите больше идей с оценкой A?','Зарегистрируйтесь бесплатно и будьте первыми, когда откроются новые сильные стратегии и их полные кривые.','Бесплатная регистрация','Хотите увидеть стратегии с оценками A, B и C?','Нажмите на любую кривую, чтобы присоединиться'],
+ja:['A グレードのアイデアをもっと見たい？','無料登録で、強い戦略とその完全な曲線が公開されたら真っ先に見られます。','無料で登録','A・B・C グレードの戦略を見たい？','どの曲線をタップしても参加できます'],
+ko:['A 등급 아이디어를 더 보고 싶나요?','무료로 가입하고, 더 많은 강한 전략과 전체 곡선이 공개될 때 가장 먼저 보세요.','무료 가입','A, B, C 등급 전략을 보고 싶나요?','아무 곡선이나 눌러 가입하세요'],
+de:['Mehr Ideen mit Note A?','Registriere dich kostenlos und sei unter den Ersten, wenn weitere starke Strategien mit ihren vollständigen Kurven öffnen.','Kostenlos registrieren','Strategien mit Note A, B und C sehen?','Tippe auf eine Kurve, um mitzumachen'],
+fr:['Plus d’idées notées A ?','Inscrivez-vous gratuitement et soyez parmi les premiers quand d’autres stratégies fortes et leurs courbes complètes ouvriront.','Inscription gratuite','Voir les stratégies notées A, B et C ?','Touchez une courbe pour rejoindre'],
+id:['Mau lebih banyak ide bernilai A?','Daftar gratis dan jadilah yang pertama saat lebih banyak strategi kuat beserta kurva lengkapnya dibuka.','Daftar gratis','Mau lihat strategi bernilai A, B, dan C?','Ketuk kurva mana saja untuk bergabung'],
+tr:['Daha fazla A notlu fikir mi istiyorsun?','Ücretsiz kaydol; daha fazla güçlü strateji ve tam eğrileri açıldığında ilk sen gör.','Ücretsiz kaydol','A, B ve C notlu stratejileri görmek ister misin?','Katılmak için herhangi bir eğriye dokun'],
+vi:['Muốn thêm ý tưởng hạng A?','Đăng ký miễn phí để là người đầu tiên khi thêm chiến lược mạnh và đường cong đầy đủ được mở.','Đăng ký miễn phí','Muốn xem chiến lược hạng A, B và C?','Chạm vào bất kỳ đường cong nào để tham gia'],
+it:['Vuoi più idee con voto A?','Iscriviti gratis e sii tra i primi quando apriranno altre strategie forti con le loro curve complete.','Iscriviti gratis','Vuoi vedere le strategie con voto A, B e C?','Tocca una curva per unirti']};
+const ct=()=>CT[L]||CT.en;
+function openJoin(ctx){say('',1);const x=X[L];if(ctx){$('j-h').textContent=ct()[0];$('j-p').textContent=ct()[1]}else{$('j-h').textContent=x.jh;$('j-p').textContent=x.jp}const d=$('jd');d.showModal?d.showModal():d.setAttribute('open','');setTimeout(()=>$('j-email').focus(),60)}
+function ctaText(){const c=ct();document.querySelectorAll('[data-cta-h]').forEach(e=>e.textContent=c[3]);document.querySelectorAll('[data-cta-p]').forEach(e=>e.textContent=c[1]);document.querySelectorAll('[data-cta-b]').forEach(e=>e.textContent=c[2]);$('sh-t').textContent=c[4]}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-cta]');if(c){e.preventDefault();openJoin(true);return}const s=e.target.closest('.sc');if(s&&!e.target.closest('[data-go]'))openJoin(true)});
+ctaText();$('lang').addEventListener('change',ctaText);document.addEventListener('click',e=>{if(e.target.closest('[data-join]')){$('j-h').textContent=X[L].jh;$('j-p').textContent=X[L].jp}},true);
 // ---------- MINIATURE TRADING CITY ----------
 const STX={en:{n:'Station',fin:(a,t)=>`${a} of ${t} tests survived.`,finp:'This is the farm: one tile for every idea tested on every market and timeframe. The tall green towers are the few that passed. Everything else failed somewhere on the road.',fa1:'Open the graveyard',hint:'Scroll to drive',idea:'IDEAS',tour:'Start the tour',gl:['A · B passed','C · D weak','E · F · G failed']},
  fa:{n:'ایستگاه',fin:(a,t)=>`${a} آزمون از ${t} زنده ماندند.`,finp:'این مزرعه است: یک کاشی برای هر ایده روی هر بازار و تایم‌فریم. برج‌های بلند سبز همان چندتایی‌اند که قبول شدند. بقیه جایی در مسیر شکست خوردند.',fa1:'گورستان را باز کن',hint:'برای حرکت اسکرول کن',idea:'ایده‌ها',tour:'شروع سفر',gl:['A · B قبول','C · D ضعیف','E · F · G رد']}};
