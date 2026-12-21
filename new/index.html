@@ -274,7 +274,7 @@ const LOCS={en:'en-US',fa:'fa-IR',ar:'ar-EG',hi:'hi-IN',zh:'zh-CN'},RTL=c=>c==='
 try{const s=localStorage.getItem('aitr-pub-lang');if(LANGS.some(x=>x[0]===s))L=s;else{for(const n of(navigator.languages||[navigator.language||'en'])){const c=String(n).slice(0,2).toLowerCase();if(LANGS.some(x=>x[0]===c)){L=c;break}}}}catch(_){}
 const $=i=>document.getElementById(i),fmt=(n,d)=>Number(n).toLocaleString(LOCS[L]||L,d==null?{}:{minimumFractionDigits:d,maximumFractionDigits:d}),esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const fx=o=>{const r={};for(const k in o){const v=o[k];r[k]=typeof v==='number'?fmt(v):esc(v)}return r};
-const AB=P.cellg.A+P.cellg.B,TOT=P.cells,nm=r=>L==='fa'?r.fa:((r.tr&&r.tr[L]&&r.tr[L][0])||r.en);
+let AB=P.cellg.A+P.cellg.B,TOT=P.cells,nm=r=>L==='fa'?r.fa:((r.tr&&r.tr[L]&&r.tr[L][0])||r.en);
 // mini icons for the 5 checks (pure illustrations)
 const ICON={loss:'<polyline points="4,70 40,40 70,48 110,18 150,30 196,8" fill="none" stroke="#5b6778" stroke-width="3" stroke-dasharray="5 5"/><polyline points="4,70 40,56 70,66 110,50 150,64 196,58" fill="none" stroke="#f0505a" stroke-width="3.5"/>',
  faded:'<line x1="100" y1="4" x2="100" y2="80" stroke="#334155" stroke-width="2" stroke-dasharray="4 4"/><polyline points="4,72 30,58 55,50 80,30 100,22" fill="none" stroke="#22c38e" stroke-width="3.5"/><polyline points="100,22 130,30 160,44 196,52" fill="none" stroke="#f0505a" stroke-width="3.5"/>',
@@ -367,6 +367,10 @@ function openJoin(ctx){say('',1);const x=X[L];if(ctx){$('j-h').textContent=ct()[
 function ctaText(){const c=ct();document.querySelectorAll('[data-cta-h]').forEach(e=>e.textContent=c[3]);document.querySelectorAll('[data-cta-p]').forEach(e=>e.textContent=c[1]);document.querySelectorAll('[data-cta-b]').forEach(e=>e.textContent=c[2]);$('sh-t').textContent=c[4]}
 document.addEventListener('click',e=>{const c=e.target.closest('[data-cta]');if(c){e.preventDefault();openJoin(true);return}const s=e.target.closest('.sc');if(s&&!e.target.closest('[data-go]'))openJoin(true)});
 ctaText();$('lang').addEventListener('change',ctaText);document.addEventListener('click',e=>{if(e.target.closest('[data-join]')){$('j-h').textContent=X[L].jh;$('j-p').textContent=X[L].jp}},true);
+
+// live farm counts: the farm page publishes aggregate totals (no strategy details) every few hours
+fetch('./?s='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(h=>{const m=h.match(/<meta name="aitr-stats" content='([^']+)'/);if(!m)return;const S=JSON.parse(m[1]);
+ if(!(S.cells>0))return;P.seeds=S.seeds;P.cells=S.cells;P.markets=S.markets;P.cellg=S.cellg;AB=S.cellg.A+S.cellg.B;TOT=S.cells;draw();if(typeof joinText==='function')joinText()}).catch(()=>{});
 // ---------- MINIATURE TRADING CITY ----------
 const STX={en:{n:'Station',fin:(a,t)=>`${a} of ${t} tests survived.`,finp:'This is the farm: one tile for every idea tested on every market and timeframe. The tall green towers are the few that passed. Everything else failed somewhere on the road.',fa1:'Open the graveyard',hint:'Scroll to drive',idea:'IDEAS',tour:'Start the tour',gl:['A · B passed','C · D weak','E · F · G failed']},
  fa:{n:'ایستگاه',fin:(a,t)=>`${a} آزمون از ${t} زنده ماندند.`,finp:'این مزرعه است: یک کاشی برای هر ایده روی هر بازار و تایم‌فریم. برج‌های بلند سبز همان چندتایی‌اند که قبول شدند. بقیه جایی در مسیر شکست خوردند.',fa1:'گورستان را باز کن',hint:'برای حرکت اسکرول کن',idea:'ایده‌ها',tour:'شروع سفر',gl:['A · B قبول','C · D ضعیف','E · F · G رد']}};
