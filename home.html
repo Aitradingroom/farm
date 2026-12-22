@@ -579,7 +579,7 @@ storyHook=()=>{plans();const t=T[L],x=STX[L];$('h-b').textContent=x.tour;$('hint
   while(j<tn&&tries<6000){tries++;const x=-92+rnd()*212,z=-52+rnd()*104;if(near(x,z,5.5))continue;if(x>112)continue;if((x-LM.x)**2+(z-LM.z)**2<18*18)continue;const s=.6+rnd()*.8;mm.makeScale(s,s,s);mm.setPosition(x,0,z);tr.setMatrixAt(j,mm);tk.setMatrixAt(j,mm);col.set(0x7aa874).offsetHSL((rnd()-.5)*.05,0,(rnd()-.5)*.08);tr.setColorAt(j,col);j++}tr.count=tk.count=j;S.add(tr,tk)}
  // the farm (finale): one tile per tested cell
  const GR=[['A',P.cellg.A,0x0e9f6e,5.2],['B',P.cellg.B,0x3cbf88,3.6],['C',P.cellg.C,0xc08f6e,1.1],['D',P.cellg.D,0xb98768,.8],['E',P.cellg.E,0xbdb3a2,.3],['F',P.cellg.F,0xb9af9e,.22],['G',P.cellg.G,0xb5ab9a,.16]];
- const FC=new THREE.Vector3(160,0,0),TC=GR.reduce((a,g)=>a+g[1],0),FN=Math.ceil(Math.sqrt(TC)),FS=.56;
+ const FC=new THREE.Vector3(176,0,0),TC=GR.reduce((a,g)=>a+g[1],0),FN=Math.ceil(Math.sqrt(TC)),FS=.56;
  const TALL=GR.slice(0,4).reduce((a,g)=>a+g[1],0),GO=GN[7];
  // A-D grow as plants (gold and green trees, dry shrubs); the failed cells (E-G) stay bare soil, one tile each
  const low=new THREE.InstancedMesh(new THREE.BoxGeometry(FS,1,FS).translate(0,.5,0),M(0xffffff,{roughness:1}),TC-TALL);low.receiveShadow=true;low.frustumCulled=false;
@@ -593,7 +593,7 @@ storyHook=()=>{plans();const t=T[L],x=STX[L];$('h-b').textContent=x.tour;$('hint
    if(k<NT){c.set(0x7a5636);trunk.setColorAt(k,c);const pal=go?[0xf0b429,0xffd257,0xffe58a]:gn?[0x2f9e5a,0x4dbb72,0x7fd08a]:[0x0b7d57,0x0e9f6e,0x35c48d];[leafA,leafB,leafC].forEach((o,z)=>{c.set(pal[z]).offsetHSL(0,0,(v9-.5)*.06);o.setColorAt(k,c)})}
    else if(k<TALL){c.set(gn===2?0xa9713f:0x8a5a35).offsetHSL((v9-.5)*.02,0,(v9-.5)*.12);shrub.setColorAt(k-NT,c);c.offsetHSL(.01,0,.06);shrub2.setColorAt(k-NT,c)}
    else{const row=Math.floor(q/FN),fr=row%4;c.set(fr===0?0x5f4027:fr===2?0x86603c:0x74502f).offsetHSL((v9-.5)*.012,0,(v9-.5)*.045);if(gn===4&&v9>.45)c.set(0x7d6a35);low.setColorAt(k-TALL,c)}}})}
- S.add(farm,low);let fg=-1,fo=-1;{const m0=new THREE.Matrix4();for(let k=TALL;k<TC;k++){m0.makeScale(1,.16+((k*7)%5)*.012,1);m0.setPosition(FX[k*2],.05,FX[k*2+1]);low.setMatrixAt(k-TALL,m0)}}
+ let DT=null;S.add(farm,low);let fg=-1,fo=-1;{const m0=new THREE.Matrix4();for(let k=TALL;k<TC;k++){m0.makeScale(1,.16+((k*7)%5)*.012,1);m0.setPosition(FX[k*2],.05,FX[k*2+1]);low.setMatrixAt(k-TALL,m0)}}
  const fq=new THREE.Quaternion(),fe=new THREE.Euler(),fpv=new THREE.Vector3(),fsv=new THREE.Vector3(),fm=new THREE.Matrix4(),pt3=(o,i,x,y,z,sx,sy,sz,ry)=>{fe.set(0,ry||0,0);fq.setFromEuler(fe);fpv.set(x,y,z);fsv.set(sx,sy,sz);fm.compose(fpv,fq,fsv);o.setMatrixAt(i,fm)};
  const grow=(v,o)=>{farm.visible=low.visible=deco.visible=v>.001;const sv_=v>.001&&v<.999?Math.abs(v-fg)<.004:v===fg,so=o>.001&&o<.999?Math.abs(o-fo)<.004:o===fo;if(sv_&&so)return;const K=sv_?GO:TALL;fg=v;fo=o;
   for(let k=0;k<K;k++){const X=FX[k*2],Z=FX[k*2+1],dx=X-FC.x+FN*FS/2,go=k<GO,l=Math.max(.0001,go?sm(o):sm(v*1.5-dx/(FN*FS)*.5)),a=(k*2.399)%6.283,w=.85+((k*37)%30)/100;
@@ -610,6 +610,16 @@ storyHook=()=>{plans();const t=T[L],x=STX[L];$('h-b').textContent=x.tour;$('hint
   const bx=FC.x+E4-7,bz=FC.z-E4-6.5,red=M(0xc8443d),wh=M(0xfffdf9);add2(new THREE.BoxGeometry(8,5,6),red,bx,2.5,bz,true);const rf=new THREE.Mesh(new THREE.CylinderGeometry(4.9,4.9,8.6,3,1).rotateZ(Math.PI/2),M(0x5b4636));rf.scale.set(1,.55,.86);rf.rotation.x=0;rf.position.set(bx,6.1,bz);rf.castShadow=true;deco.add(rf);add2(new THREE.BoxGeometry(2.6,3.2,.15),wh,bx,1.6,bz+3.05);add2(new THREE.BoxGeometry(2,2.7,.16),M(0x8a2f2a),bx,1.4,bz+3.1);add2(new THREE.CylinderGeometry(1.6,1.6,8,18),M(0xd9d5cc),bx-7,4,bz,true);add2(new THREE.SphereGeometry(1.62,18,10,0,6.284,0,1.571),M(0x9fb4c0),bx-7,8,bz,true);
   const sx=x0+W2*.3,sz=z0+W2*.72;add2(new THREE.BoxGeometry(.22,3.6,.22),wood,sx,1.9,sz,true);add2(new THREE.BoxGeometry(.2,.2,3),wood,sx,2.7,sz,true);add2(new THREE.CylinderGeometry(.5,.7,1.4,9),M(0x3f6fd8),sx,2.4,sz,true);add2(new THREE.SphereGeometry(.45,12,9),M(0xf2c9a0),sx,3.6,sz,true);add2(new THREE.CylinderGeometry(.85,.85,.1,14),M(0xe9c86a),sx,3.95,sz,true);add2(new THREE.ConeGeometry(.5,.7,12),M(0xe9c86a),sx,4.3,sz,true)}
  S.add(deco);grow(0,0);
+ {const A=at(1),T1=tan(1),EX=FC.x-FN*FS/2-1;DT=new THREE.CubicBezierCurve3(A.clone(),A.clone().addScaledVector(T1,6),new THREE.Vector3(EX-6,0,0),new THREE.Vector3(EX+1.2,0,0));
+  const N=40,P=DT.getSpacedPoints(N),strip=(w0,w1,off,y,col,rag)=>{const pos=[],idx=[];for(let i=0;i<=N;i++){const a=P[Math.max(0,i-1)],b=P[Math.min(N,i+1)],l=Math.hypot(b.x-a.x,b.z-a.z)||1,nx=-(b.z-a.z)/l,nz=(b.x-a.x)/l,w=w0+(w1-w0)*i/N,j1=rag*(((i*37)%11)/11-.5),j2=rag*(((i*53)%13)/13-.5);pos.push(P[i].x+nx*(off+w+j1),y,P[i].z+nz*(off+w+j1),P[i].x+nx*(off-w-j2),y,P[i].z+nz*(off-w-j2));if(i<N){const k=i*2;idx.push(k,k+1,k+2,k+1,k+3,k+2)}}
+   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));g.setIndex(idx);g.computeVertexNormals();const m=new THREE.Mesh(g,M(col,{roughness:1,side:THREE.DoubleSide}));m.receiveShadow=true;S.add(m)};
+  strip(RW+1.5,4.3,0,.02,0x9bb765,1.1);strip(RW,3,0,.045,0xb98f5f,.7);strip(.42,.42,1.35,.06,0x96703f,.12);strip(.42,.42,-1.35,.06,0x96703f,.12);
+  // a few stones, bushes and low posts along the track
+  const st=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.3,0),M(0xb9ae9c),26),bu=new THREE.InstancedMesh(new THREE.IcosahedronGeometry(.8,1).translate(0,.45,0),M(0xffffff),14),po=new THREE.InstancedMesh(new THREE.BoxGeometry(.26,1.2,.26).translate(0,.6,0),M(0x9a6b3e),10),c=new THREE.Color(),m=new THREE.Matrix4();[st,bu,po].forEach(o=>{o.castShadow=true;S.add(o)});
+  const side=(o,k,t,d,z)=>{const b=DT.getPoint(t),h=DT.getTangent(t);m.makeScale(z,z,z);m.setPosition(b.x-h.z*d,0,b.z+h.x*d);o.setMatrixAt(k,m)};
+  for(let k=0;k<26;k++)side(st,k,.06+((k*29)%26)/26*.86,(k%2?1:-1)*(3.6+((k*7)%5)*.22),.6+((k*5)%7)/9);
+  for(let k=0;k<14;k++){side(bu,k,.1+((k*5)%14)/14*.72,(k%2?1:-1)*(6.6+((k*3)%4)*.8),.7+((k*11)%6)/9);c.set(0x7aa85a).offsetHSL(((k*7)%5-2)*.012,0,((k*3)%5-2)*.02);bu.setColorAt(k,c)}
+  for(let k=0;k<10;k++)side(po,k,.16+Math.floor(k/2)*.17,k%2?5.1:-5.1,1)}
  {const pad=mk(new THREE.BoxGeometry(FN*FS+5,.2,FN*FS+5),M(0x7fa850),FC.x,-.07,FC.z,false);pad.receiveShadow=false}
 
  // the seed truck (brand colour): cab in front, open bed full of seeds
@@ -646,7 +656,7 @@ storyHook=()=>{plans();const t=T[L],x=STX[L];$('h-b').textContent=x.tour;$('hint
  const GA=.55,GB=.86,GK=(GB-GA)/7.6,oldP=q=>q<GA?q/GA*.775:q<GB?.775:.775+(q-GB)/(1-GB)*.225;const FINL={"en":"Finish line! {n} made it.","fa":"خط پایان! {n} تا به سلامت رسیدند.","zh":"到达终点！{n} 个成功通过。","hi":"फ़िनिश लाइन! {n} पहुँच गए।","es":"¡Meta! {n} lo lograron.","ar":"خط النهاية! وصل {n}.","pt":"Linha de chegada! {n} conseguiram.","ru":"Финиш! Дошли {n}.","ja":"ゴール！{n}個が到達しました。","ko":"결승선! {n}개가 통과했습니다.","de":"Ziellinie! {n} haben es geschafft.","fr":"Ligne d’arrivée ! {n} ont réussi.","id":"Garis finis! {n} berhasil.","tr":"Bitiş çizgisi! {n} tanesi başardı.","vi":"Về đích! {n} đã vượt qua.","it":"Traguardo! {n} ce l’hanno fatta."};let gi=-2,seedSt=-1;
  const uG=q=>{const x=(q-GA)/GK,i=Math.min(7,Math.floor(x)),f=x-i;if(i>=7)return GU[6]+.0125+(1-GU[6]-.0125)*sm(f/.6);const a=i?GU[i-1]+.0045:U[4],b=GU[i]+(i===6?.0125:.0045);return a+(b-a)*(.6*f+.4*sm(f))};
  let TL=0,E1=1,E2=1,vS=0,vT=0,vN=0;function frame(){const dt=Math.min(.05,Math.max(.001,(TT-TL)/1000));TL=TT;E1=1-Math.exp(-dt*7);E2=1-Math.exp(-dt*5.5);const p0=isFinite(FORCE)?FORCE:drv>=0?drv:prog();Pp+=(p0-Pp)*(still||isFinite(FORCE)?1:drv>=0?1-Math.exp(-dt*14):E1);const Q=Math.min(1,Pp),view=sm((Pp-1.015)/.05),p=oldP(Q),inG=Q>=GA&&Q<GB,u=Q<GA?uAt(p):inG?uG(Q):1;
-  if(LM.mono)LM.mono.rotation.y=still?0:TT*.0004;const pos=at(u),tg=tan(u);car.position.copy(pos);car.rotation.y=-Math.atan2(tg.z,tg.x);const bob=still?0:Math.sin(TT*.008)*.04;car.position.y=bob;
+  if(LM.mono)LM.mono.rotation.y=still?0:TT*.0004;const pos=at(u),tg=tan(u);if(Q>GB){const e=.8*sm((Q-GB)/.05);pos.copy(DT.getPointAt(e));tg.copy(DT.getTangentAt(e))}car.position.copy(pos);car.rotation.y=-Math.atan2(tg.z,tg.x);const bob=still?0:Math.sin(TT*.008)*.04;car.position.y=bob;
   const shrink=1-.15*sm((u-U[0])/.03);car.scale.setScalar(1.7*shrink);car.updateMatrixWorld();{let si=0;for(let i=0;i<5;i++)if(u>U[i]+.008)si=i+1;if(Q>=GA)si=5;tags.forEach((q,i)=>{q.visible=i===si&&Q<GA*.985&&p>.045;if(q.visible)q.position.set(pos.x,7.5,pos.z)})}
   // loading crew + seeds
   {const back=pos.clone().addScaledVector(tg,-2.6*1.7);crew.forEach((c,i)=>{const t=((TT*.00028)+c.ph)%1,go=t<.5,k=go?sm(t/.5):1-sm((t-.5)/.5),pt=PILE.clone().lerp(back,k);c.g.position.set(pt.x,Math.abs(Math.sin(TT*.012+i))*.12,pt.z);
