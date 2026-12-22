@@ -410,7 +410,7 @@ storyHook=()=>{const t=T[L],x=STX[L];$('h-b').textContent=x.tour;$('hint-t').tex
  const at=u=>road.getPointAt(Math.min(1,Math.max(0,u))),tan=u=>road.getTangentAt(Math.min(.999,Math.max(.001,u))),nrm=u=>{const t=tan(u);return new THREE.Vector3(-t.z,0,t.x)};
  const near=(x,z,d)=>{for(let i=0;i<=RS;i+=3){const p=RP[i];if((p.x-x)**2+(p.z-z)**2<d*d)return true}return false};
  // labels (sprites)
- const label=(txt,col='#16181d',bg='#fffdf9',sc=1)=>{const c=document.createElement('canvas'),x=c.getContext('2d');c.width=512;c.height=160;const f=`800 84px Inter,Vazirmatn,system-ui`;x.font=f;let fz=84;while(x.measureText(txt).width+60>500&&fz>40){fz-=4;x.font=`800 ${fz}px Inter,Vazirmatn,system-ui`}const w=Math.min(500,x.measureText(txt).width+60);
+ const label=(txt,col='#16181d',bg='#fffdf9',sc=1)=>{const c=document.createElement('canvas'),x=c.getContext('2d');c.width=512;c.height=160;let f=`800 84px Inter,Vazirmatn,system-ui`;x.font=f;let fz=84;while(x.measureText(txt).width+60>500&&fz>40){fz-=4;x.font=f=`800 ${fz}px Inter,Vazirmatn,system-ui`}const w=Math.min(500,x.measureText(txt).width+60);
   x.fillStyle='rgba(0,0,0,.12)';x.beginPath();x.roundRect?x.roundRect(256-w/2+4,24,w,108,30):x.rect(256-w/2+4,24,w,108);x.fill();x.fillStyle=bg;x.beginPath();x.roundRect?x.roundRect(256-w/2,18,w,108,30):x.rect(256-w/2,18,w,108);x.fill();
   x.fillStyle=col;x.font=f;x.textAlign='center';x.textBaseline='middle';x.fillText(txt,256,74);const t=new THREE.CanvasTexture(c);t.anisotropy=4;
   const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false}));s.scale.set(6.4*sc,2*sc,1);s.renderOrder=9;S.add(s);return s};
