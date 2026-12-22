@@ -45,7 +45,7 @@ body.fa .pill{letter-spacing:0;font-size:13.5px}
 .me{font:600 13px var(--fd);color:var(--soft);max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (max-width:860px){.bar nav{display:none}.lg{margin-inline-start:auto}.logo span{display:none}.logo{padding:8px}}
 /* journey */
-#journey{position:relative;height:1350vh}
+#journey{position:relative;height:1450vh}
 .stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:linear-gradient(180deg,#f6f1e8,#ebe3d6)}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hero{position:absolute;top:calc(92px + env(safe-area-inset-top));left:max(20px,calc(50vw - 570px));width:min(560px,calc(100vw - 40px));padding:28px;transition:opacity .5s,transform .5s}
@@ -531,12 +531,13 @@ storyHook=()=>{const t=T[L],x=STX[L];$('h-b').textContent=x.tour;$('hint-t').tex
  const DW=[[.13,.25],[.27,.39],[.41,.53],[.55,.67],[.69,.81]];
  const uAt=p=>{let i=0;while(i<KP.length-2&&p>KP[i+1][0])i++;const a=KP[i],b=KP[i+1];return a[1]+(b[1]-a[1])*sm((p-a[0])/(b[0]-a[0]))};
  const OFF=new THREE.Vector3(42,48,46),tgt=new THREE.Vector3(),tg2=new THREE.Vector3();let Pp=0,TT=0,zoom=1,cur=-2,fitW=1,fitH=1;
- const prog=()=>{const j=$('journey'),h=j.offsetHeight-innerHeight;return Math.min(1,Math.max(0,(scrollY-j.offsetTop)/h))};
+ const PEND=1.08; /* 0..1 = the story, 1..1.08 = the open view of the farm */
+ const prog=()=>{const j=$('journey'),h=j.offsetHeight-innerHeight;return Math.min(1,Math.max(0,(scrollY-j.offsetTop)/h))*PEND};
  const fit=()=>{const st=cv.parentElement;fitW=st.clientWidth;fitH=st.clientHeight;R.setPixelRatio(Math.min(devicePixelRatio||1,mob?1.7:1.6));R.setSize(fitW,fitH,false)};
  const FORCE=parseFloat(new URLSearchParams(location.search).get('p'));
  const GA=.55,GB=.86,GK=(GB-GA)/7.6,oldP=q=>q<GA?q/GA*.775:q<GB?.775:.775+(q-GB)/(1-GB)*.225;let gi=-2,seedSt=-1;
  const uG=q=>{const x=(q-GA)/GK,i=Math.min(7,Math.floor(x)),f=x-i;if(i>=7)return GU[6]+(1-GU[6])*sm(f/.6);const a=i?GU[i-1]+.0045:U[4],b=GU[i]+.0045;return a+(b-a)*(.6*f+.4*sm(f))};
- let TL=0,E1=1,E2=1,vS=0,vT=0,vN=0;function frame(){const dt=Math.min(.05,Math.max(.001,(TT-TL)/1000));TL=TT;E1=1-Math.exp(-dt*7);E2=1-Math.exp(-dt*5.5);const p0=isFinite(FORCE)?FORCE:drv>=0?drv:prog();Pp+=(p0-Pp)*(still||isFinite(FORCE)?1:drv>=0?1-Math.exp(-dt*14):E1);const Q=Pp,p=oldP(Q),inG=Q>=GA&&Q<GB,u=Q<GA?uAt(p):inG?uG(Q):1;
+ let TL=0,E1=1,E2=1,vS=0,vT=0,vN=0;function frame(){const dt=Math.min(.05,Math.max(.001,(TT-TL)/1000));TL=TT;E1=1-Math.exp(-dt*7);E2=1-Math.exp(-dt*5.5);const p0=isFinite(FORCE)?FORCE:drv>=0?drv:prog();Pp+=(p0-Pp)*(still||isFinite(FORCE)?1:drv>=0?1-Math.exp(-dt*14):E1);const Q=Math.min(1,Pp),view=sm((Pp-1.015)/.05),p=oldP(Q),inG=Q>=GA&&Q<GB,u=Q<GA?uAt(p):inG?uG(Q):1;
   if(LM.mono)LM.mono.rotation.y=still?0:TT*.0004;const pos=at(u),tg=tan(u);car.position.copy(pos);car.rotation.y=-Math.atan2(tg.z,tg.x);const bob=still?0:Math.sin(TT*.008)*.04;car.position.y=bob;
   const shrink=1-.15*sm((u-U[0])/.03);car.scale.setScalar(1.7*shrink);car.updateMatrixWorld();{let si=0;for(let i=0;i<5;i++)if(u>U[i]+.008)si=i+1;if(Q>=GA)si=5;tags.forEach((q,i)=>{q.visible=i===si&&Q<GA*.985&&p>.045;if(q.visible)q.position.set(pos.x,7.5,pos.z)})}
   // loading crew + seeds
@@ -561,33 +562,33 @@ storyHook=()=>{const t=T[L],x=STX[L];$('h-b').textContent=x.tour;$('hint-t').tex
   grow(sm((p-.8)/.12));
   // camera follows the car, then pulls out over the farm
   const fin=sm((p-.82)/.12),hero=1-sm(p/.08);tg2.copy(pos).lerp(FC,fin);if(hero>0)tg2.lerp(new THREE.Vector3((LM.x+PILE.x)/2+(mob?2:-19),0,(LM.z+PILE.z)/2+(mob?6:16)),hero);tgt.lerp(tg2,still||isFinite(FORCE)?1:E1);
-  const asp=fitW/fitH,base=mob?(asp<.7?30:24):26,z=(hero*(mob?.74:1.05)+(1-hero)*(mob?1.35:1.5))*(1-fin)+fin*(mob?.5:.78);zoom+=(z-zoom)*(still||isFinite(FORCE)?1:E2);const hh=base/zoom;
-  if(mob&&(!(vN++%8)||isFinite(FORCE)||still)){const el=$('fin').classList.contains('on')?$('fin'):$('g7').classList.contains('on')?$('g7'):$('st').classList.contains('on')?$('st'):p<.06?$('hero'):null;const top=el?el.offsetTop:fitH*.72;vT=Math.max(0,fitH/2-(74+top)/2)}
+  const asp=fitW/fitH,base=mob?(asp<.7?30:24):26,z=(hero*(mob?.74:1.05)+(1-hero)*(mob?1.35:1.5))*(1-fin)+fin*((mob?.5:.78)+view*(mob?-.02:-.04));zoom+=(z-zoom)*(still||isFinite(FORCE)?1:E2);const hh=base/zoom;
+  if(mob&&(!(vN++%8)||isFinite(FORCE)||still)){const el=$('fin').classList.contains('on')?$('fin'):$('g7').classList.contains('on')?$('g7'):$('st').classList.contains('on')?$('st'):p<.06?$('hero'):view>.2?{offsetTop:fitH-74}:null;const top=el?el.offsetTop:fitH*.72;vT=Math.max(0,fitH/2-(74+top)/2)}
   vS+=(vT-vS)*(still||isFinite(FORCE)?1:E2);const sh=vS*2*hh/fitH;cam.left=-hh*asp;cam.right=hh*asp;cam.top=hh-sh;cam.bottom=-hh-sh;cam.updateProjectionMatrix();cam.position.copy(tgt).add(OFF);cam.lookAt(tgt);
   const ss=Math.ceil(Math.max(40,hh*asp*1.4)/8)*8,tx=Math.round(tgt.x/4)*4,tz=Math.round(tgt.z/4)*4;sun.position.set(tx-30,60,tz+24);sun.target.position.set(tx,0,tz);sc.left=-ss;sc.right=ss;sc.top=ss;sc.bottom=-ss;sc.updateProjectionMatrix();
   R.render(S,cam);
   // overlays
   $('hero').classList.toggle('off',p>.06);$('hint').style.opacity=p<.04?1:0;
   let k=-1;if(Q<GA+GK*.1)DW.forEach((d,i)=>{if(p>=d[0]&&p<=d[1])k=i});if(k!==cur){cur=k;show(k)}
-  $('fin').classList.toggle('on',p>.9&&!inG);document.querySelectorAll('#rail i').forEach((d,i)=>{if(i===5){d.classList.toggle('on',inG);d.classList.toggle('done',Q>=GB);return}d.classList.toggle('on',i===k);d.classList.toggle('done',inG||Q>=GB||p>DW[i][1])})}
+  $('fin').classList.toggle('on',p>.9&&!inG&&Pp<1.025);document.querySelectorAll('#rail i').forEach((d,i)=>{if(i===5){d.classList.toggle('on',inG);d.classList.toggle('done',Q>=GB);return}d.classList.toggle('on',i===k);d.classList.toggle('done',inG||Q>=GB||p>DW[i][1])})}
  function show(k){const box=$('st');if(k<0){box.classList.remove('on');return}const t=T[L],s=t.steps[k],x=STX[L];const ex=P.rej.find(r=>r.r.some(z=>z[0]===s[2]));
   box.innerHTML=`<div class="n"><em>${fmt(k+1).padStart(2,L==='fa'?'۰':'0')}</em>${x.n} ${fmt(k+1)} / ${fmt(5)}</div><h3>${s[0]}</h3><p>${s[1]}</p>${ex?`<button type="button" data-go="${ex.id}">${t.ex} ${esc(nm(ex))}</button>`:''}`;box.classList.add('on')}
  $('st').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;HL=b.dataset.go;F='all';Q='';$('q').value='';draw();setTimeout(()=>{const c=$('c-'+HL);if(c)c.scrollIntoView({behavior:'smooth',block:'center'})},60)});
  // one swipe (or wheel flick, or arrow key) = one stage. The page scroll follows, so the scrollbar and links keep working; with reduced motion the page scrolls normally
- let drv=-1;const O2Q=p=>p/.775*GA,GI=GA+GK*.2,STOP=[0,.18,.32,.46,.6,.765].map(O2Q).concat([GI,GA+GK*7,1]),LEAVE=[.05,.21,.35,.49,.63,.775].map(O2Q),BACK=[0,.15,.29,.43,.57,.71].map(O2Q),DUR=[0,2300,1700,1800,1700,1900,1100,7600,2600];
+ let drv=-1;const O2Q=p=>p/.775*GA,GI=GA+GK*.2,STOP=[0,.18,.32,.46,.6,.765].map(O2Q).concat([GI,GA+GK*7,1,PEND]),LEAVE=[.05,.21,.35,.49,.63,.775].map(O2Q),BACK=[0,.15,.29,.43,.57,.71].map(O2Q),DUR=[0,2300,1700,1800,1700,1900,1100,7600,2600,1500];
  const J=$('journey'),span=()=>J.offsetHeight-innerHeight,nearS=()=>{const q=prog();let b=0;STOP.forEach((x,i)=>{if(Math.abs(x-q)<Math.abs(STOP[b]-q))b=i});return b};let tw=null,goal=-1;
  const inJ=()=>{const y=scrollY-J.offsetTop;return y>=-2&&y<=span()+2};
  const go=i=>{if(tw)cancelAnimationFrame(tw.id);const cq=drv>=0?drv:prog(),fwd=STOP[i]>cq,at0=nearS(),rest=Math.abs(STOP[at0]-cq)<.012;const a=rest&&Math.abs(i-at0)===1&&at0>0&&at0<6?(fwd?LEAVE[at0]:BACK[at0]):cq,b=STOP[i];let d=fwd?DUR[i]:Math.min(2200,900+Math.abs(b-a)*5000);if(!rest)d=Math.max(700,d*Math.min(1,Math.abs(b-a)/Math.max(.01,Math.abs(STOP[i]-STOP[Math.max(0,i-1)]))));
-  const t0=performance.now();goal=i;const st={id:0};tw=st;const ez=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2,soft=i>=6||!fwd;const step=n=>{if(tw!==st)return;const x=Math.min(1,(n-t0)/d);drv=a+(b-a)*(soft?.55*x+.45*ez(x):x);scrollTo({top:J.offsetTop+span()*drv,behavior:'instant'});if(x<1)st.id=requestAnimationFrame(step);else{tw=null;const e=drv;setTimeout(()=>{if(!tw&&drv===e)drv=-1},350)}};st.id=requestAnimationFrame(step);st.t0=t0};
+  const t0=performance.now();goal=i;const st={id:0};tw=st;const ez=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2,soft=i>=6||!fwd;const step=n=>{if(tw!==st)return;const x=Math.min(1,(n-t0)/d);drv=a+(b-a)*(soft?.55*x+.45*ez(x):x);scrollTo({top:J.offsetTop+span()*drv/PEND,behavior:'instant'});if(x<1)st.id=requestAnimationFrame(step);else{tw=null;const e=drv;setTimeout(()=>{if(!tw&&drv===e)drv=-1},350)}};st.id=requestAnimationFrame(step);st.t0=t0};
  const step1=dir=>{const c=tw?goal:nearS(),q=prog();let i=c+dir;if(!tw){if(dir>0&&STOP[c]>q+.012)i=c;if(dir<0&&STOP[c]<q-.012)i=c}if(i<0||i>=STOP.length)return false;go(i);return true};
- const busy=()=>tw&&performance.now()-tw.t0<650,ends=dir=>{const q=drv>=0?drv:prog();return dir>0?q>=.995:q<=.002};
+ const busy=()=>tw&&performance.now()-tw.t0<650,ends=dir=>{const q=drv>=0?drv:prog();return dir>0?q>=PEND-.005:q<=.002};
  if(!still&&!isFinite(FORCE)){let wq=0,lastW=0,used=false;
   addEventListener('wheel',e=>{if(e.ctrlKey||!inJ()||Math.abs(e.deltaY)<Math.abs(e.deltaX))return;const dir=e.deltaY>0?1:-1;const n=performance.now();if(n-lastW>170){used=false;wq=0}lastW=n;if(!tw&&!used&&ends(dir))return;e.preventDefault();if(used||busy())return;wq+=e.deltaY;if(Math.abs(wq)>=24){used=true;step1(dir)}},{passive:false});
   let y0=0,x0=0,on1=false,act=0;J.addEventListener('touchstart',e=>{on1=e.touches.length===1&&!e.target.closest('a,button');act=0;y0=e.touches[0].clientY;x0=e.touches[0].clientX},{passive:true});
   J.addEventListener('touchmove',e=>{if(!on1||e.touches.length>1||act===3)return;const dy=y0-e.touches[0].clientY,dx=x0-e.touches[0].clientX;if(!act){if(Math.abs(dy)<4&&Math.abs(dx)<4)return;const dir=dy>0?1:-1;if(Math.abs(dx)>Math.abs(dy)||!inJ()||(!tw&&ends(dir))){act=3;return}act=1}if(e.cancelable)e.preventDefault();if(act===1&&Math.abs(dy)>26&&!busy()){act=2;step1(dy>0?1:-1)}},{passive:false});
   addEventListener('keydown',e=>{if(!inJ()||e.altKey||e.ctrlKey||e.metaKey||/INPUT|TEXTAREA|SELECT|BUTTON|A/.test(document.activeElement&&document.activeElement.tagName||''))return;const dir={ArrowDown:1,PageDown:1,' ':e.shiftKey?-1:1,ArrowUp:-1,PageUp:-1}[e.key];if(!dir||(!tw&&ends(dir)))return;e.preventDefault();if(!busy())step1(dir)})}
  document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]')){if(tw){cancelAnimationFrame(tw.id);tw=null}drv=-1}},true);
- $('h-b').addEventListener('click',()=>{if(still)scrollTo({top:J.offsetTop+span()*STOP[1]});else go(1)});
+ $('h-b').addEventListener('click',()=>{if(still)scrollTo({top:J.offsetTop+span()*STOP[1]/PEND});else go(1)});
  city={relabel(){mkTags();cntLab.forEach((q,i)=>{});gi=-2;if(still)requestAnimationFrame(()=>frame())},set cur(v){cur=v}};
  let raf=0,vis=true,on=true;function loop(t){TT=t;if(on)frame();raf=vis&&!still?requestAnimationFrame(loop):0}
  new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on&&still)frame()}).observe(cv.parentElement);
