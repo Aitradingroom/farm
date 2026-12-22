@@ -44,7 +44,7 @@ body.fa .pill{letter-spacing:0;font-size:13.5px}
 .me{font:600 13px var(--fd);color:var(--soft);max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (max-width:860px){.bar nav{display:none}.lg{margin-inline-start:auto}.logo span{display:none}.logo{padding:8px}}
 /* journey */
-#journey{position:relative;height:900vh}
+#journey{position:relative;height:1350vh}
 .stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:linear-gradient(180deg,#f6f1e8,#ebe3d6)}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hero{position:absolute;top:calc(92px + env(safe-area-inset-top));inset-inline-start:max(20px,calc(50vw - 570px));width:min(560px,calc(100vw - 40px));padding:28px;transition:opacity .5s,transform .5s}
@@ -64,6 +64,11 @@ body.fa .hero h1{font-size:clamp(30px,4.2vw,46px);line-height:1.35}
 .st h3{font:800 clamp(24px,2.6vw,30px)/1.15 var(--fd);margin:10px 0 8px}
 .st p{margin:0;color:var(--soft);font-size:15.5px}
 .st button{margin-top:12px;border:0;background:none;color:var(--brand2);font:700 14.5px var(--fd);padding:0;cursor:pointer;text-align:start}
+.g7{position:absolute;bottom:calc(26px + env(safe-area-inset-bottom));inset-inline-start:max(20px,calc(50vw - 570px));width:min(400px,calc(100vw - 40px));padding:20px 22px;opacity:0;transform:translateY(24px);transition:opacity .45s,transform .45s;pointer-events:none}
+.g7.on{opacity:1;transform:none}.g7 h3{font:800 clamp(21px,2.4vw,27px)/1.15 var(--fd);margin:0 0 4px}.g7 p{margin:0;color:var(--soft);font-size:14.5px}
+.g7 .cnt{display:flex;align-items:baseline;gap:8px;margin:12px 0 10px;font:700 14px var(--fd);color:var(--soft)}.g7 .cnt b{font:800 34px/1 var(--fm);color:var(--brand2);font-variant-numeric:tabular-nums}
+.g7 ol{list-style:none;margin:0;padding:0;display:grid;gap:5px}.g7 li{display:flex;gap:9px;align-items:center;font:600 14px var(--fd);color:var(--soft);opacity:.55;transition:opacity .3s,color .3s}.g7 li i{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--fm);background:#d9d1c2;color:#16181d}.g7 li span{flex:1}.g7 li u{text-decoration:none;font:700 12.5px var(--fm);color:#7b6f5c}
+.g7 li.ok{opacity:1;color:var(--ink)}.g7 li.ok i{background:var(--brand);color:#fff}.g7 li.now{opacity:1;color:var(--ink)}.g7 li.now i{background:#d8b04a;color:#16181d}.g7 .nt{margin-top:10px;font-size:12.5px}
 .rail{position:absolute;top:50%;inset-inline-end:max(16px,calc(50vw - 590px));transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;padding:12px 10px}
 .rail i{display:block;width:10px;height:10px;border-radius:50%;background:#cfc6b6;transition:background .3s,transform .3s}.rail i.on{background:var(--brand);transform:scale(1.3)}.rail i.done{background:var(--ink)}
 .fin{position:absolute;left:50%;top:calc(86px + env(safe-area-inset-top));transform:translate(-50%,-14px);width:min(620px,calc(100vw - 40px));padding:24px 26px;text-align:center;opacity:0;transition:opacity .5s,transform .5s;pointer-events:none}
@@ -73,7 +78,7 @@ body.fa .hero h1{font-size:clamp(30px,4.2vw,46px);line-height:1.35}
 .hint{position:absolute;bottom:calc(22px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font:700 12px var(--fd);letter-spacing:.14em;text-transform:uppercase;color:var(--soft);display:flex;flex-direction:column;align-items:center;gap:6px;transition:opacity .4s}
 .hint i{width:22px;height:34px;border:2px solid var(--soft);border-radius:12px;position:relative}.hint i:after{content:"";position:absolute;left:50%;top:6px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--soft);animation:wheel 1.6s infinite}
 @keyframes wheel{to{transform:translateY(10px);opacity:0}}
-@media (max-width:700px){.hero{top:auto;bottom:calc(20px + env(safe-area-inset-bottom));padding:20px}.hero .kpis{display:none}.hero h1{font-size:34px}body.fa .hero h1{font-size:28px}.hero p{font-size:15.5px;margin-bottom:14px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.rail{display:none}.st{padding:18px 20px}.st p{font-size:14.5px}.hint{display:none}}
+@media (max-width:700px){.hero{top:auto;bottom:calc(20px + env(safe-area-inset-bottom));padding:20px}.hero .kpis{display:none}.hero h1{font-size:34px}body.fa .hero h1{font-size:28px}.hero p{font-size:15.5px;margin-bottom:14px}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.rail{display:none}.g7{padding:14px 16px}.g7 ol{gap:2px}.g7 li{font-size:13px}.g7 li:not(.now){display:none}.g7 li.now{display:flex}.g7 .cnt{margin:8px 0 6px}.g7 .cnt b{font-size:28px}.st{padding:18px 20px}.st p{font-size:14.5px}.hint{display:none}}
 /* content */
 .tape{overflow:hidden;white-space:nowrap;background:var(--ink);color:#fff}
 .tape .run{display:inline-flex;gap:34px;padding:13px 0;animation:tape 80s linear infinite}body.fa .tape .run{animation-name:tapefa}
@@ -160,6 +165,7 @@ dialog#jd::backdrop{background:rgba(22,24,29,.45);backdrop-filter:blur(4px);-web
   <div class="hero glass" id="hero"><div class="pill"><i></i><span id="h-tag"></span></div><h1 id="h1"></h1><p id="hp"></p>
     <div class="cta"><a class="btn pri" href="#grave" id="h-a"></a><button class="btn" type="button" id="h-b"></button></div><div class="kpis" id="kpis"></div></div>
   <div class="st glass" id="st"></div>
+  <div class="g7 glass" id="g7"></div>
   <div class="fin glass" id="fin"></div>
   <div class="rail glass" id="rail"></div>
   <div class="hint" id="hint"><i></i><span id="hint-t"></span></div>
@@ -375,11 +381,12 @@ fetch('./?s='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(h=>{
 // ---------- MINIATURE TRADING CITY ----------
 const STX={en:{n:'Station',fin:(a,t)=>`${a} of ${t} tests survived.`,finp:'This is the farm: one tile for every idea tested on every market and timeframe. The tall green towers are the few that passed. Everything else failed somewhere on the road.',fa1:'Open the lesson archive',hint:'Scroll to drive',idea:'IDEAS',tour:'Start the tour',gl:['A · B passed','C · D weak','E · F · G failed']},
  fa:{n:'ایستگاه',fin:(a,t)=>`${a} آزمون از ${t} زنده ماندند.`,finp:'این مزرعه است: یک کاشی برای هر ایده روی هر بازار و تایم‌فریم. برج‌های بلند سبز همان چندتایی‌اند که قبول شدند. بقیه جایی در مسیر شکست خوردند.',fa1:'آرشیو درس‌ها را باز کن',hint:'برای حرکت اسکرول کن',idea:'ایده‌ها',tour:'شروع سفر',gl:['A · B قبول','C · D ضعیف','E · F · G رد']}};
+const G7={"en":["The 7 Gates of Honesty","Seven tests built to catch luck.",["Without its best year","3,000 reshuffles","Higher costs","Recent years","Without its best trades","Statistical test","Related markets"],"{n} of {t} left","Passed on past data. Not a promise about the future."],"fa":["۷ دروازهٔ صداقت","هفت آزمون برای گرفتن مچ شانس.",["بدون بهترین سالش","۳٬۰۰۰ بار بُر زدن معامله‌ها","هزینهٔ بیشتر","سال‌های اخیر","بدون بهترین معامله‌هایش","آزمون آماری","بازارهای هم‌خانواده"],"{n} از {t} باقی مانده","روی دادهٔ گذشته قبول شده؛ قولی دربارهٔ آینده نیست."],"zh":["诚实七关","七项测试，专门识破运气。",["去掉最好的一年","3,000 次重新抽样","更高的成本","最近几年","去掉最好的交易","统计检验","相关市场"],"{t} 个中剩下 {n} 个","只是在历史数据上通过，并不保证未来。"],"hi":["ईमानदारी के 7 द्वार","किस्मत को पकड़ने के लिए सात परीक्षण।",["सबसे अच्छे साल के बिना","3,000 बार फेरबदल","ज़्यादा लागत","हाल के साल","सबसे अच्छे सौदों के बिना","सांख्यिकीय परीक्षण","संबंधित बाज़ार"],"{t} में से {n} बचे","पिछले डेटा पर पास। भविष्य का वादा नहीं।"],"es":["Las 7 puertas de la honestidad","Siete pruebas para detectar la suerte.",["Sin su mejor año","3.000 remuestreos","Costes más altos","Años recientes","Sin sus mejores operaciones","Prueba estadística","Mercados relacionados"],"Quedan {n} de {t}","Superado con datos pasados. No es una promesa sobre el futuro."],"ar":["بوابات الصدق السبع","سبعة اختبارات لكشف الحظ.",["من دون أفضل سنة","3,000 إعادة خلط","تكاليف أعلى","السنوات الأخيرة","من دون أفضل الصفقات","اختبار إحصائي","أسواق مرتبطة"],"بقي {n} من {t}","نجحت على بيانات الماضي، وهذا ليس وعدًا بالمستقبل."],"pt":["Os 7 portões da honestidade","Sete testes para detectar a sorte.",["Sem o melhor ano","3.000 reamostragens","Custos mais altos","Anos recentes","Sem as melhores operações","Teste estatístico","Mercados relacionados"],"Restam {n} de {t}","Aprovado em dados passados. Não é promessa sobre o futuro."],"ru":["7 ворот честности","Семь тестов, чтобы выявить везение.",["Без лучшего года","3 000 перемешиваний","Повышенные издержки","Последние годы","Без лучших сделок","Статистический тест","Родственные рынки"],"Осталось {n} из {t}","Пройдено на прошлых данных. Это не обещание на будущее."],"ja":["誠実さの7つの門","運を見抜くための7つのテスト。",["最良の年を除く","3,000回の再抽出","より高いコスト","直近の数年","最良の取引を除く","統計的検定","関連市場"],"{t}個中 残り{n}個","過去データでの合格です。将来を約束するものではありません。"],"ko":["정직의 7개 관문","운을 가려내는 일곱 가지 시험.",["최고의 해를 제외","3,000번 재표본추출","더 높은 비용","최근 몇 년","최고의 거래를 제외","통계 검정","관련 시장"],"{t}개 중 {n}개 남음","과거 데이터에서 통과했을 뿐, 미래에 대한 약속이 아닙니다."],"de":["Die 7 Tore der Ehrlichkeit","Sieben Tests, die Glück entlarven.",["Ohne das beste Jahr","3.000 Neuziehungen","Höhere Kosten","Die letzten Jahre","Ohne die besten Trades","Statistischer Test","Verwandte Märkte"],"{n} von {t} übrig","Bestanden auf vergangenen Daten. Kein Versprechen für die Zukunft."],"fr":["Les 7 portes de l’honnêteté","Sept tests pour démasquer la chance.",["Sans sa meilleure année","3 000 rééchantillonnages","Coûts plus élevés","Années récentes","Sans ses meilleurs trades","Test statistique","Marchés liés"],"Il en reste {n} sur {t}","Réussi sur des données passées. Ce n’est pas une promesse pour l’avenir."],"id":["7 Gerbang Kejujuran","Tujuh uji untuk menyingkap keberuntungan.",["Tanpa tahun terbaiknya","3.000 pengacakan ulang","Biaya lebih tinggi","Tahun-tahun terakhir","Tanpa transaksi terbaiknya","Uji statistik","Pasar terkait"],"Tersisa {n} dari {t}","Lulus pada data masa lalu. Bukan janji untuk masa depan."],"tr":["Dürüstlüğün 7 Kapısı","Şansı yakalamak için yedi test.",["En iyi yılı olmadan","3.000 yeniden örnekleme","Daha yüksek maliyet","Son yıllar","En iyi işlemleri olmadan","İstatistik testi","İlişkili piyasalar"],"{t} stratejiden {n} kaldı","Geçmiş veride geçti. Gelecek için bir söz değildir."],"vi":["7 Cánh Cổng Trung Thực","Bảy bài kiểm tra để phát hiện may rủi.",["Bỏ năm tốt nhất","3.000 lần xáo trộn lại","Chi phí cao hơn","Những năm gần đây","Bỏ các lệnh tốt nhất","Kiểm định thống kê","Thị trường liên quan"],"Còn {n} trên {t}","Đạt trên dữ liệu quá khứ. Không phải lời hứa về tương lai."],"it":["Le 7 porte dell’onestà","Sette test per smascherare la fortuna.",["Senza il suo anno migliore","3.000 ricampionamenti","Costi più alti","Anni recenti","Senza le operazioni migliori","Test statistico","Mercati correlati"],"Ne restano {n} su {t}","Superato su dati passati. Non è una promessa sul futuro."]},GN=P.gates7||[42,41,36,35,33,15,7,4];
 let city=null;
 if(I18N)for(const c in I18N){const D=I18N[c];STX[c]={n:D.station,fin:(a,t)=>D.bh.replace('{a}',a).replace('{t}',t),finp:D.finp,fa1:D.a,hint:D.hint,idea:D.idea,tour:D.tour,gl:D.gl}}
 storyHook=()=>{const t=T[L],x=STX[L];$('h-b').textContent=x.tour;$('hint-t').textContent=x.hint;
  $('fin').innerHTML=`<div class="pill" style="justify-content:center"><i></i>AITR Lab</div><h2>${x.fin(fmt(AB),fmt(TOT))}</h2><p>${x.finp}</p><div class="legend">${[['#0e9f6e',0],['#d8b04a',1],['#b9b1a3',2]].map(g=>`<span><em style="background:${g[0]}"></em>${x.gl[g[1]]}</span>`).join('')}</div><a class="btn pri" href="#grave">${x.fa1}</a>`;
- $('rail').innerHTML='<i></i>'.repeat(t.steps.length);if(city){city.relabel();city.cur=-2}};
+ $('rail').innerHTML='<i></i>'.repeat(t.steps.length+1);{const g=G7[L]||G7.en;$('g7').innerHTML=`<h3>${g[0]}</h3><p>${g[1]}</p><div class="cnt"></div><ol>${g[2].map((x,i)=>`<li><i>${fmt(i+1)}</i><span>${x}</span><u></u></li>`).join('')}</ol><p class="nt">${g[4]}</p>`}if(city){city.relabel();city.cur=-2}};
 (function(){const cv=$('gl');if(!window.THREE){cv.style.display='none';return}let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true})}catch(e){cv.style.display='none';return}
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches,mob=matchMedia('(max-width:700px)').matches;
  R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -437,6 +444,18 @@ storyHook=()=>{const t=T[L],x=STX[L];$('h-b').textContent=x.tour;$('hint-t').tex
  const yrs=[];{const p=SP[4],n=SN[4],t=tan(U[4]);const H=[4.5,-1.6,-2.4,-1.2,3.4,-1.8,1.2];H.forEach((h,i)=>{const b=p.clone().addScaledVector(n,8).addScaledVector(t,(i-3)*2);const m=mk(new THREE.BoxGeometry(1.5,1,1.5).translate(0,.5,0),M(h>0?BR:RED),b.x,0,b.z);m.userData.h=Math.abs(h)+.4;yrs.push(m);
   const s=label(String(2020+i),'#16181d','#fffdf9',.5);s.position.set(b.x,.9,b.z+1.6)})}
 
+ // the 7 gates of honesty: arches over the road between station 5 and the farm
+ const GU=[0,1,2,3,4,5,6].map(i=>.835+i*.0245),GP=GU.map(at),GT=GU.map(tan),GNn=GU.map(nrm),arch=[];
+ GP.forEach((p,i)=>{const g=new THREE.Group();g.position.copy(p);g.rotation.y=-Math.atan2(GT[i].z,GT[i].x);S.add(g);const mt=M(0xfffdf9,{roughness:.55}),lamp=new THREE.MeshStandardMaterial({color:0xcfc6b6,emissive:0x000000,roughness:.4});
+  [RW+.7,-(RW+.7)].forEach(z=>{const c=new THREE.Mesh(new THREE.BoxGeometry(.8,5.4,.8),mt);c.position.set(0,2.7,z);c.castShadow=c.receiveShadow=true;g.add(c);const b=new THREE.Mesh(new THREE.BoxGeometry(1.2,.4,1.2),M(0x16181d));b.position.set(0,.2,z);b.castShadow=true;g.add(b)});
+  const top=new THREE.Mesh(new THREE.BoxGeometry(1,.9,(RW+.7)*2+1.6),lamp);top.position.y=5.8;top.castShadow=true;g.add(top);
+  const beam=new THREE.Mesh(new THREE.PlaneGeometry(RW*2+.4,5.2),new THREE.MeshBasicMaterial({color:0x2fe39f,transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));beam.rotation.y=Math.PI/2;beam.position.y=2.7;g.add(beam);
+  const s=label(String(i+1),'#fff','#16181d',.55);s.position.set(p.x,7.6,p.z);arch.push({lamp,beam})});
+ // the strategies that fall at each gate: grey balls rolling off to the roadside
+ const GT0=GN[0],drops=[];for(let i=0;i<7;i++)for(let n=0,c=GN[i]-GN[i+1];n<c;n++){const r=Math.floor(n/6),q=n%6,sd2=i%2?1:-1;drops.push({i,n,c,k:drops.length,to:GP[i].clone().addScaledVector(GNn[i],sd2*(RW+2.2+r*.75)).addScaledVector(GT[i],-2+q*.75).setY(.36)})}
+ const dropM=new THREE.InstancedMesh(new THREE.SphereGeometry(.34,12,9),M(0x9a948a,{roughness:.8}),Math.max(1,drops.length));dropM.castShadow=true;dropM.frustumCulled=false;S.add(dropM);
+ const goldC=new THREE.Color(0xf0b429),cntLab=GN.map(n=>{const s=label(String(n),'#fff','#0e9f6e',.95);s.visible=false;return s});
+
  // studio reflections for the glossy landmark
  {const env=new THREE.Scene();env.add(new THREE.Mesh(new THREE.SphereGeometry(50,24,12),new THREE.MeshBasicMaterial({color:0xefe6d6,side:THREE.BackSide})));const pan=(w,h,c,x,y,z)=>{const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({color:c,side:THREE.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);env.add(m)};
   pan(40,8,0xffffff,0,30,0);pan(10,30,0xfff4dc,-36,6,0);pan(10,30,0xdff5ea,36,6,10);const pm=new THREE.PMREMGenerator(R);var ENV=pm.fromScene(env,.04).texture;S.userData.env=ENV}
@@ -460,7 +479,7 @@ storyHook=()=>{const t=T[L],x=STX[L];$('h-b').textContent=x.tour;$('hint-t').tex
  // city: candle buildings + trees
  {const n=mob?110:220,body=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),M(0xffffff,{roughness:.7}),n),wick=new THREE.InstancedMesh(new THREE.CylinderGeometry(.13,.13,1,8),M(0x2b2e35),n),base=new THREE.InstancedMesh(new THREE.BoxGeometry(1,1,1),M(0xe6dfd2),n);
   body.castShadow=wick.castShadow=base.castShadow=true;body.receiveShadow=base.receiveShadow=true;const mm=new THREE.Matrix4(),col=new THREE.Color();let k=0,tries=0;
-  while(k<n&&tries<9000){tries++;const x=-92+rnd()*212,z=-52+rnd()*104;if(near(x,z,10))continue;if(SP.some(s=>(s.x-x)**2+(s.z-z)**2<16*16))continue;if(x>112)continue;if((x-LM.x)**2+(z-LM.z)**2<20*20)continue;
+  while(k<n&&tries<9000){tries++;const x=-92+rnd()*212,z=-52+rnd()*104;if(near(x,z,10))continue;if(SP.some(s=>(s.x-x)**2+(s.z-z)**2<16*16)||GP.some(s=>(s.x-x)**2+(s.z-z)**2<13*13))continue;if(x>112)continue;if((x-LM.x)**2+(z-LM.z)**2<20*20)continue;
    const w=1.3+rnd()*.9,hb=1.6+Math.pow(rnd(),1.6)*8,lift=.5+rnd()*1.8,top=.6+rnd()*2.2,up=rnd()<.56;
    mm.makeScale(w+.9,.25,w+.9);mm.setPosition(x,.125,z);base.setMatrixAt(k,mm);
    mm.makeScale(1,lift+hb+top,1);mm.setPosition(x,(lift+hb+top)/2+.25,z);wick.setMatrixAt(k,mm);
@@ -507,7 +526,9 @@ storyHook=()=>{const t=T[L],x=STX[L];$('h-b').textContent=x.tour;$('hint-t').tex
  const prog=()=>{const j=$('journey'),h=j.offsetHeight-innerHeight;return Math.min(1,Math.max(0,(scrollY-j.offsetTop)/h))};
  const fit=()=>{const st=cv.parentElement;fitW=st.clientWidth;fitH=st.clientHeight;R.setPixelRatio(Math.min(devicePixelRatio||1,mob?1.7:1.6));R.setSize(fitW,fitH,false)};
  const FORCE=parseFloat(new URLSearchParams(location.search).get('p'));
- function frame(){const p0=isFinite(FORCE)?FORCE:prog();Pp+=(p0-Pp)*(still?1:.09);const p=Pp,u=uAt(p);
+ const GA=.55,GB=.86,GK=(GB-GA)/7.6,oldP=q=>q<GA?q/GA*.775:q<GB?.775:.775+(q-GB)/(1-GB)*.225;let gi=-2,seedSt=-1;
+ const uG=q=>{const x=(q-GA)/GK,i=Math.min(7,Math.floor(x)),f=x-i;if(i>=7)return GU[6]+(1-GU[6])*sm(f/.6);const a=i?GU[i-1]+.0045:U[4],b=GU[i]+.0045;return a+(b-a)*sm(f/.62)};
+ function frame(){const p0=isFinite(FORCE)?FORCE:prog();Pp+=(p0-Pp)*(still||isFinite(FORCE)?1:.09);const Q=Pp,p=oldP(Q),inG=Q>=GA&&Q<GB,u=Q<GA?uAt(p):inG?uG(Q):1;
   if(LM.mono)LM.mono.rotation.y=still?0:TT*.0004;const pos=at(u),tg=tan(u);car.position.copy(pos);car.rotation.y=-Math.atan2(tg.z,tg.x);const bob=still?0:Math.sin(TT*.008)*.04;car.position.y=bob;
   const shrink=1-.15*sm((u-U[0])/.03);car.scale.setScalar(1.7*shrink);car.updateMatrixWorld();tag.position.set(pos.x,5.6,pos.z);tag.material.opacity=1-sm((p-.83)/.04);
   // loading crew + seeds
@@ -516,6 +537,13 @@ storyHook=()=>{const t=T[L],x=STX[L];$('h-b').textContent=x.tour;$('hint-t').tex
   {const fill=Math.min(SEEDN,14+Math.floor(TT/260)),plant=sm((p-.83)/.08),mm2=new THREE.Matrix4(),inv=new THREE.Matrix4().copy(car.matrixWorld).invert(),v=new THREE.Vector3();
    for(let k=0;k<SEEDN;k++){const sp=seedPos[k];if(plant>0){const st=sm(plant*1.6-k/SEEDN*.6);v.copy(sp).applyMatrix4(car.matrixWorld).lerp(flyTo[k],st);v.y+=Math.sin(st*Math.PI)*9;v.applyMatrix4(inv);mm2.makeTranslation(v.x,v.y,v.z);if(st>.98)mm2.scale(new THREE.Vector3(.001,.001,.001))}else mm2.makeTranslation(sp.x,sp.y,sp.z);seedsM.setMatrixAt(k,mm2)}
    seedsM.count=plant>0?SEEDN:fill;seedsM.instanceMatrix.needsUpdate=true}
+  // gates: beam, lamps, falling balls, counter
+  {const passed=u>GU[6]+.004?7:GU.findIndex(g=>u<g+.0035);const ps=passed<0?7:passed,left=GN[ps];let near1=-1;
+   arch.forEach((a,i)=>{const d=(u-GU[i])/.0125,on=Q>GA*.97&&Math.abs(d)<1;if(on)near1=i;a.beam.material.opacity=on?.42*(1-Math.abs(d)):0;a.lamp.color.setHex(i<ps?0x0e9f6e:0xcfc6b6);a.lamp.emissive.setHex(on?0x0b7d57:0)});
+   const m4=new THREE.Matrix4(),v=new THREE.Vector3(),bed=pos.clone().addScaledVector(tg,-1);drops.forEach((d,k)=>{const x=sm((u-GU[d.i]-.0005-d.n/Math.max(6,d.c)*.004)/.0075);if(x<=0||Q<GA*.97){m4.makeScale(.0001,.0001,.0001)}else{const st=GP[d.i];v.set(st.x,2.1,st.z).lerp(d.to,x);v.y+=Math.sin(x*Math.PI)*2.4*(1-x*.3);m4.makeTranslation(v.x,v.y,v.z)}dropM.setMatrixAt(k,m4)});dropM.instanceMatrix.needsUpdate=true;
+   cntLab.forEach((s,i)=>{s.visible=Q>GA*.97&&Q<GB+.02&&i===ps;if(s.visible)s.position.set(pos.x,5.9,pos.z)});tag.visible=Q<GA*.97;
+   if(Q>GA*.97)seedsM.count=Q>GB?GN[7]:left;const st=ps===7?1:0;if(st!==seedSt){seedSt=st;const SC=[0x0e9f6e,0xe0464f,0xd8b04a,0x8a5a3c,0x3cbf88,0xf08a4b,0x6b8f3a],c=new THREE.Color();for(let k=0;k<SEEDN;k++){if(st&&k<GN[7])seedsM.setColorAt(k,goldC);else{c.set(SC[k%SC.length]);seedsM.setColorAt(k,c)}}seedsM.instanceColor.needsUpdate=true}
+   const show7=Q>GA+GK*.12&&Q<GB+.012,g=G7[L]||G7.en;$('g7').classList.toggle('on',show7);const key=ps*10+near1+1;if(show7&&(key!==gi||!$('g7').querySelector('.cnt').firstChild)){gi=key;$('g7').dataset.l=L;const sp=$('g7').querySelector('.cnt');sp.innerHTML='<span>'+g[3].replace('{n}','<b>'+fmt(left)+'</b>').replace('{t}',fmt(GN[0]))+'</span>';const cur7=Math.min(6,near1>=0?near1:ps);$('g7').querySelectorAll('li').forEach((li,i)=>{li.classList.toggle('ok',i<ps);li.classList.toggle('now',i===cur7);li.querySelector('u').textContent=i<ps?'−'+fmt(GN[i]-GN[i+1]):''})}}
   // station animations
   gate.bar.rotation.x=0;gate.bar.parent.rotation.z=0;const g1=sm(1-Math.abs(u-U[0])/.035);gate.bar.rotation.y=0;gate.bar.parent.children[0].rotation.x=-g1*1.35;
   br.piv.rotation.z=-sm((u-U[1]-.006)/.03)*.55;
@@ -531,13 +559,13 @@ storyHook=()=>{const t=T[L],x=STX[L];$('h-b').textContent=x.tour;$('hint-t').tex
   R.render(S,cam);
   // overlays
   $('hero').classList.toggle('off',p>.06);$('hint').style.opacity=p<.04?1:0;
-  let k=-1;DW.forEach((d,i)=>{if(p>=d[0]&&p<=d[1])k=i});if(k!==cur){cur=k;show(k)}
-  $('fin').classList.toggle('on',p>.9);document.querySelectorAll('#rail i').forEach((d,i)=>{d.classList.toggle('on',i===k);d.classList.toggle('done',p>DW[i][1])})}
+  let k=-1;if(Q<GA+GK*.1)DW.forEach((d,i)=>{if(p>=d[0]&&p<=d[1])k=i});if(k!==cur){cur=k;show(k)}
+  $('fin').classList.toggle('on',p>.9&&!inG);document.querySelectorAll('#rail i').forEach((d,i)=>{if(i===5){d.classList.toggle('on',inG);d.classList.toggle('done',Q>=GB);return}d.classList.toggle('on',i===k);d.classList.toggle('done',inG||Q>=GB||p>DW[i][1])})}
  function show(k){const box=$('st');if(k<0){box.classList.remove('on');return}const t=T[L],s=t.steps[k],x=STX[L];const ex=P.rej.find(r=>r.r.some(z=>z[0]===s[2]));
   box.innerHTML=`<div class="n"><em>${fmt(k+1).padStart(2,L==='fa'?'۰':'0')}</em>${x.n} ${fmt(k+1)} / ${fmt(5)}</div><h3>${s[0]}</h3><p>${s[1]}</p>${ex?`<button type="button" data-go="${ex.id}">${t.ex} ${esc(nm(ex))}</button>`:''}`;box.classList.add('on')}
  $('st').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;HL=b.dataset.go;F='all';Q='';$('q').value='';draw();setTimeout(()=>{const c=$('c-'+HL);if(c)c.scrollIntoView({behavior:'smooth',block:'center'})},60)});
- $('h-b').addEventListener('click',()=>{const j=$('journey');scrollTo({top:j.offsetTop+(j.offsetHeight-innerHeight)*.16,behavior:'smooth'})});
- city={relabel(){S.remove(tag);tag.material.map.dispose();tag=label(STX[L].idea,'#fff','#0e9f6e',1.15)},set cur(v){cur=v}};
+ $('h-b').addEventListener('click',()=>{const j=$('journey');scrollTo({top:j.offsetTop+(j.offsetHeight-innerHeight)*.16/.775*GA,behavior:'smooth'})});
+ city={relabel(){S.remove(tag);tag.material.map.dispose();tag=label(STX[L].idea,'#fff','#0e9f6e',1.15);if(still)requestAnimationFrame(()=>frame())},set cur(v){cur=v}};
  let raf=0,vis=true,on=true;function loop(t){TT=t;if(on)frame();raf=vis&&!still?requestAnimationFrame(loop):0}
  new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on&&still)frame()}).observe(cv.parentElement);
  addEventListener('resize',fit);addEventListener('scroll',()=>{if(still)requestAnimationFrame(t=>{TT=t;frame()})},{passive:true});
