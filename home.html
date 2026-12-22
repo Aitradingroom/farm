@@ -340,7 +340,7 @@ function draw(){const t=T[L],x=X[L];if(!$('lang').options.length)$('lang').inner
  $('ck').innerHTML=t.steps.map((s,i)=>{const ex=P.rej.find(r=>!used.has(r.id)&&r.r.some(z=>z[0]===s[2]))||P.rej.find(r=>r.r.some(z=>z[0]===s[2]));if(ex)used.add(ex.id);return `<div class="ck"><svg viewBox="0 0 200 84" preserveAspectRatio="none" aria-hidden="true">${ICON[s[2]]||''}</svg><div class="n">${fmt(i+1)} / ${fmt(5)}</div><h3>${s[0]}</h3><p>${s[1]}</p>${ex?`<button type="button" data-go="${ex.id}">${t.ex} ${esc(nm(ex))}</button>`:''}</div>`}).join('');
  $('g-k').textContent=x.gk;$('g-h').textContent=t.rh;$('g-s').textContent=t.rs(fmt(P.rej.length));$('q').placeholder=t.q;$('more').textContent=t.more;
  const fams=[...new Set(P.rej.map(r=>r.fam))];$('chips').innerHTML=['all'].concat(fams).map(f=>`<button type="button" aria-pressed="${F===f}" data-f="${f}">${f==='all'?t.all:esc(famName(f))}</button>`).join('');cards();
- $('l-k').textContent=x.lk;$('l-h').textContent=t.lh;$('l-s').textContent=t.ls;$('later').innerHTML=[AB,18,'—'].map((v,i)=>`<div><b>${typeof v==='number'?fmt(v):v}</b><h3>${t.lk[i][0]}</h3><p>${t.lk[i][1]}</p></div>`).join('');
+ $('l-k').textContent=x.lk;$('l-h').textContent=t.lh;$('l-s').textContent=t.ls;$('later').innerHTML=[AB,65,'—'].map((v,i)=>`<div><b>${typeof v==='number'?fmt(v):v}</b><h3>${t.lk[i][0]}</h3><p>${t.lk[i][1]}</p></div>`).join('');
  $('m-k').textContent=x.mk;$('m-h').textContent=t.mh;$('rules').innerHTML=t.m.map(z=>`<p>${z.replace(/^<b>(.*?)<\/b>\s*/,'<b>$1</b>')}</p>`).join('');$('foot').textContent=t.foot;$('early').textContent=x.early;
  obs();storyHook();if(typeof showcase==='function')showcase()}
 function spark(b){// before/after 2024 profit factor as two candles around the 1.0 line
