@@ -57,4 +57,5 @@ $('cb').onclick=async()=>{$('cb').disabled=true;const {data,error}=await sb.rpc(
 $('ck').onclick=async()=>{try{await navigator.clipboard.writeText('https://aitradingroomlab.com/#code-'+$('cv').textContent);say(X('کپی شد.','Copied.'),1)}catch(_){say(X('کپی نشد؛ کد را با انگشت نگه دار و کپی کن.','Could not copy. Press and hold the code instead.'))}};
 $('cl').onclick=async e=>{const b=e.target.closest('[data-off]');if(!b)return;if(!b.dataset.s){b.dataset.s=1;b.textContent=X('مطمئنی؟','Are you sure?');return}b.disabled=true;await sb.rpc('coupon_off',{p_id:b.dataset.off});codes()};
 $('o').onclick=async()=>{await sb.auth.signOut();try{sessionStorage.removeItem('aitr-va')}catch(_){}location.reload()};
-document.querySelector('.pl').onclick=e=>{const b=e.target.closest('[data-p]');if(!b||!K||!K[b.dataset.p])return;try{sessionStorage.setItem('aitr-va',JSON.stringify({...K,staff:1}))}catch(_){}location.href='/#'+K[b.dataset.p]}}</script></body></html>
+document.querySelector('.pl').onclick=e=>{const b=e.target.closest('[data-p]');if(!b||!K||!K[b.dataset.p])return;try{sessionStorage.setItem('aitr-va',JSON.stringify({...K,staff:1}))}catch(_){}location.href='/#'+K[b.dataset.p]}}</script><script src="/click.js"></script>
+</body></html>
