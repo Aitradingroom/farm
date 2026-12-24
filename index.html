@@ -324,6 +324,7 @@ body.pg-lab .kpis,body.pg-lab .bar,body.pg-lab .shelf,body.pg-lab .stage,body.pg
 </div>
 
 <script src="/click.js"></script>
+<script src="/support.js" defer></script>
 <script type="module">
 const getJSON = async n=>{ const note=m=>{document.body.innerHTML='<p style="font:16px system-ui;color:#e8eef7;padding:40px;max-width:40ch;margin:auto;line-height:1.7">'+m+'</p>';throw new Error(m)};
   let k=location.hash.slice(1); try{ if(k){ if(k.length===43) localStorage.setItem('aitr-farm-k',k) } else k=localStorage.getItem('aitr-farm-k')||''; }catch(e){}
@@ -601,7 +602,7 @@ const SCN={an:[],crown:[],geo:null,boy:null,run:null,jmp:null,fxl:[],trk:null,
     if(!G_.lite){const u=(Y-(G_.tt-10))/100,cw=135;if(Math.hypot((X-G_.sx)/cw,u)<1)return {k:'crown'};if(Math.abs(X-G_.sx)<30&&Y>G_.tt&&Y<G_.tb+6)return {k:'trunk'}}
     const k=skyNow(),day=k.d>.5;if(!day&&Math.hypot(X-G_.moon,Y-74)<36)return {k:'moon'};if(day){const s=SVB.querySelector('#sun'),t=s&&attrM(s);if(t&&Math.hypot(X-t[4],Y-t[5])<34)return {k:'sun',x:t[4],y:t[5]}}
     if(Y>=G_.HY(X)-8&&Y<gy+22)return Y>gy+2?{k:'soil'}:{k:'grass'};if(Y<gy-44)return {k:day?'day':'night'};return {k:'grass',air:1}},
-  tap(X,Y,r){const h=this.hit(X,Y,r);if(!h)return;const G_=this.geo,B=this.boy,go=(n,o)=>{if(!B)return;try{if(B.act(n,o))B.bubble()}catch(e){try{console.warn('scene act',n,e)}catch(_){}}};
+  tap(X,Y,r){const h=this.hit(X,Y,r);if(!h)return;if(!/^(day|night|grass|soil)$/.test(h.k||'grass')&&window.aitrTok)aitrTok();const G_=this.geo,B=this.boy,go=(n,o)=>{if(!B)return;try{if(B.act(n,o))B.bubble()}catch(e){try{console.warn('scene act',n,e)}catch(_){}}};
     this.fx(450,(x,u)=>{x.globalAlpha=.55*(1-u);x.strokeStyle='#fff';x.lineWidth=1.3;x.beginPath();x.arc(X,Y,4+13*u,0,7);x.stroke()});
     switch(h.k){case'an':this.poke(h.a,h.m);break;case'boy':this.word(()=>{const p=B.at(this.now()),q=B.xy(p.x,p.y*p.z+p.dy);return [q[0],q[1]-46]},WX_('سلام!','hi!'));go('wave');tone(523,.3,.03);tone(659,.4,.03,'',.12);break;
       case'fire':this.fire(153,G_.gy-2);go('fire');break;case'chair':go('fire');tone(330,.3,.03);break;case'stick':go('marsh');tone(494,.3,.03);break;case'can':go('can');tone(440,.3,.03);break;case'laptop':go('laptop');tone(587,.3,.03);break;case'mug':go('mug');tone(392,.3,.03);break;
@@ -626,7 +627,7 @@ function sceneBoy(B){const {T,KS,MK,clk}=B;let M0=B.M,cur=null,inst=null;const S
 /* --- finger and mouse --- */
 {const sg=document.querySelector('.stage'),sw=document.getElementById('sgw');const at=e=>{const b=sw.getBoundingClientRect(),v=SVF.viewBox.baseVal,k=v.width/b.width;return [(e.clientX-b.left)*k,(e.clientY-b.top)*k,Math.max(13,(e.pointerType==='mouse'?9:20)*k)]};let dn=null;
   sg.addEventListener('pointerdown',e=>{dn=[e.clientX,e.clientY,Date.now()]});
-  sg.addEventListener('click',e=>{if(!SCN.geo||dn&&(Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>9||Date.now()-dn[2]>900)||e.target.closest('button,a,select,input,.legend'))return;const [x,y,r]=at({clientX:e.clientX,clientY:e.clientY,pointerType:e.pointerType||'touch'}),G_=SCN.geo;if(y<G_.gy+20){if(!CV.on)return;SCN.tap(x,y,r);const h=document.getElementById('scn-h');if(h)h.remove();try{localStorage.setItem('aitr-scn','1')}catch(_){}return}const m=mkAt(x,y);if(m)mkSet(m,true,mkRow(x,y))});
+  sg.addEventListener('click',e=>{if(!SCN.geo||dn&&(Math.hypot(e.clientX-dn[0],e.clientY-dn[1])>9||Date.now()-dn[2]>900)||e.target.closest('button,a,select,input,.legend'))return;const [x,y,r]=at({clientX:e.clientX,clientY:e.clientY,pointerType:e.pointerType||'touch'}),G_=SCN.geo;if(y<G_.gy+20){if(!CV.on)return;SCN.tap(x,y,r);const h=document.getElementById('scn-h');if(h)h.remove();try{localStorage.setItem('aitr-scn','1')}catch(_){}return}const m=mkAt(x,y);if(m&&window.aitrTok)aitrTok();if(m)mkSet(m,true,mkRow(x,y))});
   let tm=0;sg.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||!SCN.geo)return;const n=performance.now();if(n-tm<70)return;tm=n;const [x,y,r]=at(e),h=y<SCN.geo.gy+20?SCN.hit(x,y,r):mkAt(x,y);sg.style.cursor=h&&!/^(day|night|grass|soil)$/.test(h.k||'')?'pointer':''})}
 /* ===== how old is this farm? (Mohsen, 23 Dec 2026, 20:43) counts from the member's first day: home.html writes the sign-up time (aitr-born); without it, the first visit on this device ===== */
 const AGW={fa:['سن مزرعهٔ تو'],en:["Your farm's age"],ar:['عمر مزرعتك'],tr:['Çiftliğinin yaşı'],ru:['Возраст твоей фермы'],es:['Edad de tu granja'],pt:['Idade da sua fazenda'],fr:['Âge de ta ferme'],de:['Alter deiner Farm'],it:['Età della tua fattoria'],zh:['你的农场年龄'],ja:['あなたの農場の年齢'],ko:['내 농장의 나이'],hi:['आपके फ़ार्म की उम्र'],id:['Umur kebunmu'],vi:['Tuổi nông trại của bạn']};
