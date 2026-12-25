@@ -63,5 +63,5 @@ async function load(){try{const d=new Date(),{data}=await sb.rpc('cup_board',{p_
 $('lg').onclick=()=>{L=L==='fa'?'en':'fa';ui()};
 $('f').onsubmit=async e=>{e.preventDefault();const f=e.target,v=n=>f.elements[n].value,t=T[L];$('go').disabled=true;$('say').textContent='';try{const {data,error}=await sb.rpc('cup_send',{p_nick:v('nick'),p_title:v('title'),p_market:v('market'),p_tf:v('tf'),p_entry:v('entry'),p_leave:v('leave'),p_stop:v('stop'),p_rules:f.elements.ok.checked});if(error)throw error;['title','entry','leave','stop'].forEach(n=>f.elements[n].value='');f.elements.ok.checked=false;await load();$('say').textContent=t.ok_(data.left)}catch(x){const k=Object.keys(t.e).find(k=>k!=='x'&&String(x.message||'')===k);$('say').textContent=t.e[k||'x']}$('go').disabled=false};
 ui();load();
-</script><script src="/click.js"></script><script src="/support.js?v=6" defer></script>
+</script><script src="/click.js"></script><script src="/st.js" defer></script><script src="/support.js?v=6" defer></script>
 </body></html>
