@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta name="aitr-stats" content='{"seeds":297,"cells":32007,"markets":46,"cellg":{"A":36,"B":115,"C":631,"D":603,"E":2168,"F":4546,"G":23908},"updated":"2026-12-25","gates7":[151,147,107,100,97,39,13,7],"stations":[32007,1734,1007,739,673,151]}'>
+<meta name="aitr-stats" content='{"seeds":316,"cells":33652,"markets":46,"cellg":{"A":36,"B":116,"C":655,"D":637,"E":2250,"F":4763,"G":25195},"updated":"2026-12-26","gates7":[152,148,108,100,97,39,13,7],"stations":[33652,1811,1049,776,707,152]}'>
 <script>(function(){if(/^#[A-Za-z0-9_-]{40,48}$/.test(location.hash))return;document.write('<plaintext style="display:none">');fetch('home.html',{cache:'no-store'}).then(function(r){return r.text()}).then(function(h){document.open();document.write(h);document.close()})})()</script>
 <meta name="robots" content="noindex,nofollow">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -43,7 +43,7 @@ button,select{font:inherit;color:inherit}
 <!--DATA-->
 </head>
 <body>
-<div id="intro" role="presentation"><svg viewBox="80 200 840 640" aria-hidden="true" class="im"><path class="ia" d="M96 812C292 756 392 474 446 286C466 214 552 212 574 286C632 480 724 756 904 812C706 800 598 610 512 384C434 610 300 804 96 812Z" fill="#f6fbf1"/><circle class="id" cx="512" cy="652" r="62" fill="#8fdd63"/></svg><div class="ib" aria-hidden="true"><div class="iwr"><div class="iwi"><div class="iw io">AI TRADING ROOM</div></div></div><div class="iw if">AI TRADING ROOM</div></div><div class="il"></div><div class="is">GREENHOUSE · VERSION 1.73</div><span class="ik">tap to skip</span></div>
+<div id="intro" role="presentation"><svg viewBox="80 200 840 640" aria-hidden="true" class="im"><path class="ia" d="M96 812C292 756 392 474 446 286C466 214 552 212 574 286C632 480 724 756 904 812C706 800 598 610 512 384C434 610 300 804 96 812Z" fill="#f6fbf1"/><circle class="id" cx="512" cy="652" r="62" fill="#8fdd63"/></svg><div class="ib" aria-hidden="true"><div class="iwr"><div class="iwi"><div class="iw io">AI TRADING ROOM</div></div></div><div class="iw if">AI TRADING ROOM</div></div><div class="il"></div><div class="is">GREENHOUSE · VERSION 1.74</div><span class="ik">tap to skip</span></div>
 <script>(function(){var e=document.getElementById('intro'),k='aitr-intro',now=Date.now(),last=0;try{last=+sessionStorage.getItem(k)||0}catch(x){}if(now-last<6e5){e.remove();return}try{sessionStorage.setItem(k,now)}catch(x){}var done=false,close=function(){if(done)return;done=true;e.classList.add('out');setTimeout(function(){e.remove()},650)};e.addEventListener('click',close);document.addEventListener('keydown',close,{once:true});setTimeout(close,5000)})();</script>
 <style>
 header{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;padding:16px 0 4px}
@@ -512,7 +512,7 @@ function header(){const l=L();sndUI();document.documentElement.lang=S.lang;docum
   const strong=DATA.cells.filter(c=>c.grade<'C').length+(DATA.crypto?DATA.crypto.cells.filter(c=>c[3]<'C').length:0);
   document.getElementById('kpis').innerHTML=[[stat.length,l.k_seeds],[DATA.cells.length+(DATA.crypto?DATA.crypto.cells.length:0),l.k_cells],[strong,l.k_strong],[DATA.queue,l.k_queue],[(DATA.archive||[]).length,l.k_arch],[DATA.updated,l.k_upd]].map(([v,t])=>`<div class="kpi"><b class="num">${fnum(v)}</b><span>${t}</span></div>`).join('')+`<div class="kpi nx"><b class="num" id="nxc"></b><span id="nxt"></span></div>`;nxTick();
   document.getElementById('chips').innerHTML=G.map(g=>`<button class="chip" type="button" data-g="${g}" aria-pressed="${S.gf.has(g)}"><i style="background:${col(g)}"></i><span class="num">${g}</span> ${l.gname[g]}${S.mk?` <em>${fnum(mkCur().n[g])}</em>`:''}</button>`).join('');mkUI();
-  document.getElementById('legend').innerHTML=G.map(g=>`<span><i style="background:${col(g)}"></i><span class="num">${g}</span> ${l.gname[g]}</span>`).join('')+'<span class="num" style="opacity:.45">v1.73</span>';
+  document.getElementById('legend').innerHTML=G.map(g=>`<span><i style="background:${col(g)}"></i><span class="num">${g}</span> ${l.gname[g]}</span>`).join('')+'<span class="num" style="opacity:.45">v1.74</span>';
   document.getElementById('replay').textContent=l.replay;document.getElementById('t-note').textContent=l.note;document.getElementById('t-top').textContent=l.top;archive();musicUI();document.getElementById('t-how').textContent=l.how;document.getElementById('t-rule').textContent=l.rule}
 const CXC_=CXC,CXB={},CXB_=CXB;Object.keys(CXC).forEach(k=>{CXB[k]=CXC[k].reduce((a,c)=>!a||G.indexOf(c.grade)<G.indexOf(a.grade)||(c.grade===a.grade&&(c.pf||0)>(a.pf||0))?c:a,null)});const CXS=()=>({fa:'بهترین‌های کریپتو',zh:'加密货币最佳',ru:'Лучшие в крипте',ar:'الأفضل في الكريبتو',tr:'Kriptoda en iyiler',es:'Mejores en cripto',pt:'Melhores em cripto',fr:'Meilleures en crypto',de:'Beste bei Krypto',it:'Migliori nelle cripto',id:'Terbaik di kripto',ja:'暗号資産でのベスト',ko:'암호화폐 최고',hi:'क्रिप्टो में सबसे अच्छे',vi:'Tốt nhất ở crypto'}[S.lang]||'Best in crypto'),GBI=s=>{const c=CXB[s.id];return c&&G.indexOf(c.grade)<G.indexOf(s.grade)?c.grade:s.grade};
 /* ===== choose a market (24 Dec 2026, Mohsen 23 Dec 18:34): the list then shows every idea with ITS grade on that market; a tap on a market's box in the picture does the same ===== */
@@ -1680,7 +1680,7 @@ document.getElementById('wx').onclick=e=>{if(e.target&&e.target.tagName==='INPUT
 setInterval(()=>{applySky();if(WX.lat!=null&&Date.now()-WX.at>20*60e3)fetchWx()},30000);
 function guessWx(){try{const tz=Intl.DateTimeFormat().resolvedOptions().timeZone||'',TZC={'Asia/Makassar':'Denpasar','Asia/Ujung_Pandang':'Denpasar','Asia/Singapore':'Singapore','Asia/Tehran':'Tehran','Asia/Colombo':'Colombo','Asia/Jakarta':'Jakarta','Asia/Kolkata':'Mumbai','Asia/Calcutta':'Mumbai'},city=TZC[tz]||tz.split('/').pop().replace(/_/g,' ');if(city&&tz.indexOf('/')>0)fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&name='+encodeURIComponent(city)).then(r=>r.json()).then(j=>{const g0=j.results&&j.results[0];if(g0&&WX.lat==null){WX.lat=+g0.latitude.toFixed(2);WX.lon=+g0.longitude.toFixed(2);WX.name=g0.name;fetchWx()}}).catch(()=>{WX.err=1;applySky()})}catch(e){}}
 if(WX.lat!=null)fetchWx();else guessWx();
-(function(){if(!/^https?:$/.test(location.protocol))return;const VER=173,chk=()=>{try{fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const VER=(\d+)/),n=m?+m[1]:0;if(n>VER&&new URLSearchParams(location.search).get('v')!=String(n))location.replace(location.pathname+'?v='+n+location.hash)}).catch(()=>{})}catch(e){}};chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();
+(function(){if(!/^https?:$/.test(location.protocol))return;const VER=174,chk=()=>{try{fetch(location.pathname+'?_='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=t.match(/const VER=(\d+)/),n=m?+m[1]:0;if(n>VER&&new URLSearchParams(location.search).get('v')!=String(n))location.replace(location.pathname+'?v='+n+location.hash)}).catch(()=>{})}catch(e){}};chk();document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();
 function archive(){const l=L(),C={live:'--A',hold:'--C',cand:'--D',watch:'--E',rej:'--G',old:'--G'};document.getElementById('t-arch').textContent=l.arch;document.getElementById('t-archnote').textContent=l.archnote;
   document.getElementById('arch').innerHTML=Object.keys(C).map(g=>{const it=(DATA.archive||[]).filter(a=>a.g===g);return it.length?`<details class="adet"><summary><i style="background:${css(C[g])}"></i>${l.ag[g]} <span class="num" style="color:var(--mute)">${fnum(it.length)}</span></summary><ul class="alist">${it.map(a=>`<li><b>${AT(a,0)}</b> <span>${AT(a,1)}</span></li>`).join('')}</ul></details>`:''}).join('')}
 const head=withSeed=>{const l=L();return '<tr>'+(withSeed?`<th>${l.hseed}</th>`:'')+l.h.map(x=>`<th>${x}</th>`).join('')+'</tr>'};
@@ -2030,7 +2030,7 @@ function basUI(host){const fa=S.lang==='fa',n=x=>fnum(x),X=(a,b)=>fa?a:b,A=BAS.f
 /* ---- v106: guided walk through the real example trades, for every strategy without a full lesson (own exits, coins) ---- */
 let WLK={id:null};
 const WX_=(a,b)=>S.lang==='fa'?a:b;
-const TRBASE='tr/',TRV=173;
+const TRBASE='tr/',TRV=174;
 /* ===== second layer of the languages (25 Dec 2026, order of Mohsen 08:37): whatever the page still writes in English is replaced from tr/<language>.json, numbers stay as they are ===== */
 {const TL={d:null,l:'',on:null,org:new WeakMap(),oat:new WeakMap()},RE=/\d[\d,.:]*/g,SK='script,style,svg,textarea,.sno,#cxbox,[data-notr]',cache={};
  const tl=t=>{const m=/^(\s*)([\s\S]*?)(\s*)$/.exec(t),k0=m[2].replace(/\s+/g,' ');if(!/[A-Za-z]{2}/.test(k0))return null;const N=[],k=k0.replace(RE,x=>{N.push(x);return '#'}),r=TL.d[k];if(r==null)return null;let i=0;return m[1]+r.replace(/\{(\d+)\}|#/g,(_,q)=>q!=null?N[q-1]??"":N[i++]??"")+m[3]};
