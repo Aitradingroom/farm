@@ -1,0 +1,751 @@
+{
+ "date": "2026-12-25",
+ "firms": [
+  {
+   "f": "FTMO",
+   "m": "2-Step",
+   "r": {
+    "mode": "prop",
+    "steps": 2,
+    "t1": 10,
+    "t2": 5,
+    "dd": "static",
+    "mind": 4,
+    "daily": 5,
+    "max": 10
+   },
+   "u": "https://ftmo.oanda.com/?p=3747",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "FTMO",
+   "m": "1-Step",
+   "r": {
+    "mode": "prop",
+    "steps": 1,
+    "t1": 10,
+    "dd": "eod",
+    "mind": 0,
+    "daily": 3,
+    "max": 10,
+    "cons": 50
+   },
+   "u": "https://ftmo.oanda.com/?p=3747",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "FundedNext",
+   "m": "Stellar 1-Step",
+   "r": {
+    "mode": "prop",
+    "steps": 1,
+    "t1": 10,
+    "dd": "static",
+    "mind": 2,
+    "daily": 3,
+    "max": 6
+   },
+   "u": "https://fundednext.com/en/general-rules/cfds/trading-objectives",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "FundedNext",
+   "m": "Stellar 2-Step",
+   "r": {
+    "mode": "prop",
+    "steps": 2,
+    "t1": 8,
+    "t2": 5,
+    "dd": "static",
+    "mind": 5,
+    "daily": 5,
+    "max": 10
+   },
+   "u": "https://fundednext.com/en/general-rules/cfds/trading-objectives",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "FundedNext",
+   "m": "Stellar Lite",
+   "r": {
+    "mode": "prop",
+    "steps": 2,
+    "t1": 8,
+    "t2": 4,
+    "dd": "static",
+    "mind": 2,
+    "daily": 4,
+    "max": 8
+   },
+   "u": "https://fundednext.com/en/general-rules/cfds/trading-objectives",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "FundedNext",
+   "m": "Stellar Instant",
+   "r": {
+    "mode": "inst",
+    "daily": 0,
+    "dd": "trail",
+    "lk": 1,
+    "max": 6
+   },
+   "u": "https://fundednext.com/en/general-rules/cfds/trading-objectives",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "FundingPips",
+   "m": "1 Step Flex",
+   "r": {
+    "mode": "prop",
+    "steps": 1,
+    "t1": 12,
+    "dd": "static",
+    "mind": 0,
+    "daily": 3,
+    "max": 12
+   },
+   "u": "https://www.fxempire.com/prop-firms/fundingpips/rules",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "FundingPips",
+   "m": "1 Step Labs",
+   "r": {
+    "mode": "prop",
+    "steps": 1,
+    "t1": 5,
+    "dd": "eod",
+    "mind": 0,
+    "daily": 1,
+    "max": 3,
+    "lk": 1
+   },
+   "u": "https://www.fxempire.com/prop-firms/fundingpips/rules",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "FundingPips",
+   "m": "2 Step Standard",
+   "r": {
+    "mode": "prop",
+    "steps": 2,
+    "t1": 8,
+    "t2": 5,
+    "dd": "static",
+    "mind": 3,
+    "daily": 5,
+    "max": 10
+   },
+   "u": "https://www.fxempire.com/prop-firms/fundingpips/rules",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "FundingPips",
+   "m": "2 Step Pro",
+   "r": {
+    "mode": "prop",
+    "steps": 2,
+    "t1": 6,
+    "t2": 6,
+    "dd": "static",
+    "mind": 0,
+    "daily": 3,
+    "max": 6
+   },
+   "u": "https://www.fxempire.com/prop-firms/fundingpips/rules",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "FundingPips",
+   "m": "2 Step Flex",
+   "r": {
+    "mode": "prop",
+    "steps": 2,
+    "t1": 10,
+    "t2": 8,
+    "dd": "static",
+    "mind": 1,
+    "daily": 4,
+    "max": 12
+   },
+   "u": "https://www.fxempire.com/prop-firms/fundingpips/rules",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "FundingPips",
+   "m": "Zero (instant)",
+   "r": {
+    "mode": "inst",
+    "daily": 3,
+    "dd": "trail",
+    "lk": 1,
+    "max": 5,
+    "split": 95
+   },
+   "u": "https://www.fxempire.com/prop-firms/fundingpips/rules",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "The5ers",
+   "m": "Hyper Growth 1-Step",
+   "r": {
+    "mode": "prop",
+    "steps": 1,
+    "t1": 10,
+    "dd": "static",
+    "mind": 0,
+    "daily": 3,
+    "dp": 1,
+    "max": 6
+   },
+   "u": "https://www.fxempire.com/prop-firms/the5ers/rules",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "The5ers",
+   "m": "Pro Growth 1-Step",
+   "r": {
+    "mode": "prop",
+    "steps": 1,
+    "t1": 10,
+    "dd": "static",
+    "mind": 3,
+    "daily": 3,
+    "max": 6
+   },
+   "u": "https://www.fxempire.com/prop-firms/the5ers/rules",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "The5ers",
+   "m": "High Stakes New 2-Step (up to 25K)",
+   "r": {
+    "mode": "prop",
+    "steps": 2,
+    "t1": 10,
+    "t2": 5,
+    "dd": "static",
+    "mind": 3,
+    "daily": 5,
+    "max": 10
+   },
+   "u": "https://www.fxempire.com/prop-firms/the5ers/rules",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "The5ers",
+   "m": "High Stakes New 2-Step (50K, 100K)",
+   "r": {
+    "mode": "prop",
+    "steps": 2,
+    "t1": 10,
+    "t2": 5,
+    "dd": "static",
+    "mind": 3,
+    "daily": 4,
+    "max": 8
+   },
+   "u": "https://www.fxempire.com/prop-firms/the5ers/rules",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "The5ers",
+   "m": "High Stakes Classic 2-Step (up to 25K)",
+   "r": {
+    "mode": "prop",
+    "steps": 2,
+    "t1": 8,
+    "t2": 5,
+    "dd": "static",
+    "mind": 3,
+    "daily": 5,
+    "max": 10
+   },
+   "u": "https://www.fxempire.com/prop-firms/the5ers/rules",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "The5ers",
+   "m": "Bootcamp 3-Step",
+   "r": {
+    "mode": "prop",
+    "steps": 3,
+    "t1": 6,
+    "t2": 6,
+    "t3": 6,
+    "dd": "static",
+    "mind": 0,
+    "daily": 0,
+    "max": 5
+   },
+   "u": "https://www.fxempire.com/prop-firms/the5ers/rules",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "Alpha Capital",
+   "m": "Alpha One 1-Step",
+   "r": {
+    "mode": "prop",
+    "steps": 1,
+    "t1": 10,
+    "dd": "trail",
+    "mind": 1,
+    "daily": 4,
+    "max": 6,
+    "lk": 1
+   },
+   "u": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "Alpha Capital",
+   "m": "Pro 6% 2-Step",
+   "r": {
+    "mode": "prop",
+    "steps": 2,
+    "t1": 6,
+    "t2": 6,
+    "dd": "static",
+    "mind": 3,
+    "daily": 3,
+    "max": 6
+   },
+   "u": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "Alpha Capital",
+   "m": "Pro 8% 2-Step",
+   "r": {
+    "mode": "prop",
+    "steps": 2,
+    "t1": 8,
+    "t2": 5,
+    "dd": "static",
+    "mind": 3,
+    "daily": 4,
+    "max": 8
+   },
+   "u": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "Alpha Capital",
+   "m": "Pro 10% 2-Step",
+   "r": {
+    "mode": "prop",
+    "steps": 2,
+    "t1": 10,
+    "t2": 5,
+    "dd": "static",
+    "mind": 3,
+    "daily": 5,
+    "max": 10
+   },
+   "u": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "Alpha Capital",
+   "m": "Swing 2-Step",
+   "r": {
+    "mode": "prop",
+    "steps": 2,
+    "t1": 10,
+    "t2": 5,
+    "dd": "static",
+    "mind": 3,
+    "daily": 5,
+    "max": 10
+   },
+   "u": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "Alpha Capital",
+   "m": "Alpha Direct (instant)",
+   "r": {
+    "mode": "inst",
+    "daily": 3,
+    "dd": "trail",
+    "lk": 1,
+    "max": 5
+   },
+   "u": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "FXIFY",
+   "m": "One Phase",
+   "r": {
+    "mode": "prop",
+    "steps": 1,
+    "t1": 10,
+    "dd": "trail",
+    "mind": 5,
+    "daily": 3,
+    "max": 6,
+    "lk": 1
+   },
+   "u": "https://cryptoslate.com/prop-firms/fxify-review/",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "FXIFY",
+   "m": "Two Phase Standard",
+   "r": {
+    "mode": "prop",
+    "steps": 2,
+    "t1": 10,
+    "t2": 5,
+    "dd": "trail",
+    "mind": 5,
+    "daily": 4,
+    "max": 10,
+    "lk": 1
+   },
+   "u": "https://cryptoslate.com/prop-firms/fxify-review/",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "FXIFY",
+   "m": "Two Phase Classic",
+   "r": {
+    "mode": "prop",
+    "steps": 2,
+    "t1": 5,
+    "t2": 10,
+    "dd": "static",
+    "mind": 4,
+    "daily": 4,
+    "max": 10
+   },
+   "u": "https://cryptoslate.com/prop-firms/fxify-review/",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "FXIFY",
+   "m": "Two Phase Pro",
+   "r": {
+    "mode": "prop",
+    "steps": 2,
+    "t1": 4,
+    "t2": 8,
+    "dd": "static",
+    "mind": 3,
+    "daily": 4,
+    "max": 8
+   },
+   "u": "https://cryptoslate.com/prop-firms/fxify-review/",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "FXIFY",
+   "m": "Three Phase",
+   "r": {
+    "mode": "prop",
+    "steps": 3,
+    "t1": 5,
+    "t2": 5,
+    "t3": 5,
+    "dd": "static",
+    "mind": 5,
+    "daily": 5,
+    "max": 5
+   },
+   "u": "https://cryptoslate.com/prop-firms/fxify-review/",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "FXIFY",
+   "m": "Lightning 1-Step (7 days)",
+   "r": {
+    "mode": "prop",
+    "steps": 1,
+    "t1": 5,
+    "dd": "trail",
+    "mind": 3,
+    "daily": 3,
+    "max": 4,
+    "lk": 1,
+    "limit": 7,
+    "cons": 30
+   },
+   "u": "https://cryptoslate.com/prop-firms/fxify-review/",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "FXIFY",
+   "m": "Instant Lite",
+   "r": {
+    "mode": "inst",
+    "daily": 3,
+    "dd": "trail",
+    "lk": 1,
+    "max": 4
+   },
+   "u": "https://cryptoslate.com/prop-firms/fxify-review/",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "Blue Guardian",
+   "m": "1 Step Standard",
+   "r": {
+    "mode": "prop",
+    "steps": 1,
+    "t1": 9,
+    "dd": "trail",
+    "mind": 3,
+    "daily": 4,
+    "max": 6,
+    "lk": 1
+   },
+   "u": "https://www.quantum-algo.com/blog/guides/blue-guardian-review/",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "Blue Guardian",
+   "m": "2 Step Standard",
+   "r": {
+    "mode": "prop",
+    "steps": 2,
+    "t1": 8,
+    "t2": 4,
+    "dd": "static",
+    "mind": 3,
+    "daily": 4,
+    "max": 8
+   },
+   "u": "https://www.quantum-algo.com/blog/guides/blue-guardian-review/",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "Blue Guardian",
+   "m": "Instant Standard",
+   "r": {
+    "mode": "inst",
+    "daily": 3,
+    "dd": "trail",
+    "lk": 1,
+    "max": 6
+   },
+   "u": "https://blueguardian.com/blogs/blue-guardian-instant-funding-prop-firm-rules",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "Blue Guardian",
+   "m": "Instant Starter",
+   "r": {
+    "mode": "inst",
+    "daily": 3,
+    "dd": "trail",
+    "lk": 1,
+    "max": 5,
+    "split": 90
+   },
+   "u": "https://blueguardian.com/blogs/blue-guardian-instant-funding-prop-firm-rules",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "E8 Markets",
+   "m": "E8 One 1-Step (4% drawdown)",
+   "r": {
+    "mode": "prop",
+    "steps": 1,
+    "t1": 6,
+    "dd": "trail",
+    "mind": 0,
+    "daily": 3,
+    "max": 4
+   },
+   "u": "https://tradetanto.com/learn/e8-markets-rules",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "E8 Markets",
+   "m": "E8 One 1-Step (6% drawdown)",
+   "r": {
+    "mode": "prop",
+    "steps": 1,
+    "t1": 9,
+    "dd": "trail",
+    "mind": 0,
+    "daily": 4,
+    "max": 6
+   },
+   "u": "https://tradetanto.com/learn/e8-markets-rules",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "E8 Markets",
+   "m": "E8 One 1-Step (8% drawdown)",
+   "r": {
+    "mode": "prop",
+    "steps": 1,
+    "t1": 12,
+    "dd": "trail",
+    "mind": 0,
+    "daily": 5.3,
+    "max": 8
+   },
+   "u": "https://tradetanto.com/learn/e8-markets-rules",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "E8 Markets",
+   "m": "E8 One 1-Step (10% drawdown)",
+   "r": {
+    "mode": "prop",
+    "steps": 1,
+    "t1": 15,
+    "dd": "trail",
+    "mind": 0,
+    "daily": 6.6,
+    "max": 10
+   },
+   "u": "https://tradetanto.com/learn/e8-markets-rules",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "E8 Markets",
+   "m": "E8 One 1-Step (14% drawdown)",
+   "r": {
+    "mode": "prop",
+    "steps": 1,
+    "t1": 21,
+    "dd": "trail",
+    "mind": 0,
+    "daily": 9.2,
+    "max": 14
+   },
+   "u": "https://tradetanto.com/learn/e8-markets-rules",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "E8 Markets",
+   "m": "Signature 1-Step (25K, 50K)",
+   "r": {
+    "mode": "prop",
+    "steps": 1,
+    "t1": 6,
+    "dd": "eod",
+    "mind": 0,
+    "daily": 0,
+    "max": 4
+   },
+   "u": "https://tradetanto.com/learn/e8-markets-rules",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "E8 Markets",
+   "m": "Signature 1-Step (100K, 150K)",
+   "r": {
+    "mode": "prop",
+    "steps": 1,
+    "t1": 6,
+    "dd": "eod",
+    "mind": 0,
+    "daily": 0,
+    "max": 3
+   },
+   "u": "https://tradetanto.com/learn/e8-markets-rules",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "Goat Funded Trader",
+   "m": "1 Step",
+   "r": {
+    "mode": "prop",
+    "steps": 1,
+    "t1": 10,
+    "dd": "static",
+    "mind": 3,
+    "daily": 4,
+    "max": 6
+   },
+   "u": "https://propvator.com/goat-funded-trader/challenges/",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "Goat Funded Trader",
+   "m": "2 Step GOAT",
+   "r": {
+    "mode": "prop",
+    "steps": 2,
+    "t1": 8,
+    "t2": 6,
+    "dd": "static",
+    "mind": 3,
+    "daily": 4,
+    "max": 10
+   },
+   "u": "https://propvator.com/goat-funded-trader/challenges/",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "Goat Funded Trader",
+   "m": "2 Step PRO",
+   "r": {
+    "mode": "prop",
+    "steps": 2,
+    "t1": 8,
+    "t2": 4,
+    "dd": "static",
+    "mind": 3,
+    "daily": 4,
+    "max": 8
+   },
+   "u": "https://help.goatfundedtrader.com/2-step-pro.html",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "Goat Funded Trader",
+   "m": "3 Step",
+   "r": {
+    "mode": "prop",
+    "steps": 3,
+    "t1": 6,
+    "t2": 6,
+    "t3": 6,
+    "dd": "static",
+    "mind": 0,
+    "daily": 4,
+    "max": 8
+   },
+   "u": "https://help.goatfundedtrader.com/en/articles/10630343-3-step-model",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "BrightFunded",
+   "m": "1-Step Daily",
+   "r": {
+    "mode": "prop",
+    "steps": 1,
+    "t1": 10,
+    "dd": "trail",
+    "mind": 0,
+    "daily": 3,
+    "max": 6
+   },
+   "u": "https://cryptoslate.com/prop-firms/brightfunded-review/",
+   "c": "2026-12-25"
+  },
+  {
+   "f": "BrightFunded",
+   "m": "2-Step Classic",
+   "r": {
+    "mode": "prop",
+    "steps": 2,
+    "t1": 10,
+    "t2": 5,
+    "dd": "static",
+    "mind": 5,
+    "daily": 5,
+    "max": 10
+   },
+   "u": "https://propfirmmatch.com/prop-firm-challenges/brightfunded-2-step-classic-2-steps-100k",
+   "c": "2026-12-25"
+  }
+ ]
+}
