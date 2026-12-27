@@ -807,7 +807,7 @@ storyHook=()=>{plans();const t=T[L],x=STX[L];$('h-b').textContent=x.tour;$('hint
  document.addEventListener('click',e=>{if(au&&!TP.contains(e.target)&&e.target.closest('a,button,select')&&!e.target.closest('#n1,#h-b'))tourOff()},true);
  $('h-b').addEventListener('click',tour);$('n1').addEventListener('click',e=>{e.preventDefault();tour()});
  city={relabel(){mkTags();cntLab.forEach((q,i)=>{});gi=-2;if(still)requestAnimationFrame(()=>frame())},set cur(v){cur=v}};
- let raf=0,vis=true,on=true;function loop(t){TT=t;if(on)frame();raf=vis&&!still?requestAnimationFrame(loop):0}
+ let raf=0,vis=true,on=true;function loop(t){if(mob&&on&&t-TT<30){raf=vis&&!still?requestAnimationFrame(loop):0;return}TT=t;if(on)frame();raf=vis&&!still?requestAnimationFrame(loop):0}
  new IntersectionObserver(e=>{on=e[0].isIntersecting;if(on&&still)frame()}).observe(cv.parentElement);
  addEventListener('resize',fit);addEventListener('scroll',()=>{if(still)requestAnimationFrame(t=>{TT=t;frame()})},{passive:true});
  document.addEventListener('visibilitychange',()=>{vis=!document.hidden;if(vis&&!raf&&!still)raf=requestAnimationFrame(loop)});
