@@ -335,7 +335,7 @@ const getJSON = async n=>{ const note=m=>{document.body.innerHTML='<p style="fon
   let k=location.hash.slice(1); try{ if(k){ if(k.length===43) localStorage.setItem('aitr-farm-k',k) } else k=localStorage.getItem('aitr-farm-k')||''; }catch(e){}
   if(!k) note('This page needs its full private link.<br>این صفحه فقط با لینک کامل خصوصی باز می‌شود.');
   let f=n; if(n==='data'){ if(k.length===44){ f='data_'+k[43]; k=k.slice(0,43) } } else { const q=(window.__CK||{})[n]; if(!q) throw new Error('not in this edition'); f=q[0]; k=q[1] }
-  let buf; try{ const r=await fetch(f+'.enc?'+Date.now(),{cache:'no-store'}); if(!r.ok) throw 0; buf=new Uint8Array(await r.arrayBuffer()) }catch(e){ if(n==='data') note('Could not load the page data.'); throw e }
+  let buf; try{ const r=await fetch(f+'.enc',{cache:'no-cache'}); if(!r.ok) throw 0; buf=new Uint8Array(await r.arrayBuffer()) }catch(e){ if(n==='data') note('Could not load the page data.'); throw e }
   try{ const b=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0)), key=await crypto.subtle.importKey('raw',b,'AES-GCM',false,['decrypt']);
     const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:buf.slice(0,12)},key,buf.slice(12));
     const J=JSON.parse(await new Response(new Blob([plain]).stream().pipeThrough(new DecompressionStream('gzip'))).text()); if(J.ck) window.__CK=J.ck; return J;
