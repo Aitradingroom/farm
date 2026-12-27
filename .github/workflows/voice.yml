@@ -1,0 +1,15 @@
+name: Voices
+# natural female narration by Gemini TTS (free tier). Needs the repository secret GEMINI_API_KEY, entered by Mohsen.
+on: {push: {branches: [main], paths: ['tools/voice/job.json']}, workflow_dispatch: {}}
+permissions: {contents: write}
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: tools/voice}
+      - run: cd tools/voice && python3 voice.py
+        env: {GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}"}
+      - run: |
+          cd tools/voice/out && git init -q -b "out-voice-${{github.run_number}}" . && git config user.name voice && git config user.email r@users.noreply.github.com && git add . && git commit -qm voices && git push -q https://x-access-token:${{github.token}}@github.com/${{github.repository}} "out-voice-${{github.run_number}}"
