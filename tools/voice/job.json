@@ -1,17 +1,18 @@
 {
  "models": [
+  "gemini-3.8-flash-tts",
   "gemini-3.1-flash-tts-preview",
   "gemini-2.5-flash-preview-tts",
   "gemini-2.5-pro-preview-tts"
  ],
  "tries": 1,
  "voice": "Sulafat",
- "style": "Say in warm, natural, everyday {language}, native accent, confident and smiling, like telling a friend, with a long pause after every line:",
+ "style": "Say in warm, natural, everyday {language} as spoken in Tehran, native accent, soft and smiling, unhurried, like telling a friend a small story, with a long pause after every line:",
  "jobs": [
   {
-   "id": "p31_de",
-   "language": "German",
-   "text": "Zweitausendsechsundzwanzig ist fast vorbei. Was hat es uns gelehrt?\n\n[long pause]\n\nWir verfolgen zweiundsiebzig Strategien mit Note A oder B. Zweiundsechzig beendeten das Jahr im Plus.\n\n[long pause]\n\nZehn nicht. Und jedes Jahr verlieren einige.\n\n[long pause]\n\nSelbst diese mit Note A hatte sechs gute Jahre und dann ein rotes.\n\n[long pause]\n\nSuch also nicht die perfekte, such die getestete. Bis zweitausendsiebenundzwanzig.\n\n[long pause]\n\nFünf Regeln für dein neues Trading-Jahr.\n\n[long pause]\n\nEins. Weniger Trades, bessere Trades.\n\n[long pause]\n\nZwei. Leg dein Risiko vor dem Einstieg fest.\n\n[long pause]\n\nDrei. Schieb deinen Stop nie weiter weg.\n\n[long pause]\n\nVier. Schreib jeden Trade auf.\n\n[long pause]\n\nFünf. Erst testen, dann traden.\n\n[long pause]\n\nWomit fängst du an? Frohes neues Jahr."
+   "id": "lf1_fa",
+   "language": "Persian",
+   "text": "یه روش توی اینستاگرام می‌گه: فقط یه کندل رو پیدا کن، و از یورو دلار سود بگیر. ما هفت سال تستش کردیم.\n\n[long pause]\n\nاول قانونش. برو روی تایم پونزده دقیقه. کندلی که ساعت پنج و چهل و پنج دقیقه‌ی عصر تهران بسته می‌شه، سقف و کفش می‌شه محدوده‌ی ما.\n\n[long pause]\n\nحالا بیا روی یک دقیقه. صبر کن تا یه کندل، بیرون از محدوده بسته بشه.\n\n[long pause]\n\nکندل بعدی باید با یه بدنه‌ی بزرگ برگرده داخل. یعنی اون شکست، الکی بوده.\n\n[long pause]\n\nوسط همون کندل وارد می‌شی. حد ضرر پشت شکست، حد سود هم دو برابرش.\n\n[long pause]\n\nروی کاغذ عالیه، نه؟ قبل از دیدن نتیجه حدس بزن. سود، یا ضرر؟\n\n[long pause]\n\nهفت سال، صد و هشتاد و دو معامله. پنجاه و پنج تا برد، صد و بیست و هفت تا باخت.\n\n[long pause]\n\nیه جا، شونزده تا باخت پشت سر هم. و هیچ سالی با سود تموم نشد.\n\n[long pause]\n\nچرا؟ حد ضررش حدود دو و نیم پیپه، ولی هزینه‌ی هر معامله بیشتر از یک پیپ. یعنی نصف ریسکت، همون اول رفته. حتی بدون هزینه هم سودی نداشت.\n\n[long pause]\n\nتسلیم نشدیم. هجده بازار، و بیشتر از نود هزار حالت دیگه رو هم امتحان کردیم. هر چی کندل بزرگ‌تر شد، ضرر کمتر شد، ولی باز هم سود نداد.\n\n[long pause]\n\nپس نمره‌ی ما، اِفه.\n\n[long pause]\n\nولی دو تا درس خوب داشت. یک، حد ضررت باید چند برابر هزینه‌ت باشه. دو، اول تست، بعد پول.\n\n[long pause]\n\nما الان هفتاد و دو تا استراتژی با نمره‌ی اِی و بی داریم، که از همین امتحان‌ها سربلند بیرون اومدن. شروعش رایگانه.\n\n[long pause]\n\nحالا تو بگو. استراتژی بعدی که تست کنیم چی باشه؟ برامون کامنت کن."
   }
  ]
 }
