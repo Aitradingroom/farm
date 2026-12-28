@@ -1,0 +1,52 @@
+{
+ "models": [
+  "gemini-3.8-flash-tts"
+ ],
+ "tries": 2,
+ "voice": "Sulafat",
+ "style": "Say in warm, natural, everyday {language}, native accent, like telling a friend, with a long pause after every line:",
+ "jobs": [
+  {
+   "id": "y1_en",
+   "language": "English",
+   "voice": "Sulafat",
+   "style": "Say in warm, natural, everyday {language}, native accent, hopeful and smiling, like telling a friend, with a long pause after every line:",
+   "text": "A new year is coming. Trade it differently.\n\n[long pause]\n\nTest first. Then trade.\n\n[long pause]\n\nCount every cost.\n\n[long pause]\n\nChange one thing at a time.\n\n[long pause]\n\nLet every loss teach you something.\n\n[long pause]\n\nAnd next December, you will thank yourself.\n\n[long pause]\n\nStart today."
+  },
+  {
+   "id": "y1_fa",
+   "language": "Persian",
+   "voice": "Sulafat",
+   "style": "Say in warm, everyday Tehrani {language}, native accent, hopeful and smiling, like telling a friend, with a long pause after every line:",
+   "text": "سال جدید داره می‌رسه. این بار یه جور دیگه ترید کن.\n\n[long pause]\n\nاول تست کن، بعد معامله کن.\n\n[long pause]\n\nهمه‌ی هزینه‌ها رو حساب کن.\n\n[long pause]\n\nهر بار فقط یه چیز رو عوض کن.\n\n[long pause]\n\nاز هر ضرر یه چیزی یاد بگیر.\n\n[long pause]\n\nسال بعد همین موقع، از خودت ممنون می‌شی.\n\n[long pause]\n\nاز همین امروز شروع کن."
+  },
+  {
+   "id": "y1_es",
+   "language": "Spanish",
+   "voice": "Sulafat",
+   "style": "Say in warm, natural, everyday {language}, native accent, hopeful and smiling, like telling a friend, with a long pause after every line:",
+   "text": "Llega un año nuevo. Esta vez, opera de otra manera.\n\n[long pause]\n\nPrimero prueba. Después opera.\n\n[long pause]\n\nCuenta cada coste.\n\n[long pause]\n\nCambia una sola cosa a la vez.\n\n[long pause]\n\nAprende algo de cada pérdida.\n\n[long pause]\n\nY el próximo diciembre te lo agradecerás.\n\n[long pause]\n\nEmpieza hoy."
+  },
+  {
+   "id": "y1_hi",
+   "language": "Hindi",
+   "voice": "Sulafat",
+   "style": "Say in warm, natural, everyday {language}, native accent, hopeful and smiling, like telling a friend, with a long pause after every line:",
+   "text": "नया साल आ रहा है। इस बार अलग तरह से ट्रेड करो।\n\n[long pause]\n\nपहले टेस्ट करो। फिर ट्रेड करो।\n\n[long pause]\n\nहर खर्च गिनो।\n\n[long pause]\n\nएक बार में सिर्फ़ एक चीज़ बदलो।\n\n[long pause]\n\nहर नुकसान से कुछ सीखो।\n\n[long pause]\n\nऔर अगले दिसंबर तुम खुद को शुक्रिया कहोगे।\n\n[long pause]\n\nआज ही शुरू करो।"
+  },
+  {
+   "id": "y1_ar",
+   "language": "Arabic",
+   "voice": "Sulafat",
+   "style": "Say in warm, natural, everyday {language}, native accent, hopeful and smiling, like telling a friend, with a long pause after every line:",
+   "text": "عام جديد يقترب. تداول هذه المرة بطريقة مختلفة.\n\n[long pause]\n\nاختبر أولاً، ثم تداول.\n\n[long pause]\n\nاحسب كل التكاليف.\n\n[long pause]\n\nغيّر شيئاً واحداً في كل مرة.\n\n[long pause]\n\nتعلّم شيئاً من كل خسارة.\n\n[long pause]\n\nوفي ديسمبر القادم ستشكر نفسك.\n\n[long pause]\n\nابدأ اليوم."
+  },
+  {
+   "id": "y1_de",
+   "language": "German",
+   "voice": "Sulafat",
+   "style": "Say in warm, natural, everyday {language}, native accent, hopeful and smiling, like telling a friend, with a long pause after every line:",
+   "text": "Ein neues Jahr kommt. Trade diesmal anders.\n\n[long pause]\n\nErst testen. Dann traden.\n\n[long pause]\n\nRechne alle Kosten mit.\n\n[long pause]\n\nÄndere immer nur eine Sache.\n\n[long pause]\n\nLern aus jedem Verlust etwas.\n\n[long pause]\n\nUnd nächsten Dezember dankst du dir selbst.\n\n[long pause]\n\nFang heute an."
+  }
+ ]
+}
