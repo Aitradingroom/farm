@@ -1,0 +1,5 @@
+lf1_en gemini-3.8-flash-tts 156.0s
+lf1_es gemini-3.8-flash-tts 115.4s
+lf1_de gemini-3.8-flash-tts 133.8s
+lf1_ar gemini-3.8-flash-tts 141.6s
+lf1_hi gemini-3.8-flash-tts 134.5s
