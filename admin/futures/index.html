@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>۱۰ هزار آینده</title><meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#062a1f;--deep:#041f17;--card:#0b3a2b;--line:#1f6049;--ink:#f3f8ee;--soft:#b5cdbf;--seed:#8fdd63;--gold:#f3c94f;--red:#ff8a72}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Vazirmatn,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}h1{font-size:clamp(28px,7.2vw,44px);font-weight:800;line-height:1.35;text-wrap:balance}h2{font-size:23px;font-weight:800;line-height:1.4}
+.w{max-width:960px;margin:auto;padding:0 16px}section{padding:34px 0}.d{background:var(--deep)}.s{color:var(--soft);font-size:14px}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+body:not(.in)>:not(#gate){display:none}body.in #gate{display:none}#gate{min-height:100svh;display:grid;place-content:center;gap:14px;text-align:center;padding:16px}#gate a{color:var(--seed);padding:10px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0 18px}.top a{color:var(--ink);text-decoration:none;font-weight:700;min-height:44px;display:flex;align-items:center}
+.ct{display:flex;gap:10px;margin:18px 0 6px}.ct select{flex:1;min-height:48px;border-radius:12px;border:1px solid var(--line);background:var(--card);padding:0 12px}
+#c{width:100%;height:clamp(290px,56vw,420px);display:block;direction:ltr}
+.ac{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}.b1,.b2{min-height:48px;border-radius:12px;padding:0 18px;font-weight:700}.b1{background:var(--seed);color:#06281d;border:0}.b2{background:none;border:1px solid var(--line)}
+#say{margin-top:14px;font-size:18px;min-height:3.5em}#say b{color:var(--gold)}
+input[type=range]{width:100%;height:44px;accent-color:var(--seed);direction:ltr}#ans{font-size:clamp(20px,5.4vw,28px);font-weight:800;line-height:1.5;margin-top:6px}#ans b{color:var(--seed)}
+.dots{display:grid;grid-template-columns:repeat(20,1fr);gap:5px;margin:16px 0 8px;direction:ltr}.dots i{aspect-ratio:1;border-radius:50%;background:var(--seed)}.dots i.x{background:none;border:2px solid var(--red)}
+table{width:100%;border-collapse:collapse;margin-top:14px;font-variant-numeric:tabular-nums}th,td{padding:9px 4px;border-top:1px solid var(--line);text-align:start}th{color:var(--soft);font-weight:500;font-size:14px;border:0}
+</style></head><body><div id="gate"><p id="gm">در حال باز شدن…</p><a href="/admin/">صفحه‌ی مدیریت</a></div>
+<header><div class="w"><div class="top"><a href="/admin/">→ مدیریت</a><span class="s">پیش‌نمایش خصوصی</span></div>
+<h1>تا کجا می‌ره، نه کدوم طرف</h1><p class="s" style="margin-top:8px;max-width:58ch">هر روز ساعت ۱۰ سرور، ۱۰ هزار آینده‌ی ممکن تا آخر روز ساخته می‌شه. بعد واقعیت رو روش می‌ذاریم و نمره می‌دیم.</p>
+<div class="ct"><select id="m" aria-label="بازار"></select><select id="d" aria-label="روز"></select></div>
+<canvas id="c" role="img" aria-label="ده هزار مسیر ممکن قیمت و مسیر واقعی روز"></canvas>
+<div class="ac"><button class="b1" id="rv">واقعیت رو نشون بده</button><button class="b2" id="ag">دوباره بساز</button></div><p id="say" role="status"></p></div></header>
+<section class="d"><div class="w"><h2>بازار امروز چقدر جا داره؟</h2><p class="s">فاصله‌ی بالاترین تا پایین‌ترین قیمت روز. اندازه رو عوض کن.</p><input type="range" id="r" min="20" max="250" value="100" aria-label="اندازه‌ی حرکت"><p id="ans"></p></div></section>
+<section><div class="w"><h2>کارنامه‌ی ما</h2><p id="rc" style="margin-top:6px"></p><div class="dots" id="dt" role="img"></div><p class="s">هر دایره یک روز از این بازار، جدیدترین سمت راست پایین. پُر: داخل بازه موند. توخالی: بیرون زد.</p>
+<table><thead><tr><th>گفتیم</th><th>شد</th><th>چند بار</th></tr></thead><tbody id="tb"></tbody></table>
+<p class="s" style="margin-top:14px">پیش‌بینی هر ماه فقط با داده‌ی قبل از همون ماه تنظیم شده. نسخه‌ی اول کمی زیاد می‌گفت (۶۵٪ می‌گفت، ۵۸٪ می‌شد)؛ برای همین تنظیم ماهانه اضافه شد. نمره‌ی قطعی از روزی شروع می‌شه که هر صبح منتشرش کنیم.</p></div></section>
+<section class="d"><div class="w"><h2>چرا جهت نمی‌گیم؟</h2><p style="margin-top:6px;max-width:60ch">روش معمول «۱۰ هزار آینده» رو روی ۱۴٬۹۶۱ روز سنجیدیم. جهت رو فقط ۴۷ تا ۴۸ درصد درست گفت؛ یعنی مثل سکه. ولی اندازه‌ی حرکت رو می‌شه پیش‌بینی کرد، و به درد حد ضرر و هدف می‌خوره.</p></div></section>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>{
+const $=i=>document.getElementById(i),fa=(x,n=0)=>Number(x).toLocaleString('fa-IR',{minimumFractionDigits:n,maximumFractionDigits:n});
+const NM={XAUUSD:'طلا',NAS100:'نزدک ۱۰۰',US500:'S&P 500',GER40:'دکس آلمان',US30:'داوجونز',JP225:'نیکی ژاپن',WTI:'نفت',EURUSD:'یورو / دلار',GBPUSD:'پوند / دلار',USDJPY:'دلار / ین',GBPJPY:'پوند / ین',AUDUSD:'دلار استرالیا',USDCAD:'دلار کانادا',EURJPY:'یورو / ین',BTCUSD:'بیت‌کوین',ETHUSD:'اتریوم'};
+const W=52,N=10000;let D,M,K,F,sz,shown=0,anim=0,t0=0,seed=1;
+const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const dg=()=>{const p=K[3];return p<5?4:p<400?2:p<5000?1:0},pr=(x)=>fa(x*K[3],dg());
+function build(){K=M.k[+$('d').value];const i=K[0],pool=M.c.slice(i-60,i).map(r=>{const o=[];let p=1;for(const v of r){const q=1+v/1e5;o.push(Math.log(q/p));p=q}return o});
+ F=[];sz=new Float64Array(N);const keep=140,cols=Array.from({length:W},()=>new Float32Array(N));
+ for(let n=0;n<N;n++){let p=0,hi=0,lo=0;const y=new Float32Array(W);for(let j=0;j<W;j++){p+=pool[rnd()*60|0][Math.min(W-1,Math.max(0,j+(rnd()*3|0)-1))];y[j]=p;if(p>hi)hi=p;if(p<lo)lo=p}
+  const u=rnd()*100,a=u|0,e=M.res[a]+(M.res[Math.min(100,a+1)]-M.res[a])*(u-a),g=Math.exp(K[1]+e);sz[n]=g;const f=g/Math.max(hi-lo,1e-9);for(let j=0;j<W;j++){y[j]*=f;cols[j][n]=y[j]}if(n<keep)F.push(y)}
+ F.q=[.05,.25,.75,.95].map(q=>cols.map(c=>{c.sorted||(c.sort(),c.sorted=1);return c[q*(N-1)|0]}));sz.sort();
+ F.real=M.c[i].map(v=>v/1e5);shown=0;$('rv').textContent='واقعیت رو نشون بده';say();ans();go()}
+function say(){const lo=Math.exp(K[1]+K[5]),hi=Math.exp(K[1]+K[6]),r=Math.exp(K[2]);let t=`پیش‌بینی: ${NM[$('m').value]} تا آخر روز بین <b>${pr(lo)}</b> و <b>${pr(hi)}</b> جابه‌جا می‌شه (۸ روز از هر ۱۰ روز).`;
+ if(shown)t+=` واقعیت: <b>${pr(r)}</b>. ${K[7]?'داخل بازه موند ✓':r>hi?'بیشتر از بازه حرکت کرد ✗':'کمتر از بازه حرکت کرد ✗'}`;$('say').innerHTML=t}
+function ans(){const x=K[4]/1e4*$('r').value/100;let a=0,b=N;while(a<b){const m=a+b>>1;sz[m]<x?a=m+1:b=m}$('ans').innerHTML=`از ۱۰٬۰۰۰ آینده، <b>${fa(N-a)}</b> تاش حداقل ${pr(x)} حرکت کرد.`}
+function draw(p){const c=$('c'),r=c.getBoundingClientRect(),k=devicePixelRatio||1,w=r.width,h=r.height;if(!w)return;if(c.width!==Math.round(w*k)){c.width=w*k;c.height=h*k}const g=c.getContext('2d');g.setTransform(k,0,0,k,0,0);g.clearRect(0,0,w,h);
+ let mx=0;for(const q of[F.q[0],F.q[3],F.real])for(const v of q)mx=Math.max(mx,Math.abs(v));mx*=1.18;const X=j=>4+(w-66)*(j+1)/W,Y=v=>h/2-12-v/mx*(h/2-30),L=(y,m,col,lw)=>{g.beginPath();g.moveTo(4,Y(0));for(let j=0;j<m;j++)g.lineTo(X(j),Y(y[j]));g.strokeStyle=col;g.lineWidth=lw;g.stroke()};
+ const m=Math.max(1,Math.round(p*W)),A=(a,b,col)=>{g.beginPath();g.moveTo(4,Y(0));for(let j=0;j<m;j++)g.lineTo(X(j),Y(a[j]));for(let j=m-1;j>=0;j--)g.lineTo(X(j),Y(b[j]));g.closePath();g.fillStyle=col;g.fill()};
+ A(F.q[0],F.q[3],'rgba(143,221,99,.10)');A(F.q[1],F.q[2],'rgba(143,221,99,.16)');for(const y of F)L(y,m,'rgba(143,221,99,.20)',1);
+ g.font='13px Vazirmatn,sans-serif';g.fillStyle='#b5cdbf';g.textAlign='left';for(const v of[mx*.7,0,-mx*.7])g.fillText(((1+v)*K[3]).toLocaleString('en-US',{minimumFractionDigits:dg(),maximumFractionDigits:dg()}),w-58,Y(v)+4);
+ g.textAlign='left';g.fillText('10:00',4,h-4);g.textAlign='right';g.fillText('23:00',w-62,h-4);
+ if(shown)L(F.real,Math.max(1,Math.round((anim===2?p2:1)*W)),'#f3c94f',3.5)}
+let p2=1,raf=0;const slow=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function go(two){cancelAnimationFrame(raf);anim=two?2:1;t0=performance.now();const st=t=>{const q=slow?1:Math.min(1,Math.max(0,(t-t0)/1400));if(two){p2=q;draw(1)}else draw(q);if(q<1)raf=requestAnimationFrame(st)};raf=requestAnimationFrame(st)}
+function card(){$('rc').innerHTML=`روی ${fa(D.n)} روزی که پیش‌بینی قبلش ندیده بود، بازه‌ی «۸ از ۱۰» در <b>${fa(D.hit,1)}٪</b> روزها درست بود. ${NM[$('m').value]}: ${fa(M.a[1],1)}٪ از ${fa(M.a[0])} روز.`;$('dt').innerHTML=M.h.map(v=>v?'<i></i>':'<i class="x"></i>').join('');$('dt').setAttribute('aria-label',`${M.h.filter(v=>v).length} از ${M.h.length} روز درست`)}
+function mk(){M=D.m[$('m').value];$('d').innerHTML=M.k.map((k,i)=>`<option value="${i}">${new Date(M.d[k[0]]+'T12:00Z').toLocaleDateString('fa-IR-u-ca-gregory',{weekday:'short',day:'numeric',month:'long'})}</option>`).reverse().join('');build();card()}
+const open=async()=>{D=await(await fetch('data.json?v=1')).json();document.body.className='in';$('m').innerHTML=Object.keys(NM).filter(s=>D.m[s]).map(s=>`<option value="${s}">${NM[s]}</option>`).join('');$('tb').innerHTML=D.cal.map(r=>`<tr><td>${fa(r[1])}٪</td><td>${fa(r[2])}٪</td><td>${fa(r[0])}</td></tr>`).join('');$('m').onchange=mk;$('d').onchange=build;$('r').oninput=ans;$('ag').onclick=()=>{seed=Math.random()*1e9|0;build()};$('rv').onclick=()=>{shown=!shown;$('rv').textContent=shown?'واقعیت رو پنهان کن':'واقعیت رو نشون بده';say();shown?go(1):draw(1)};new ResizeObserver(()=>F&&draw(1)).observe($('c'));mk()};window.__open=open;
+const no=t=>$('gm').textContent=t;(async()=>{if(!window.supabase)return no('اتصال برقرار نشد. صفحه رو دوباره باز کن.');const sb=supabase.createClient('https://lkcbsiesnuqiwkstlbdx.supabase.co','sb_publishable_7R0kh3oUfd1FCmFCV6vwEA_vV3Tldmy'),{data}=await sb.auth.getSession();if(!data.session)return no('اول توی صفحه‌ی مدیریت وارد شو، بعد برگرد اینجا.');const {error}=await sb.rpc('seo_report',{p_days:1});if(error)return no('این صفحه فقط برای صاحب سایته.');open()})().catch(()=>no('باز نشد. صفحه رو دوباره باز کن.'));
+}</script></body></html>
