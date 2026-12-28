@@ -2,35 +2,10 @@
  "models": [
   "gemini-3.8-flash-tts"
  ],
- "tries": 1,
+ "tries": 3,
  "voice": "Sulafat",
  "style": "Say in warm, natural, everyday {language}, native accent, confident and smiling, like telling a friend, with a long pause after every line:",
  "jobs": [
-  {
-   "id": "p31_en",
-   "language": "English",
-   "text": "Twenty twenty-six is almost over. What did it teach us?\n\n[long pause]\n\nWe follow seventy-two strategies with an A or a B. Sixty-two of them ended the year in profit.\n\n[long pause]\n\nTen did not. And some lose every single year.\n\n[long pause]\n\nEven this grade A had six good years, and then a red one.\n\n[long pause]\n\nSo don't look for perfect. Look for tested. See you in twenty twenty-seven.\n\n[long pause]\n\nFive rules for your new trading year.\n\n[long pause]\n\nOne. Fewer trades, better trades.\n\n[long pause]\n\nTwo. Decide your risk before you enter.\n\n[long pause]\n\nThree. Never move your stop further away.\n\n[long pause]\n\nFour. Write down every trade.\n\n[long pause]\n\nFive. Test first, then trade.\n\n[long pause]\n\nWhich one will you start with? Happy new year."
-  },
-  {
-   "id": "p31_fa",
-   "language": "Persian (Iranian, informal)",
-   "text": "دو هزار و بیست و شش داره تموم می‌شه. چی یادمون داد؟\n\n[long pause]\n\nما هفتاد و دو تا استراتژی با نمره‌ی اِی یا بی داریم. شصت و دو تاشون امسال رو با سود تموم کردن.\n\n[long pause]\n\nده تاشون نه. و هر سال چند تاییشون ضرر می‌دن.\n\n[long pause]\n\nحتی این یکی با نمره‌ی اِی، شش سال خوب داشت و بعد یه سال قرمز.\n\n[long pause]\n\nپس دنبال بی‌نقص نگرد، دنبال تست‌شده بگرد. سال دو هزار و بیست و هفت می‌بینمت.\n\n[long pause]\n\nپنج تا قانون برای سال جدید معامله‌گریت.\n\n[long pause]\n\nیک. معامله‌ی کمتر، معامله‌ی بهتر.\n\n[long pause]\n\nدو. قبل از ورود ریسکت رو مشخص کن.\n\n[long pause]\n\nسه. هیچ‌وقت حد ضررت رو دورتر نبر.\n\n[long pause]\n\nچهار. هر معامله رو یادداشت کن.\n\n[long pause]\n\nپنج. اول تست کن، بعد معامله کن.\n\n[long pause]\n\nتو با کدومش شروع می‌کنی؟ سال نو مبارک."
-  },
-  {
-   "id": "p31_es",
-   "language": "Spanish",
-   "text": "Dos mil veintiséis casi termina. ¿Qué nos enseñó?\n\n[long pause]\n\nSeguimos setenta y dos estrategias con nota A o B. Sesenta y dos cerraron el año con ganancia.\n\n[long pause]\n\nDiez no. Y cada año pierde alguna.\n\n[long pause]\n\nIncluso esta, con nota A, tuvo seis años buenos y luego uno rojo.\n\n[long pause]\n\nNo busques la perfecta. Busca la probada. Nos vemos en dos mil veintisiete.\n\n[long pause]\n\nCinco reglas para tu nuevo año de trading.\n\n[long pause]\n\nUno. Menos operaciones, mejores operaciones.\n\n[long pause]\n\nDos. Decide tu riesgo antes de entrar.\n\n[long pause]\n\nTres. Nunca alejes tu stop.\n\n[long pause]\n\nCuatro. Anota cada operación.\n\n[long pause]\n\nCinco. Primero prueba, después opera.\n\n[long pause]\n\n¿Con cuál vas a empezar? Feliz año nuevo."
-  },
-  {
-   "id": "p31_hi",
-   "language": "Hindi",
-   "text": "दो हज़ार छब्बीस ख़त्म होने वाला है। इसने हमें क्या सिखाया?\n\n[long pause]\n\nहमारे पास ए या बी ग्रेड वाली बहत्तर स्ट्रैटेजी हैं। उनमें से बासठ ने साल मुनाफ़े में ख़त्म किया।\n\n[long pause]\n\nदस ने नहीं। और हर साल कुछ घाटे में रहती हैं।\n\n[long pause]\n\nए ग्रेड वाली इस स्ट्रैटेजी के भी छह साल अच्छे रहे, फिर एक लाल साल आया।\n\n[long pause]\n\nतो परफ़ेक्ट मत ढूँढो, टेस्ट की हुई ढूँढो। दो हज़ार सत्ताईस में मिलते हैं।\n\n[long pause]\n\nतुम्हारे नए ट्रेडिंग साल के लिए पाँच नियम।\n\n[long pause]\n\nएक। कम ट्रेड, बेहतर ट्रेड।\n\n[long pause]\n\nदो। एंट्री से पहले अपना रिस्क तय करो।\n\n[long pause]\n\nतीन। अपना स्टॉप कभी दूर मत करो।\n\n[long pause]\n\nचार। हर ट्रेड लिखो।\n\n[long pause]\n\nपाँच। पहले टेस्ट, फिर ट्रेड।\n\n[long pause]\n\nतुम किससे शुरू करोगे? नया साल मुबारक।"
-  },
-  {
-   "id": "p31_ar",
-   "language": "Arabic",
-   "text": "عام ألفين وستة وعشرين يوشك على الانتهاء. ماذا علّمنا؟\n\n[long pause]\n\nنتابع اثنتين وسبعين استراتيجية بتقدير A أو B. اثنتان وستون منها أنهت العام بربح.\n\n[long pause]\n\nعشر منها لم تربح. وفي كل عام يخسر بعضها.\n\n[long pause]\n\nحتى هذه، بتقدير A، مرّت بست سنوات جيدة ثم سنة حمراء.\n\n[long pause]\n\nلا تبحث عن الكمال، ابحث عن المجرّب. نلتقي في ألفين وسبعة وعشرين.\n\n[long pause]\n\nخمس قواعد لعامك الجديد في التداول.\n\n[long pause]\n\nأولاً. صفقات أقل، صفقات أفضل.\n\n[long pause]\n\nثانياً. حدّد مخاطرتك قبل الدخول.\n\n[long pause]\n\nثالثاً. لا تُبعد وقف الخسارة أبداً.\n\n[long pause]\n\nرابعاً. دوّن كل صفقة.\n\n[long pause]\n\nخامساً. اختبر أولاً ثم تداول.\n\n[long pause]\n\nبأي قاعدة ستبدأ؟ عام جديد سعيد."
-  },
   {
    "id": "p31_de",
    "language": "German",
