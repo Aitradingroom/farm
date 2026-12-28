@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ژورنال معامله</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#062a1f;--deep:#041f17;--card:#0b3a2b;--line:#1f6049;--ink:#f3f8ee;--soft:#b5cdbf;--seed:#8fdd63;--gold:#f3c94f;--red:#ff8a72}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 Vazirmatn,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h2{font-size:24px;font-weight:800;line-height:1.35}
+.w{max-width:1080px;margin:auto;padding:0 16px}section{padding:36px 0}.d{background:var(--deep)}
+.s{color:var(--soft);font-size:14px}.n{direction:ltr;unicode-bidi:isolate;white-space:nowrap}.g{color:var(--seed)}.r{color:var(--red)}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style><style>body:not(.in)>:not(#gate){display:none}body.in #gate{display:none}#gate{min-height:100svh;display:grid;place-content:center;gap:14px;text-align:center;padding:16px}#gate a{color:var(--seed);display:inline-block;padding:10px}</style></head><body><div id="gate"><p id="gm">در حال باز شدن…</p><a href="/admin/">صفحه‌ی مدیریت</a></div>
+<style>
+header{padding:18px 0 28px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.top b{font-size:15px}h1{font-size:clamp(29px,7.4vw,46px);font-weight:800;line-height:1.3;max-width:19em;text-wrap:balance}
+#sub{margin-top:10px;max-width:60ch;color:var(--soft)}
+#ch{width:100%;height:clamp(230px,44vw,340px);display:block;margin-top:18px;direction:ltr}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 20px;margin-top:14px}.kp b{display:block;font-size:24px;line-height:1.3}
+@media(max-width:600px){.kp{grid-template-columns:1fr 1fr}}
+.up{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:24px}
+.bt{background:var(--seed);color:#06281d;border:0;border-radius:12px;min-height:48px;padding:0 20px;font-weight:700;display:inline-flex;align-items:center;cursor:pointer}
+.b2{background:none;border:1px solid var(--line);color:var(--ink);border-radius:12px;min-height:48px;padding:0 16px}
+#f{position:absolute;opacity:0;width:1px;height:1px}#f:focus-visible+label{outline:3px solid var(--gold)}
+#msg:empty{display:none}#msg{margin-top:10px;color:var(--gold)}
+</style>
+<header><div class="w">
+<div class="top"><a href="/admin/" style="color:var(--ink);text-decoration:none;min-height:44px;display:flex;align-items:center"><b>→ مدیریت</b></a><span class="s">ژورنال، نسخه‌ی آزمایشی</span></div>
+<h1 id="ver"></h1><p id="sub"></p>
+<svg id="ch" role="img" aria-label="نمودار سود و ضرر واقعی در برابر حالت فرضی با رعایت قانون‌ها"></svg>
+<div class="kp" id="kp"></div>
+<div class="up"><input type="file" id="f" accept=".html,.htm,.csv,.txt"><label class="bt" for="f">گزارش متاتریدرم رو بخون</label><button class="b2" id="smp">نمونه</button></div>
+<p class="s" id="src" style="margin-top:8px"></p><p id="msg" role="status"></p>
+</div></header>
+<style>
+.rl{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:0 40px;margin-top:14px}
+.rl>div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.st{display:flex;align-items:center;gap:4px;direction:ltr}.st button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:20px}.st b{min-width:74px;text-align:center}
+.sw{width:58px;height:34px;border-radius:20px;border:1px solid var(--line);background:var(--card);position:relative;flex:none}.sw::after{content:"";position:absolute;top:4px;right:4px;width:24px;height:24px;border-radius:50%;background:var(--soft)}.sw[aria-checked=true]{background:var(--seed)}.sw[aria-checked=true]::after{right:28px;background:#06281d}
+</style>
+<section class="d"><div class="w"><h2>قانون‌های من</h2><p class="s">عوضشون کن؛ همه‌ی صفحه همون لحظه دوباره حساب می‌شه.</p><div class="rl" id="rl"></div></div></section>
+<style>
+.lk{padding:16px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:2px 14px}.lk h3{font-size:18px}.lk>b{font-size:22px}.lk p{grid-column:1/-1}.ba{grid-column:1/-1;height:10px;background:var(--card);border-radius:5px;margin:6px 0}.ba i{display:block;height:100%;border-radius:5px;background:var(--red)}.ba i.p{background:var(--seed)}
+</style>
+<section><div class="w"><h2 id="lh"></h2><p class="s">یک معامله می‌تونه چند قانون رو شکسته باشه، پس جمع این ردیف‌ها با عدد کل یکی نیست.</p><div id="lk" style="margin-top:14px"></div></div></section>
+<style>
+.cmp{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px 48px;margin-top:16px}
+#sel{width:100%;min-height:48px;border-radius:12px;background:var(--card);border:1px solid var(--line);padding:0 12px;font-size:16px}
+.rg{direction:ltr;position:relative;height:84px;margin-top:14px}.rg u{position:absolute;top:38px;height:12px;border-radius:6px;background:var(--gold)}.rg::before{content:"";position:absolute;left:0;right:0;top:43px;height:2px;background:var(--line)}
+.rg i{position:absolute;top:28px;width:3px;height:32px;background:var(--ink)}.rg i.k{background:var(--seed)}.rg span{position:absolute;font-size:13px;white-space:nowrap;transform:translateX(-50%)}
+</style>
+<section class="d"><div class="w"><h2>مشکل از استراتژیه یا از اجرا؟</h2>
+<div class="cmp"><div><div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><span>ضریب سود استراتژیت توی بک‌تست</span><span class="st"><button data-pf="-.05" aria-label="کمتر">−</button><b id="bt"></b><button data-pf=".05" aria-label="بیشتر">+</button></span></div><p class="s" style="margin-top:10px">توی نسخه‌ی نهایی فقط استراتژی رو از گلخونه انتخاب می‌کنی و این عدد خودش پر می‌شه.</p></div>
+<div><p class="s">ضریب سود: هر ۱ دلار ضرر، چند دلار سود داشته</p><div class="rg" id="rg"></div><p id="cv"></p></div></div></div></section>
+<style>
+.cal{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:14px}.cal button{border:0;border-radius:8px;min-height:54px;background:var(--card);padding:4px;line-height:1.35;font-size:13px}.cal button[aria-pressed=true]{outline:3px solid var(--gold)}.cal b{display:block;font-size:14px}.cal .h{text-align:center;color:var(--soft);font-size:13px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px}@media(max-width:820px){.two{grid-template-columns:1fr}}
+.tr{border-top:1px solid var(--line);padding:12px 0;display:grid;grid-template-columns:1fr auto;gap:2px 12px}.tr p{grid-column:1/-1}.tr input{grid-column:1/-1;background:var(--card);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 12px;width:100%;margin-top:6px;font-size:16px}
+.fl{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.fl button{min-height:44px;border-radius:22px;border:1px solid var(--line);background:none;padding:0 16px}.fl button[aria-pressed=true]{background:var(--ink);color:#06281d}
+</style>
+<section><div class="w two"><div><h2>روز به روز</h2><p class="s">روی هر روز بزن تا معامله‌هاش رو ببینی.</p><div class="cal" id="cal"></div></div>
+<div><h2>معامله‌ها</h2><div class="fl" id="fl"></div><div id="tl"></div><button class="b2" id="more" style="margin-top:12px">بیشتر</button></div></div></section>
+<section class="d"><div class="w"><p>گزارشت از گوشی یا کامپیوترت بیرون نمی‌ره؛ همین صفحه می‌خوندش.</p><p class="s">گزارش رو از متاتریدر روی کامپیوتر بگیر: تب History، راست‌کلیک، Report، HTML. گزارش متاتریدر فقط آخرین حد ضرر رو نشون می‌ده، برای همین جابه‌جا شدنش رو نمی‌بینیم. نتیجه‌ی «با رعایت قانون‌ها» فرضیه: معامله‌های خارج از قانون حذف شدن و ضررهای بزرگ روی سقف خودت بسته شدن.</p></div></section>
+<script src="/lib/supabase.js?v=2121"></script>
+<script>{
+const $=i=>document.getElementById(i),fa=(x,d=0)=>Number(x).toLocaleString('fa-IR',{maximumFractionDigits:d,minimumFractionDigits:d}),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const usd=(x,sg)=>`<span class="n ${sg?(x<0?'r':'g'):''}">${x<0?'−':(sg&&x>0?'+':'')}${fa(Math.abs(x))} $</span>`,sum=a=>a.reduce((s,x)=>s+x,0);
+const pf=a=>{const w=sum(a.filter(x=>x>0)),l=-sum(a.filter(x=>x<0));return l?w/l:(w?99:0)};
+// ---------- sample: made-up trades, same every time
+function sample(s=196){const R=()=>(s=(s*16807)%2147483647)/2147483647,T=[];let d=new Date(2026,9,19),p=3890;
+ while(d<new Date(2026,11,19)){const w=d.getDay();if(w>0&&w<6){let n=1+Math.floor(R()*2.3),m=600+R()*300,last=1,q=0;
+  for(let k=0;k<n&&k<7;k++){const rev=last<0&&q<4&&R()<.42,risk=8+R()*6,dir=R()<.55?1:-1,win=R()<(rev?.3:.52),nosl=rev&&R()<.35;let mv=win?risk*(R()<.42?.7+R()*.5:2):-risk*(nosl?1.7+R()*1.3:1);
+   m+=rev?6+R()*14:50+R()*140;if(m>1320)break;const t0=new Date(d.getTime()+m*6e4),dur=win?35+R()*110:50+R()*190,vol=Math.round((rev?1.7:1)*50/risk)/100;p+=(R()-.5)*14;
+   const t={t0,t1:new Date(t0.getTime()+dur*6e4),sym:'XAUUSD',dir,vol,p0:p,p1:p+dir*mv,sl:nosl?0:p-dir*risk,tp:p+dir*risk*2,pnl:Math.round(mv*vol*1000-vol*70)/10};t.pnl=Math.round((mv*vol*100-vol*7)*100)/100;T.push(t);last=t.pnl;m+=dur;q++;if(rev||(t.pnl<0&&R()<.5))n=Math.max(n,k+2)}}
+  d=new Date(d.getTime()+864e5)}return T}
+// ---------- MetaTrader report (HTML of MT5 or MT4) and simple CSV
+const num=s=>{const x=parseFloat(String(s).replace(/[\s\u00a0]/g,'').replace(/,(?=\d{1,2}$)/,'.').replace(/,/g,''));return isFinite(x)?x:0};
+const dt=s=>{const m=/^(\d{4})[.\-\/](\d\d?)[.\-\/](\d\d?)[ T](\d\d?):(\d\d)(?::(\d\d))?/.exec(String(s).trim());return m?new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5],+(m[6]||0)):null};
+function row(c){const D=[];c.forEach((x,i)=>{if(dt(x))D.push(i)});if(D.length!==2)return null;const [i,j]=D,k=c.findIndex(x=>/^(buy|sell)$/i.test(x.trim()));if(k<0||k>j)return null;
+ const a=c.slice(k+1,j),b=c.slice(j+1);let sym,v,pr,sl,tp;if(isNaN(parseFloat(a[1]))||/[a-z]/i.test(a[1])){[v,sym,pr,sl,tp]=a}else{sym=c[k-1];[v,pr,sl,tp]=a}
+ if(b.length<2||!sym)return null;const t={t0:dt(c[i]),t1:dt(c[j]),sym:sym.trim(),dir:/buy/i.test(c[k])?1:-1,vol:num(v),p0:num(pr),sl:num(sl),tp:num(tp),p1:num(b[0]),pnl:sum(b.slice(1).map(num))};return t.vol&&t.p0?t:null}
+function parse(txt){let rows;if(/<table/i.test(txt)){const D=new DOMParser().parseFromString(txt,'text/html');rows=[...D.querySelectorAll('tr')].map(r=>[...r.cells].filter(x=>!x.classList.contains('hidden')).map(x=>x.textContent.trim()))}
+ else rows=txt.split(/\r?\n/).map(l=>l.split(/[;\t,]/).map(x=>x.trim().replace(/^"|"$/g,'')));
+ return rows.map(row).filter(Boolean).sort((a,b)=>a.t0-b.t0)}
+// ---------- rules
+const DEF={day:3,dl:120,ml:60,wait:30,h0:9,h1:21,sl:true};let S={...DEF},TR=[],notes={},isS=true,ff='all',day='',lim=8;
+try{Object.assign(S,JSON.parse(localStorage.getItem('aitr-j-rules')||'{}'));notes=JSON.parse(localStorage.getItem('aitr-j-notes')||'{}')}catch(e){}
+const save=()=>{try{localStorage.setItem('aitr-j-rules',JSON.stringify(S));localStorage.setItem('aitr-j-notes',JSON.stringify(notes))}catch(e){}};
+const RULE=[['day','حداکثر معامله در روز',1,20,1,x=>fa(x)],['wait','صبر بعد از ضرر (دقیقه)',0,240,10,x=>fa(x)],['ml','سقف ضرر هر معامله',10,5000,10,x=>usd(x)],['dl','سقف ضرر روزانه',20,20000,20,x=>usd(x)],['h0','شروع ساعت کار',0,23,1,x=>fa(x)+':۰۰'],['h1','پایان ساعت کار',1,24,1,x=>fa(x)+':۰۰'],['sl','هر معامله حد ضرر داشته باشه']];
+const LEAK={wait:['ورود عجولانه بعد از ضرر',()=>`کمتر از ${fa(S.wait)} دقیقه بعد از یک ضرر وارد شدی.`,'بعد از هر ضرر از پشت چارت بلند شو و زنگ گوشی رو برای برگشت تنظیم کن.'],day:['معامله‌ی اضافه',()=>`از معامله‌ی ${fa(S.day+1)} به بعد در همون روز.`,'معامله‌ی آخر رو که زدی، پلتفرم رو ببند.'],sl:['بدون حد ضرر',()=>'معامله حد ضرر نداشته.','حد ضرر رو همراه سفارش ثبت کن، نه بعدش.'],ml:['ضرر بزرگ‌تر از سقف',()=>`ضرری بیشتر از ${fa(S.ml)} دلار.`,'حجم رو از روی فاصله‌ی حد ضرر حساب کن.'],dl:['ادامه بعد از سقف ضرر روزانه',()=>`اون روز قبلش ${fa(S.dl)} دلار یا بیشتر ضرر کرده بودی.`,'به سقف که رسیدی، روز تمومه؛ فردا هم بازار بازه.'],h:['خارج از ساعت کار',()=>`قبل از ${fa(S.h0)} یا بعد از ${fa(S.h1)}.`,'ساعت‌های خودت رو نگه دار، یا اگه این ساعت‌ها خوب جواب می‌ده قانونت رو عوض کن.']};
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'),id=t=>key(t.t0)+t.t0.getTime()+t.sym;
+function judge(){const cnt={};TR.forEach((t,i)=>{const b=[],k=key(t.t0);cnt[k]=(cnt[k]||0)+1;if(cnt[k]>S.day)b.push('day');
+  const done=TR.filter(q=>q!==t&&q.t1<=t.t0),L=done.filter(q=>q.pnl<0).map(q=>+q.t1);if(S.wait&&L.length&&(t.t0-Math.max(...L))/6e4<S.wait)b.push('wait');
+  if(-sum(done.filter(q=>key(q.t1)===k).map(q=>q.pnl))>=S.dl)b.push('dl');if(S.sl&&!t.sl)b.push('sl');const h=t.t0.getHours();if(h<S.h0||h>=S.h1)b.push('h');if(t.pnl<-S.ml*1.05)b.push('ml');t.b=b;
+  t.kept=b.some(x=>x!=='ml')?0:(b.length?-S.ml:t.pnl);t.skip=b.some(x=>x!=='ml')})}
+// ---------- drawing
+function curve(){const sv=$('ch'),W=sv.clientWidth||340,H=sv.clientHeight||240,A=[0],B=[0];TR.forEach(t=>{A.push(A.at(-1)+t.pnl);B.push(B.at(-1)+t.kept)});
+ const lo=Math.min(...A,...B),hi=Math.max(...A,...B),pd=(hi-lo)*.12||1,y=v=>14+(hi+pd-v)/(hi-lo+2*pd)*(H-40),x=i=>4+i/(A.length-1||1)*(W-8),P=a=>a.map((v,i)=>(i?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1)).join('');
+ const ea=A.at(-1),eb=B.at(-1);let ya=y(ea),yb=y(eb);if(Math.abs(ya-yb)<44){const m=(ya+yb)/2,u=ya<yb?-1:1;ya=m+u*22;yb=m-u*22}
+ const lab=(t,v,yy,c)=>`<text x="${W-6}" y="${Math.min(H-34,Math.max(18,yy-10))}" text-anchor="end" direction="rtl" style="text-anchor:start" fill="${c}" font-size="14" font-weight="700" stroke="#062a1f" stroke-width="5" paint-order="stroke">${t}: \u2066${v<0?'−':'+'}${fa(Math.abs(v))} $\u2069</text>`;
+ const f=t=>t.t0.toLocaleDateString('fa-IR-u-ca-gregory',{day:'numeric',month:'short'});
+ sv.innerHTML=`<line x1="0" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="#1f6049"/><path d="${P(B)}L${x(A.length-1)} ${y(0)}L4 ${y(0)}Z" fill="#8fdd63" opacity=".12"/><path d="${P(B)}" fill="none" stroke="#8fdd63" stroke-width="3" stroke-linejoin="round"/><path d="${P(A)}" fill="none" stroke="#ff8a72" stroke-width="3" stroke-linejoin="round"/>${lab('با قانون‌ها',eb,yb,'#8fdd63')}${lab('واقعی',ea,ya,'#ff8a72')}<text x="4" y="${H-4}" fill="#b5cdbf" font-size="13">${f(TR[0])}</text><text x="${W-4}" y="${H-4}" fill="#b5cdbf" font-size="13" text-anchor="end">${f(TR.at(-1))}</text>`}
+let BP=1.3;
+function boot(a){let s=5;const R=()=>(s=(s*16807)%2147483647)/2147483647,o=[];for(let k=0;k<800;k++)o.push(pf(a.map(()=>a[Math.floor(R()*a.length)])));o.sort((x,y)=>x-y);return[o[40],o[759]]}
+function compare(){const b=[0,BP],a=TR.map(t=>t.pnl),r=pf(a),kt=TR.filter(t=>!t.b.length),kp=pf(kt.map(t=>t.pnl)),br=TR.filter(t=>t.b.length),bp=pf(br.map(t=>t.pnl)),[lo,hi]=boot(a),X=v=>Math.max(4,Math.min(96,v/2.5*100));
+ $('bt').textContent=fa(b[1],2);
+ $('rg').innerHTML=`<u style="left:${X(lo)}%;width:${X(hi)-X(lo)}%"></u><i style="left:${X(r)}%"></i><span style="left:${X(r)}%;top:0" >تو ${fa(r,2)}</span><i class="k" style="left:${X(b[1])}%"></i><span class="g" style="left:${X(b[1])}%;top:62px">بک‌تست ${fa(b[1],2)}</span>`;
+ let m;if(TR.length<30)m=`هنوز ${fa(TR.length)} معامله داری. زیر ۳۰ تا، شانس بیشتر از مهارت دیده می‌شه.`;
+ else if(b[1]<=1.02)m='این استراتژی توی بک‌تست هم بعد از هزینه سود نداده. قبل از کار روی اجرا، سراغ یه استراتژی سالم‌تر برو.';
+ else if(kt.length>=15&&br.length>=8&&kp>1&&kp>bp)m=`معامله‌های طبق قانون ضریب ${fa(kp,2)} داشتن و خارج از قانون ${fa(bp,2)}. پس اول روی اجرا کار کن.`;
+ else if(hi<b[1])m='نتیجه‌ی تو از بک‌تست پایین‌تره و شانس به‌تنهایی توضیحش نمی‌ده. اجرا یا هزینه‌ی بروکرت رو بررسی کن.';else m='نتیجه‌ی تو با بک‌تست جور درمیاد.';
+ $('cv').innerHTML=m+` <span class="s">نوار طلایی بازه‌ایه که با همین معامله‌ها، فقط از شانس هم ممکن بود بیاد.</span>`}
+function list(){const g=TR.filter(t=>(ff==='all'||(ff==='bad')===!!t.b.length)&&(!day||key(t.t0)===day)).reverse();$('fl').innerHTML=[['all','همه'],['bad','خارج از قانون'],['ok','طبق قانون']].map(([k,l])=>`<button data-f="${k}" aria-pressed="${ff===k}">${l}</button>`).join('')+(day?`<button data-f="day" aria-pressed="true">${dfa(day)} ✕</button>`:'');
+ $('tl').innerHTML=g.slice(0,lim).map(t=>`<div class="tr"><span><b class="n">${esc(t.sym)}</b> ${t.dir>0?'خرید':'فروش'} <span class="n">${fa(t.vol,2)}</span></span><b>${usd(t.pnl,1)}</b><p class="s">${t.t0.toLocaleString('fa-IR-u-ca-gregory',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}، ${fa((t.t1-t.t0)/6e4)} دقیقه${t.b.length?`. <span class="r">${t.b.map(k=>LEAK[k][0]).join('، ')}</span>`:''}</p><input data-n="${id(t)}" aria-label="یادداشت" placeholder="چرا وارد شدم؟ چه حسی داشتم؟" value="${esc(notes[id(t)]||'')}"></div>`).join('')||'<p class="s">معامله‌ای نیست.</p>';$('more').hidden=g.length<=lim}
+const dfa=k=>{const[a,b,c]=k.split('-');return new Date(a,b-1,c).toLocaleDateString('fa-IR-u-ca-gregory',{day:'numeric',month:'short'})};
+function cal(){const D={};TR.forEach(t=>{const k=key(t.t0);D[k]=D[k]||{p:0,b:0,n:0};D[k].p+=t.pnl;D[k].n++;D[k].b+=t.b.length?1:0});const mx=Math.max(...Object.values(D).map(x=>Math.abs(x.p)))||1;
+ let d=new Date(TR[0].t0.getFullYear(),TR[0].t0.getMonth(),TR[0].t0.getDate()),e=TR.at(-1).t0,o='دوشنبه سه‌شنبه چهارشنبه پنجشنبه جمعه'.split(' ').map(x=>`<span class="h">${x}</span>`).join('');d.setDate(d.getDate()-(d.getDay()+6)%7);const min=new Date(e.getTime()-63*864e5);while(d<min)d.setDate(d.getDate()+7);
+ for(;d<=e;d.setDate(d.getDate()+1)){if(d.getDay()%6===0)continue;const k=key(d),q=D[k];o+=q?`<button data-d="${k}" aria-pressed="${day===k}" style="background:${q.p<0?`rgba(255,138,114,${.18+.4*-q.p/mx})`:`rgba(143,221,99,${.18+.4*q.p/mx})`}">${dfa(k)}<b class="n">${q.p<0?'−':'+'}${fa(Math.abs(q.p))}</b></button>`:`<button disabled style="opacity:.45">${dfa(k)}</button>`}$('cal').innerHTML=o}
+function draw(){judge();const real=sum(TR.map(t=>t.pnl)),kept=sum(TR.map(t=>t.kept)),B=TR.filter(t=>t.b.length),bs=sum(B.map(t=>t.pnl)),ok=TR.filter(t=>!t.b.length),os=sum(ok.map(t=>t.pnl));
+ let v,s;if(!B.length){v=real>=0?'همه‌ی قانون‌هات رو رعایت کردی و نتیجه مثبته.':'همه‌ی قانون‌هات رو رعایت کردی، ولی نتیجه منفیه.';s=real>=0?'همین رو ادامه بده؛ با معامله‌های بیشتر مطمئن‌تر می‌شیم.':'پس اجرا مشکلی نداره؛ خود استراتژی رو با بک‌تست مقایسه کن.'}
+ else if(bs<0&&os>0){v=`${fa(B.length)} معامله‌ی خارج از قانون، ${fa(-bs)} دلار ضرر زدن.`;s=`${fa(ok.length)} معامله‌ای که طبق قانون‌های خودت بودن، روی هم ${fa(os)} دلار سود دادن. راه بهتر شدن از همین‌جا می‌گذره.`}
+ else if(os<=0){v='حتی معامله‌های طبق قانون هم روی هم منفی‌ان.';s='اول استراتژی رو با بک‌تست مقایسه کن، بعد برو سراغ نظم. این‌طوری وقتت جای درستی صرف می‌شه.'}
+ else{v='این بار قانون‌شکنی ضرر نزده.';s=`${fa(B.length)} معامله‌ی خارج از قانون روی هم ${fa(bs)} دلار سود دادن. ببین قانونت زیادی سخته یا شانس آوردی.`}
+ $('ver').textContent=v;$('sub').textContent=s;
+ $('kp').innerHTML=[['سود و ضرر واقعی',usd(real,1)],['با رعایت قانون‌ها (فرضی)',usd(kept,1)],['درصد برد',`<span class="n">${fa(100*TR.filter(t=>t.pnl>0).length/TR.length)}٪</span>`],['معامله',fa(TR.length)]].map(([a,b])=>`<div><b>${b}</b><span class="s">${a}</span></div>`).join('');
+ $('src').textContent=isS?'این معامله‌ها ساختگی‌ان، فقط برای نشون دادن صفحه.':`${fa(TR.length)} معامله از گزارش خودت.`;
+ $('rl').innerHTML=RULE.map(([k,l,a,b,c,f])=>f?`<div><span>${l}</span><span class="st"><button data-r="${k}" data-s="-${c}" aria-label="کمتر: ${l}">−</button><b>${f(S[k])}</b><button data-r="${k}" data-s="${c}" aria-label="بیشتر: ${l}">+</button></span></div>`:`<div><span>${l}</span><button class="sw" role="switch" aria-checked="${S[k]}" data-r="${k}" aria-label="${l}"></button></div>`).join('');
+ const L=Object.keys(LEAK).map(k=>{const t=TR.filter(q=>q.b.includes(k));return{k,n:t.length,s:sum(t.map(q=>q.pnl))}}).filter(x=>x.n).sort((a,b)=>a.s-b.s),mx=Math.max(...L.map(x=>Math.abs(x.s)),1);
+ $('lh').textContent=L.length&&L[0].s<0?`بیشترین نشتی: ${LEAK[L[0].k][0]}`:'نشتی پول';$('lk').innerHTML=L.map(x=>`<div class="lk"><h3>${LEAK[x.k][0]}</h3><b>${usd(x.s,1)}</b><div class="ba"><i class="${x.s<0?'':'p'}" style="width:${Math.max(2,100*Math.abs(x.s)/mx)}%"></i></div><p>${fa(x.n)} معامله. ${LEAK[x.k][1]()}</p><p class="s">${x.s<0?'راهش: ':'یادت باشه: '}${LEAK[x.k][2]}</p></div>`).join('')||'<p>هیچ قانونی شکسته نشده.</p>';
+ curve();compare();cal();list()}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.pf){BP=Math.max(.5,Math.min(2.4,Math.round((BP+ +b.dataset.pf)*100)/100));compare()}else if(b.dataset.r){const r=RULE.find(x=>x[0]===b.dataset.r);if(!r[5])S[r[0]]=!S[r[0]];else{const f=document.activeElement===b,c=b.dataset.s;S[r[0]]=Math.max(r[2],Math.min(r[3],S[r[0]]+ +c));if(S.h1<=S.h0)S[r[0]==='h0'?'h1':'h0']=r[0]==='h0'?S.h0+1:S.h1-1}save();draw();const q=document.querySelector(`[data-r="${b.dataset.r}"]${b.dataset.s?`[data-s="${b.dataset.s}"]`:''}`);q&&q.focus({preventScroll:true})}
+ else if(b.dataset.f){if(b.dataset.f==='day')day='';else ff=b.dataset.f;lim=8;cal();list()}else if(b.dataset.d){day=day===b.dataset.d?'':b.dataset.d;lim=8;cal();list()}else if(b.id==='more'){lim+=12;list()}else if(b.id==='smp'){isS=true;day='';TR=sample();$('msg').textContent='';draw()}});
+$('tl').addEventListener('input',e=>{if(e.target.dataset.n){notes[e.target.dataset.n]=e.target.value;save()}});
+$('f').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;const u=new Uint8Array(await f.arrayBuffer()),enc=u[0]===255&&u[1]===254?'utf-16le':u[0]===254&&u[1]===255?'utf-16be':'utf-8',T=parse(new TextDecoder(enc).decode(u));e.target.value='';
+ if(!T.length){$('msg').textContent='توی این فایل معامله‌ی بسته‌شده پیدا نکردم. خروجی HTML گزارش History رو بده.';return}isS=false;day='';ff='all';lim=8;TR=T;$('msg').textContent='';draw();scrollTo({top:0})});
+const ro=new ResizeObserver(()=>TR.length&&curve());ro.observe($('ch'));TR=sample();const open=()=>{document.body.className='in';draw()};window.__open=open;
+const no=t=>$('gm').textContent=t;(async()=>{if(!window.supabase)return no('اتصال برقرار نشد. صفحه رو دوباره باز کن.');const sb=supabase.createClient('https://lkcbsiesnuqiwkstlbdx.supabase.co','sb_publishable_7R0kh3oUfd1FCmFCV6vwEA_vV3Tldmy'),{data}=await sb.auth.getSession();if(!data.session)return no('اول توی صفحه‌ی مدیریت وارد شو، بعد برگرد اینجا.');const {error}=await sb.rpc('seo_report',{p_days:1});if(error)return no('این صفحه فقط برای صاحب سایته.');open()})().catch(()=>no('باز نشد. صفحه رو دوباره باز کن.'));
+}</script></body></html>
