@@ -1,0 +1,7 @@
+y1_en gemini-3.8-flash-tts 33.6s
+y1_fa gemini-3.8-flash-tts 37.3s
+y1_es gemini-3.8-flash-tts 32.1s
+y1_hi gemini-3.8-flash-tts 503 b'{\n  "error": {\n    "code": 503,\n    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",\n    "status": "UNAVAILABLE"\n  }\n}\n'
+y1_hi gemini-3.8-flash-tts 503 b'{\n  "error": {\n    "code": 503,\n    "message": "This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.",\n    "status": "UNAVAILABLE"\n  }\n}\n'
+y1_ar gemini-3.8-flash-tts 35.6s
+y1_de gemini-3.8-flash-tts 36.5s
