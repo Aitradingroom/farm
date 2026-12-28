@@ -2,16 +2,39 @@
  "models": [
   "gemini-3.8-flash-tts"
  ],
- "tries": 6,
+ "tries": 1,
  "voice": "Sulafat",
- "style": "Say in warm, natural, everyday {language}, native accent, like telling a friend, with a long pause after every line:",
+ "style": "Say in warm, natural, everyday {language}, native accent, confident and smiling, like telling a friend, with a long pause after every line:",
  "jobs": [
   {
-   "id": "y1_hi",
+   "id": "p30_en",
+   "language": "English",
+   "text": "Looking for a tested strategy? We tested three hundred and sixty-two.\n\n[long pause]\n\nSeventy-two of them earned an A or a B.\n\n[long pause]\n\nThis is one of them. Seven years, and every single one ended in profit.\n\n[long pause]\n\nIts weakest year earned very little. We show you that too.\n\n[long pause]\n\nWhich one fits you? Come and see.\n\n[long pause]\n\nWant to learn trading, but no idea where to start?\n\n[long pause]\n\nStop one. Pick one market. Only one.\n\n[long pause]\n\nStop two. Say your rule in one sentence.\n\n[long pause]\n\nStop three. Test it, with all the costs.\n\n[long pause]\n\nStop four. Practise on a demo account.\n\n[long pause]\n\nStop five. Start small, and write down every trade.\n\n[long pause]\n\nSave this map. Part two is coming."
+  },
+  {
+   "id": "p30_fa",
+   "language": "Persian (Iranian, informal)",
+   "text": "دنبال یه استراتژی تست‌شده می‌گردی؟ ما سیصد و شصت و دو تا رو تست کردیم.\n\n[long pause]\n\nهفتاد و دو تاشون نمره‌ی اِی یا بی گرفتن.\n\n[long pause]\n\nاین یکی از هموناست. هفت سال، و هر هفت سالش با سود تموم شده.\n\n[long pause]\n\nضعیف‌ترین سالش سود خیلی کمی داشته. اونم نشونت می‌دیم.\n\n[long pause]\n\nکدومش به تو می‌خوره؟ بیا ببین.\n\n[long pause]\n\nمی‌خوای ترید یاد بگیری، ولی نمی‌دونی از کجا شروع کنی؟\n\n[long pause]\n\nایستگاه یک. یه بازار انتخاب کن. فقط یکی.\n\n[long pause]\n\nایستگاه دو. قانونت رو توی یه جمله بگو.\n\n[long pause]\n\nایستگاه سه. تستش کن، با همه‌ی هزینه‌ها.\n\n[long pause]\n\nایستگاه چهار. روی حساب دمو تمرین کن.\n\n[long pause]\n\nایستگاه پنج. کوچیک شروع کن و هر معامله رو یادداشت کن.\n\n[long pause]\n\nاین نقشه رو ذخیره کن. قسمت دو توی راهه."
+  },
+  {
+   "id": "p30_es",
+   "language": "Spanish",
+   "text": "¿Buscas una estrategia probada? Probamos trescientas sesenta y dos.\n\n[long pause]\n\nSetenta y dos lograron una nota A o B.\n\n[long pause]\n\nEsta es una de ellas. Siete años, y todos terminaron con ganancia.\n\n[long pause]\n\nSu año más flojo ganó muy poco. Eso también te lo mostramos.\n\n[long pause]\n\n¿Cuál va contigo? Ven a verla.\n\n[long pause]\n\n¿Quieres aprender trading y no sabes por dónde empezar?\n\n[long pause]\n\nParada uno. Elige un mercado. Solo uno.\n\n[long pause]\n\nParada dos. Di tu regla en una frase.\n\n[long pause]\n\nParada tres. Pruébala, con todos los costes.\n\n[long pause]\n\nParada cuatro. Practica en una cuenta demo.\n\n[long pause]\n\nParada cinco. Empieza pequeño y anota cada operación.\n\n[long pause]\n\nGuarda este mapa. Pronto llega la parte dos."
+  },
+  {
+   "id": "p30_hi",
    "language": "Hindi",
-   "voice": "Sulafat",
-   "style": "Say in warm, natural, everyday {language}, native accent, hopeful and smiling, like telling a friend, with a long pause after every line:",
-   "text": "नया साल आ रहा है। इस बार अलग तरह से ट्रेड करो।\n\n[long pause]\n\nपहले टेस्ट करो। फिर ट्रेड करो।\n\n[long pause]\n\nहर खर्च गिनो।\n\n[long pause]\n\nएक बार में सिर्फ़ एक चीज़ बदलो।\n\n[long pause]\n\nहर नुकसान से कुछ सीखो।\n\n[long pause]\n\nऔर अगले दिसंबर तुम खुद को शुक्रिया कहोगे।\n\n[long pause]\n\nआज ही शुरू करो।"
+   "text": "टेस्ट की हुई स्ट्रैटेजी ढूँढ रहे हो? हमने तीन सौ बासठ टेस्ट कीं।\n\n[long pause]\n\nउनमें से बहत्तर को ए या बी ग्रेड मिला।\n\n[long pause]\n\nयह उन्हीं में से एक है। सात साल, और हर साल मुनाफ़े में ख़त्म हुआ।\n\n[long pause]\n\nइसके सबसे कमज़ोर साल में बहुत कम कमाई हुई। हम वह भी दिखाते हैं।\n\n[long pause]\n\nतुम्हारे लिए कौन सी सही है? आकर देखो।\n\n[long pause]\n\nट्रेडिंग सीखनी है, पर पता नहीं कहाँ से शुरू करें?\n\n[long pause]\n\nपहला पड़ाव। एक बाज़ार चुनो। सिर्फ़ एक।\n\n[long pause]\n\nदूसरा पड़ाव। अपना नियम एक वाक्य में बोलो।\n\n[long pause]\n\nतीसरा पड़ाव। उसे टेस्ट करो, सारे खर्च जोड़कर।\n\n[long pause]\n\nचौथा पड़ाव। डेमो अकाउंट पर अभ्यास करो।\n\n[long pause]\n\nपाँचवाँ पड़ाव। छोटे से शुरू करो और हर ट्रेड लिखो।\n\n[long pause]\n\nयह नक्शा सेव कर लो। दूसरा भाग आ रहा है।"
+  },
+  {
+   "id": "p30_ar",
+   "language": "Arabic",
+   "text": "تبحث عن استراتيجية مجرّبة؟ لقد اختبرنا ثلاثمئة واثنتين وستين.\n\n[long pause]\n\nاثنتان وسبعون منها نالت تقدير A أو B.\n\n[long pause]\n\nهذه واحدة منها. سبع سنوات، وكل سنة انتهت بربح.\n\n[long pause]\n\nأضعف سنواتها ربحت القليل جداً. ونريك ذلك أيضاً.\n\n[long pause]\n\nأيها تناسبك؟ تعال وشاهد.\n\n[long pause]\n\nتريد تعلّم التداول ولا تعرف من أين تبدأ؟\n\n[long pause]\n\nالمحطة الأولى. اختر سوقاً واحداً. واحداً فقط.\n\n[long pause]\n\nالمحطة الثانية. قل قاعدتك في جملة واحدة.\n\n[long pause]\n\nالمحطة الثالثة. اختبرها مع كل التكاليف.\n\n[long pause]\n\nالمحطة الرابعة. تدرّب على حساب تجريبي.\n\n[long pause]\n\nالمحطة الخامسة. ابدأ صغيراً ودوّن كل صفقة.\n\n[long pause]\n\nاحفظ هذه الخريطة. الجزء الثاني قادم."
+  },
+  {
+   "id": "p30_de",
+   "language": "German",
+   "text": "Du suchst eine getestete Strategie? Wir haben dreihundertzweiundsechzig getestet.\n\n[long pause]\n\nZweiundsiebzig davon bekamen die Note A oder B.\n\n[long pause]\n\nDas ist eine davon. Sieben Jahre, und jedes endete mit Gewinn.\n\n[long pause]\n\nIhr schwächstes Jahr brachte sehr wenig. Auch das zeigen wir dir.\n\n[long pause]\n\nWelche passt zu dir? Komm und schau sie dir an.\n\n[long pause]\n\nDu willst traden lernen und weißt nicht, wo du anfangen sollst?\n\n[long pause]\n\nStation eins. Wähl einen Markt. Nur einen.\n\n[long pause]\n\nStation zwei. Sag deine Regel in einem Satz.\n\n[long pause]\n\nStation drei. Teste sie, mit allen Kosten.\n\n[long pause]\n\nStation vier. Übe auf einem Demokonto.\n\n[long pause]\n\nStation fünf. Fang klein an und schreib jeden Trade auf.\n\n[long pause]\n\nSpeichere diese Karte. Teil zwei kommt bald."
   }
  ]
 }
