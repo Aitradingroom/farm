@@ -1,0 +1,6 @@
+p30_en gemini-3.8-flash-tts 64.2s
+p30_fa gemini-3.8-flash-tts 74.1s
+p30_es gemini-3.8-flash-tts 68.6s
+p30_hi gemini-3.8-flash-tts 62.6s
+p30_ar gemini-3.8-flash-tts 73.5s
+p30_de gemini-3.8-flash-tts 57.5s
