@@ -1,8 +1,10 @@
 {
  "models": [
-  "gemini-3.8-flash-tts"
+  "gemini-3.1-flash-tts-preview",
+  "gemini-2.5-flash-preview-tts",
+  "gemini-2.5-pro-preview-tts"
  ],
- "tries": 3,
+ "tries": 1,
  "voice": "Sulafat",
  "style": "Say in warm, natural, everyday {language}, native accent, confident and smiling, like telling a friend, with a long pause after every line:",
  "jobs": [
