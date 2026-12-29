@@ -1,0 +1,6 @@
+ny_en gemini-3.8-flash-tts 47.4s
+ny_es gemini-3.8-flash-tts 45.8s
+ny_de gemini-3.8-flash-tts 48.6s
+ny_hi gemini-3.8-flash-tts 50.3s
+ny_ar gemini-3.8-flash-tts 54.8s
+ny_fa gemini-3.8-flash-tts 40.0s
