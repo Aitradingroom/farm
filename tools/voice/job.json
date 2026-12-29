@@ -3,44 +3,14 @@
   "gemini-3.8-flash-tts"
  ],
  "tries": 1,
- "voice": "Sulafat",
+ "voice": "Achird",
+ "style": "",
  "jobs": [
   {
-   "id": "ny_en",
-   "language": "English",
-   "style": "Say in {language}, a warm young American accent, a young woman's voice, soft, hopeful, slow, with a long pause after every line:",
-   "text": "Midnight. Everyone makes a wish.\n\n[long pause]\n\nThis year, I'll change my life.\n\n[long pause]\n\nBut life doesn't change at midnight. It changes in the morning.\n\n[long pause]\n\nOne small step. Then the next.\n\n[long pause]\n\nLearn. Test. Be patient.\n\n[long pause]\n\nTwenty twenty-seven. Don't guess it. Build it.\n\n[long pause]\n\nHappy New Year."
-  },
-  {
-   "id": "ny_es",
-   "language": "Spanish",
-   "style": "Say in {language}, a neutral Latin American accent, a young woman's voice, soft, hopeful, slow, with a long pause after every line:",
-   "text": "Medianoche. Todos piden un deseo.\n\n[long pause]\n\nEste año voy a cambiar mi vida.\n\n[long pause]\n\nPero la vida no cambia a medianoche. Cambia por la mañana.\n\n[long pause]\n\nUn pequeño paso. Y luego otro.\n\n[long pause]\n\nAprende. Prueba. Ten paciencia.\n\n[long pause]\n\nDos mil veintisiete. No lo adivines. Constrúyelo.\n\n[long pause]\n\nFeliz Año Nuevo."
-  },
-  {
-   "id": "ny_de",
-   "language": "German",
-   "style": "Say in {language}, a natural High German accent, a young woman's voice, soft, hopeful, slow, with a long pause after every line:",
-   "text": "Mitternacht. Alle wünschen sich etwas.\n\n[long pause]\n\nDieses Jahr ändere ich mein Leben.\n\n[long pause]\n\nAber das Leben ändert sich nicht um Mitternacht. Es ändert sich am Morgen.\n\n[long pause]\n\nEin kleiner Schritt. Dann der nächste.\n\n[long pause]\n\nLernen. Testen. Geduld haben.\n\n[long pause]\n\nZweitausendsiebenundzwanzig. Rate es nicht. Bau es.\n\n[long pause]\n\nFrohes neues Jahr."
-  },
-  {
-   "id": "ny_hi",
-   "language": "Hindi",
-   "style": "Say in {language}, a natural everyday Hindi accent, a young woman's voice, soft, hopeful, slow, with a long pause after every line:",
-   "text": "आधी रात। सब एक दुआ माँगते हैं।\n\n[long pause]\n\nइस साल मैं अपनी ज़िंदगी बदलूँगी।\n\n[long pause]\n\nलेकिन ज़िंदगी आधी रात को नहीं बदलती। वो सुबह बदलती है।\n\n[long pause]\n\nएक छोटा क़दम। फिर अगला।\n\n[long pause]\n\nसीखो। टेस्ट करो। सब्र रखो।\n\n[long pause]\n\nदो हज़ार सत्ताईस। अंदाज़ा मत लगाओ। इसे बनाओ।\n\n[long pause]\n\nनया साल मुबारक।"
-  },
-  {
-   "id": "ny_ar",
-   "language": "Arabic",
-   "style": "Say in {language}, clear warm Modern Standard Arabic, a young woman's voice, soft, hopeful, slow, with a long pause after every line:",
-   "text": "منتصف الليل. الجميع يتمنى أمنية.\n\n[long pause]\n\nهذا العام سأغيّر حياتي.\n\n[long pause]\n\nلكن الحياة لا تتغير في منتصف الليل. إنها تتغير في الصباح.\n\n[long pause]\n\nخطوة صغيرة. ثم الخطوة التالية.\n\n[long pause]\n\nتعلّم. اختبر. واصبر.\n\n[long pause]\n\nألفان وسبعة وعشرون. لا تخمّنه. ابنِه.\n\n[long pause]\n\nكل عام وأنتم بخير."
-  },
-  {
-   "id": "ny_fa",
+   "id": "gold_fa",
    "language": "Persian",
-   "style": "Say in {language}, everyday Persian as spoken in Tehran, native accent, a young woman's voice, soft, hopeful, slow, with a long pause after every line:",
-   "text": "نیمه‌شبه. همه دارن آرزو می‌کنن.\n\n[long pause]\n\nامسال زندگیمو عوض می‌کنم.\n\n[long pause]\n\nولی زندگی نیمه‌شب عوض نمی‌شه. صبحش عوض می‌شه.\n\n[long pause]\n\nیه قدم کوچیک. بعد، قدم بعدی.\n\n[long pause]\n\nیاد بگیر. تست کن. صبور باش.\n\n[long pause]\n\nدو هزار و بیست و هفت. حدسش نزن. بسازش.\n\n[long pause]\n\nسال نو مبارک."
+   "style": "Say in {language}, a natural Tehran accent, a man's deep low voice, almost whispering, mysterious, very slow, like a warning in a dark cave, with a long pause after every line, the last line is a quiet command:",
+   "text": "همه دنبال گنجن.\n\n[long pause]\n\nولی هیچ‌کس، نگهبانش رو نمی‌بینه.\n\n[long pause]\n\nقبل از اینکه بهش دست بزنی...\n\n[long pause]\n\nتستش کن."
   }
- ],
- "style": "Say warmly in {language}:"
+ ]
 }
