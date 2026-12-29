@@ -1,0 +1,2 @@
+nafas_a gemini-3.8-flash-tts 42.9s
+nafas_b gemini-3.8-flash-tts 61.7s
