@@ -1,0 +1,1 @@
+gold3_fa gemini-3.8-flash-tts 33.9s
