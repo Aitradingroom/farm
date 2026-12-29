@@ -3,14 +3,15 @@
   "gemini-3.8-flash-tts"
  ],
  "tries": 1,
- "voice": "Achird",
+ "voice": "Algenib",
  "style": "",
  "jobs": [
   {
-   "id": "gold_fa",
+   "id": "gold2_fa",
    "language": "Persian",
-   "style": "Say in {language}, a natural Tehran accent, a man's deep low voice, almost whispering, mysterious, very slow, like a warning in a dark cave, with a long pause after every line, the last line is a quiet command:",
-   "text": "همه دنبال گنجن.\n\n[long pause]\n\nولی هیچ‌کس، نگهبانش رو نمی‌بینه.\n\n[long pause]\n\nقبل از اینکه بهش دست بزنی...\n\n[long pause]\n\nتستش کن."
+   "voice": "Algenib",
+   "style": "Say in {language}, a natural Tehran accent, like the narrator of a big Hollywood movie trailer dubbed by a famous dubbing artist: a very deep, rich, gravelly man's voice, powerful, slow, dramatic, with a long pause after every line, the last line short and commanding:",
+   "text": "همه دنبال گنجن.\n\n[long pause]\n\nولی هیچ‌کس، نگهبانش رو نمی‌بینه.\n\n[long pause]\n\nقبل از اینکه بهش دست بزنی...\n\n[long pause]\n\nتستش کن!"
   }
  ]
 }
