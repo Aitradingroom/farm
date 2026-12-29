@@ -1,43 +1,23 @@
 {
  "models": [
-  "gemini-3.8-flash-tts",
-  "gemini-3.1-flash-tts-preview",
-  "gemini-2.5-flash-preview-tts",
-  "gemini-2.5-pro-preview-tts"
+  "gemini-3.8-flash-tts"
  ],
  "tries": 1,
- "voice": "Sulafat",
+ "voice": "Achird",
  "style": "Say in warm, natural, everyday {language} as spoken in Tehran, native accent, soft and smiling, unhurried, like telling a friend a small story, with a long pause after every line:",
  "jobs": [
   {
-   "id": "lf1_en",
-   "language": "English",
-   "style": "Say in warm, natural {language}, a warm young American accent, soft and smiling, unhurried, like telling a friend a small story, with a long pause after every line:",
-   "text": "A method on Instagram says: find just one candle and profit from euro dollar. We tested it on seven years of data.\n\n[long pause]\n\nFirst, the rule. Go to the 15-minute chart. The candle that closes at two fifteen P M, U T C: its high and low are our range.\n\n[long pause]\n\nNow go to 1 minute. Wait until a candle closes outside the range.\n\n[long pause]\n\nThe next candle needs a big body and must come back inside. So that breakout was fake.\n\n[long pause]\n\nYou enter at the middle of that candle. Stop loss behind the breakout. Take profit, twice as far.\n\n[long pause]\n\nLooks great on paper, right? Before you see the result, guess. Profit, or loss?\n\n[long pause]\n\nSeven years, 182 trades. 55 wins, 127 losses.\n\n[long pause]\n\nOnce, 16 losses in a row. And not one year ended in profit.\n\n[long pause]\n\nWhy? The stop is about 2.5 pips, but the cost is more than 1 pip. So half of your risk is gone from the start. Even without costs, no profit.\n\n[long pause]\n\nWe didn't give up. 18 markets and over ninety thousand other versions: we tested those too. The bigger the candle, the smaller the loss, but still no profit.\n\n[long pause]\n\nSo our grade is: F.\n\n[long pause]\n\nBut it taught us two good lessons. One: your stop must be several times your cost. Two: first test, then money.\n\n[long pause]\n\nRight now we have 72 strategies with a grade A or B that passed these same tests. Starting is free.\n\n[long pause]\n\nNow it's your turn. Which strategy should we test next? Tell us in the comments."
+   "id": "nafas_a",
+   "language": "Persian",
+   "style": "Say in natural, everyday {language} as spoken in Tehran, native accent, the voice of a calm man of forty-five remembering his father by the sea, low, close to the microphone, warm, slow, moved but not sad, like a cinema film narrator, with a long pause after every line:",
+   "text": "سال هفتاد... بابام همین‌جا این ماسکو داد دستم.\n\n[long pause]\n\nگفت: نترس. فقط نفس بکش.\n\n[long pause]\n\nیه دنیای دیگه بود...\n\n[long pause]\n\nسی و پنج سال گذشته. هنوزم همون حسو داره.\n\n[long pause]\n\nحالا... نوبت توئه.\n\n[long pause]\n\nمرکز غواصی کیش. از سال هفتاد."
   },
   {
-   "id": "lf1_es",
-   "language": "Spanish",
-   "style": "Say in warm, natural {language}, a neutral Latin American accent, soft and smiling, unhurried, like telling a friend a small story, with a long pause after every line:",
-   "text": "Un método en Instagram dice: busca una sola vela y gana con el euro dólar. Lo probamos con siete años de datos.\n\n[long pause]\n\nPrimero, la regla. Ve al gráfico de 15 minutos. La vela que cierra a las catorce y quince, U T C: su máximo y su mínimo son el rango.\n\n[long pause]\n\nAhora pasa a 1 minuto. Espera a que una vela cierre fuera del rango.\n\n[long pause]\n\nLa siguiente vela, de cuerpo grande, debe volver adentro. O sea, esa ruptura era falsa.\n\n[long pause]\n\nEntras en la mitad de esa vela. El stop, detrás de la ruptura. El objetivo, el doble de lejos.\n\n[long pause]\n\nEn el papel se ve genial, ¿no? Antes de ver el resultado, adivina. ¿Ganancia o pérdida?\n\n[long pause]\n\nSiete años, ciento ochenta y dos operaciones. 55 ganadas, ciento veintisiete perdidas.\n\n[long pause]\n\nUna vez, 16 pérdidas seguidas. Y ningún año terminó con ganancia.\n\n[long pause]\n\n¿Por qué? El stop es de unos dos coma cinco pips, pero el costo es de más de 1 pip. Así, la mitad de tu riesgo se va desde el inicio. Ni siquiera sin costos daba ganancia.\n\n[long pause]\n\nNo nos rendimos. 18 mercados y más de noventa mil variantes: también las probamos. Cuanto más grande la vela, menor la pérdida, pero tampoco dio ganancia.\n\n[long pause]\n\nEntonces, nuestra nota es: F.\n\n[long pause]\n\nPero nos dejó dos buenas lecciones. Una: tu stop debe ser varias veces tu costo. Dos: primero la prueba, después el dinero.\n\n[long pause]\n\nHoy tenemos 72 estrategias con nota A o B que pasaron estas mismas pruebas. Empezar es gratis.\n\n[long pause]\n\nAhora te toca a ti. ¿Qué estrategia probamos después? Déjanos un comentario."
-  },
-  {
-   "id": "lf1_de",
-   "language": "German",
-   "style": "Say in warm, natural {language}, a natural High German accent, soft and smiling, unhurried, like telling a friend a small story, with a long pause after every line:",
-   "text": "Eine Methode auf Instagram sagt: Finde nur eine Kerze und verdiene mit Euro Dollar. Wir haben sie mit sieben Jahren Daten getestet.\n\n[long pause]\n\nZuerst die Regel. Geh in den 15-Minuten-Chart. Die Kerze, die um vierzehn Uhr fünfzehn, U T C, schließt: Ihr Hoch und Tief sind unsere Spanne.\n\n[long pause]\n\nJetzt geh auf 1 Minute. Warte, bis eine Kerze außerhalb der Spanne schließt.\n\n[long pause]\n\nDie nächste Kerze braucht einen großen Körper und muss zurück nach innen. Der Ausbruch war also falsch.\n\n[long pause]\n\nDu steigst in der Mitte dieser Kerze ein. Der Stop liegt hinter dem Ausbruch. Das Ziel ist doppelt so weit weg.\n\n[long pause]\n\nAuf dem Papier super, oder? Rate, bevor du das Ergebnis siehst. Gewinn oder Verlust?\n\n[long pause]\n\nSieben Jahre, 182 Trades. 55 Gewinne, 127 Verluste.\n\n[long pause]\n\nEinmal 16 Verluste in Folge. Und kein Jahr endete im Plus.\n\n[long pause]\n\nWarum? Der Stop liegt bei etwa zweieinhalb Pips, aber die Kosten bei über 1 Pip. Also ist die Hälfte deines Risikos gleich am Anfang weg. Auch ohne Kosten kein Gewinn.\n\n[long pause]\n\nWir haben nicht aufgegeben. 18 Märkte und über neunzigtausend weitere Varianten: auch die haben wir getestet. Je größer die Kerze, desto kleiner der Verlust, aber trotzdem kein Gewinn.\n\n[long pause]\n\nUnsere Note ist also: F.\n\n[long pause]\n\nAber es gab zwei gute Lektionen. Eins: Dein Stop muss ein Vielfaches der Kosten sein. Zwei: Erst testen, dann Geld.\n\n[long pause]\n\nHeute haben wir 72 Strategien mit Note A oder B, die genau diese Tests bestanden haben. Der Start ist kostenlos.\n\n[long pause]\n\nJetzt bist du dran. Welche Strategie testen wir als Nächstes? Schreib es in die Kommentare."
-  },
-  {
-   "id": "lf1_ar",
-   "language": "Arabic",
-   "style": "Say in warm, natural {language}, clear Modern Standard Arabic, soft and smiling, unhurried, like telling a friend a small story, with a long pause after every line:",
-   "text": "طريقة على إنستغرام تقول: ابحث عن شمعة واحدة فقط واربح من اليورو دولار. اختبرناها على بيانات سبع سنوات.\n\n[long pause]\n\nأولًا، القاعدة. اذهب إلى إطار خمس عشرة دقيقة. الشمعة التي تغلق الساعة الثانية والربع ظهرًا بالتوقيت العالمي: قمتها وقاعها هما نطاقنا.\n\n[long pause]\n\nالآن انتقل إلى دقيقة واحدة. انتظر حتى تغلق شمعة خارج النطاق.\n\n[long pause]\n\nالشمعة التالية يجب أن تكون بجسم كبير وتعود إلى الداخل. يعني أن الاختراق كان كاذبًا.\n\n[long pause]\n\nتدخل من منتصف هذه الشمعة. وقف الخسارة خلف الاختراق. والهدف ضعف المسافة.\n\n[long pause]\n\nتبدو رائعة على الورق، صحيح؟ قبل أن ترى النتيجة، خمّن. ربح أم خسارة؟\n\n[long pause]\n\nسبع سنوات، مئة واثنتان وثمانون صفقة. خمس وخمسون رابحة، مئة وسبع وعشرون خاسرة.\n\n[long pause]\n\nمرة واحدة، ست عشرة خسارة متتالية. ولم تنتهِ أي سنة بربح.\n\n[long pause]\n\nلماذا؟ وقف الخسارة حوالي نقطتان ونصف، لكن التكلفة أكثر من نقطة واحدة. يعني أن نصف مخاطرتك يضيع من البداية. وحتى بدون تكلفة، لم تربح.\n\n[long pause]\n\nلم نستسلم. ثمانية عشر سوقًا وأكثر من تسعين ألف نسخة أخرى: اختبرناها أيضًا. كلما كبرت الشمعة، صغرت الخسارة، لكن بدون ربح أيضًا.\n\n[long pause]\n\nإذن تقييمنا هو: إف.\n\n[long pause]\n\nلكنها علّمتنا درسين مهمين. أولًا: يجب أن يكون وقفك أضعاف التكلفة. ثانيًا: الاختبار أولًا، ثم المال.\n\n[long pause]\n\nلدينا الآن اثنتان وسبعون استراتيجية بتقييم إيه أو بي اجتازت هذه الاختبارات نفسها. والبداية مجانية.\n\n[long pause]\n\nالآن دورك. ما الاستراتيجية التالية التي نختبرها؟ اكتبها لنا في التعليقات."
-  },
-  {
-   "id": "lf1_hi",
-   "language": "Hindi",
-   "style": "Say in warm, natural {language}, a natural everyday Hindi accent, soft and smiling, unhurried, like telling a friend a small story, with a long pause after every line:",
-   "text": "इंस्टाग्राम पर एक तरीका कहता है: बस एक कैंडल ढूंढो और यूरो डॉलर से मुनाफ़ा कमाओ। हमने इसे सात साल के डेटा पर टेस्ट किया।\n\n[long pause]\n\nपहले, नियम। पंद्रह मिनट के चार्ट पर जाओ। जो कैंडल दोपहर सवा दो बजे, यू टी सी पर बंद होती है, उसका हाई और लो हमारी रेंज है।\n\n[long pause]\n\nअब एक मिनट पर आओ। इंतज़ार करो कि एक कैंडल रेंज के बाहर बंद हो।\n\n[long pause]\n\nअगली कैंडल की बॉडी बड़ी हो और वह वापस अंदर आए। यानी वह ब्रेकआउट नकली था।\n\n[long pause]\n\nउसी कैंडल के बीच में एंट्री लो। स्टॉप लॉस, ब्रेकआउट के पीछे। और टारगेट, दोगुनी दूरी पर।\n\n[long pause]\n\nकागज़ पर बढ़िया लगता है, है ना? नतीजा देखने से पहले, अंदाज़ा लगाओ। मुनाफ़ा, या नुकसान?\n\n[long pause]\n\nसात साल, एक सौ बयासी ट्रेड। पचपन जीत, एक सौ सत्ताईस हार।\n\n[long pause]\n\nएक बार, लगातार सोलह हार। और एक भी साल मुनाफ़े में नहीं रहा।\n\n[long pause]\n\nक्यों? इसका स्टॉप करीब ढाई पिप है, लेकिन खर्च एक पिप से ज़्यादा। यानी तुम्हारा आधा रिस्क शुरू में ही चला गया। बिना खर्च के भी मुनाफ़ा नहीं था।\n\n[long pause]\n\nहमने हार नहीं मानी। अठारह मार्केट और नब्बे हज़ार से ज़्यादा वर्ज़न: हमने वे भी टेस्ट किए। कैंडल जितनी बड़ी, नुकसान उतना कम, लेकिन मुनाफ़ा फिर भी नहीं।\n\n[long pause]\n\nतो हमारा ग्रेड है, एफ़।\n\n[long pause]\n\nलेकिन दो अच्छे सबक मिले। एक: स्टॉप, खर्च से कई गुना बड़ा रखो। दो: पहले टेस्ट, फिर पैसा।\n\n[long pause]\n\nअभी हमारे पास बहत्तर स्ट्रैटेजी हैं जिनका ग्रेड ए या बी है और जो इन्हीं टेस्ट में पास हुईं। शुरुआत फ़्री है।\n\n[long pause]\n\nअब तुम्हारी बारी। अगली कौन सी स्ट्रैटेजी टेस्ट करें? कमेंट में बताओ।"
+   "id": "nafas_b",
+   "language": "Persian",
+   "voice": "Charon",
+   "style": "Say in natural, everyday {language} as spoken in Tehran, native accent, the voice of a calm man of forty-five remembering his father by the sea, low, close to the microphone, warm, slow, moved but not sad, like a cinema film narrator, with a long pause after every line:",
+   "text": "سال هفتاد... بابام همین‌جا این ماسکو داد دستم.\n\n[long pause]\n\nگفت: نترس. فقط نفس بکش.\n\n[long pause]\n\nیه دنیای دیگه بود...\n\n[long pause]\n\nسی و پنج سال گذشته. هنوزم همون حسو داره.\n\n[long pause]\n\nحالا... نوبت توئه.\n\n[long pause]\n\nمرکز غواصی کیش. از سال هفتاد."
   }
  ]
 }
