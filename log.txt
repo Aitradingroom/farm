@@ -1,0 +1,9 @@
+cp_fa gemini-3.8-flash-tts 35.9s
+cp_en gemini-3.8-flash-tts 30.9s
+pz_es gemini-3.8-flash-tts 37.9s
+pz_hi gemini-3.8-flash-tts 41.3s
+pz_ar gemini-3.8-flash-tts 29.1s
+cp_es gemini-3.8-flash-tts 34.2s
+cp_de gemini-3.8-flash-tts 29.6s
+cp_ar gemini-3.8-flash-tts 39.4s
+cp_hi gemini-3.8-flash-tts 32.7s
