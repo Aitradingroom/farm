@@ -1,5 +1,5 @@
 {
- "date": "2026-12-25",
+ "date": "2026-12-31",
  "firms": [
   {
    "f": "FTMO",
@@ -14,8 +14,8 @@
     "daily": 5,
     "max": 10
    },
-   "u": "https://ftmo.oanda.com/?p=3747",
-   "c": "2026-12-25"
+   "u": "https://ftmo.com/en/trading-objectives",
+   "c": "2026-12-31"
   },
   {
    "f": "FTMO",
@@ -30,8 +30,20 @@
     "max": 10,
     "cons": 50
    },
-   "u": "https://ftmo.oanda.com/?p=3747",
-   "c": "2026-12-25"
+   "u": "https://ftmo.com/en/trading-objectives",
+   "c": "2026-12-31"
+  },
+  {
+   "f": "FTMO",
+   "m": "Instant",
+   "r": {
+    "mode": "inst",
+    "daily": 3,
+    "dd": "trail",
+    "max": 10
+   },
+   "u": "https://ftmo.com/en/trading-objectives",
+   "c": "2026-12-31"
   },
   {
    "f": "FundedNext",
@@ -45,8 +57,8 @@
     "daily": 3,
     "max": 6
    },
-   "u": "https://fundednext.com/en/general-rules/cfds/trading-objectives",
-   "c": "2026-12-25"
+   "u": "https://help.fundednext.com/en/articles/17252927-stellar-1-step-account",
+   "c": "2026-12-31"
   },
   {
    "f": "FundedNext",
@@ -77,8 +89,8 @@
     "daily": 4,
     "max": 8
    },
-   "u": "https://fundednext.com/en/general-rules/cfds/trading-objectives",
-   "c": "2026-12-25"
+   "u": "https://fundednext.com/cfds/stellar-lite",
+   "c": "2026-12-31"
   },
   {
    "f": "FundedNext",
@@ -106,7 +118,22 @@
     "max": 12
    },
    "u": "https://www.fxempire.com/prop-firms/fundingpips/rules",
-   "c": "2026-12-25"
+   "c": "2026-12-31"
+  },
+  {
+   "f": "FundingPips",
+   "m": "1 Step Flex (2% daily loss)",
+   "r": {
+    "mode": "prop",
+    "steps": 1,
+    "t1": 12,
+    "dd": "static",
+    "mind": 0,
+    "daily": 2,
+    "max": 12
+   },
+   "u": "https://www.fxempire.com/prop-firms/fundingpips/rules",
+   "c": "2026-12-31"
   },
   {
    "f": "FundingPips",
@@ -138,7 +165,23 @@
     "max": 10
    },
    "u": "https://www.fxempire.com/prop-firms/fundingpips/rules",
-   "c": "2026-12-25"
+   "c": "2026-12-31"
+  },
+  {
+   "f": "FundingPips",
+   "m": "2 Step Standard (3% daily loss)",
+   "r": {
+    "mode": "prop",
+    "steps": 2,
+    "t1": 8,
+    "t2": 5,
+    "dd": "static",
+    "mind": 0,
+    "daily": 3,
+    "max": 10
+   },
+   "u": "https://www.fxempire.com/prop-firms/fundingpips/rules",
+   "c": "2026-12-31"
   },
   {
    "f": "FundingPips",
@@ -154,7 +197,7 @@
     "max": 6
    },
    "u": "https://www.fxempire.com/prop-firms/fundingpips/rules",
-   "c": "2026-12-25"
+   "c": "2026-12-31"
   },
   {
    "f": "FundingPips",
@@ -170,7 +213,7 @@
     "max": 12
    },
    "u": "https://www.fxempire.com/prop-firms/fundingpips/rules",
-   "c": "2026-12-25"
+   "c": "2026-12-31"
   },
   {
    "f": "FundingPips",
@@ -184,7 +227,7 @@
     "split": 95
    },
    "u": "https://www.fxempire.com/prop-firms/fundingpips/rules",
-   "c": "2026-12-25"
+   "c": "2026-12-31"
   },
   {
    "f": "The5ers",
@@ -199,8 +242,8 @@
     "dp": 1,
     "max": 6
    },
-   "u": "https://www.fxempire.com/prop-firms/the5ers/rules",
-   "c": "2026-12-25"
+   "u": "https://the5ers.com/challenge-programs-bootcamp-high-stakes-hyper-growth-explained/",
+   "c": "2026-12-31"
   },
   {
    "f": "The5ers",
@@ -214,8 +257,8 @@
     "daily": 3,
     "max": 6
    },
-   "u": "https://www.fxempire.com/prop-firms/the5ers/rules",
-   "c": "2026-12-25"
+   "u": "https://the5ers.com/challenge-programs-bootcamp-high-stakes-hyper-growth-explained/",
+   "c": "2026-12-31"
   },
   {
    "f": "The5ers",
@@ -231,7 +274,7 @@
     "max": 10
    },
    "u": "https://www.fxempire.com/prop-firms/the5ers/rules",
-   "c": "2026-12-25"
+   "c": "2026-12-31"
   },
   {
    "f": "The5ers",
@@ -247,7 +290,7 @@
     "max": 8
    },
    "u": "https://www.fxempire.com/prop-firms/the5ers/rules",
-   "c": "2026-12-25"
+   "c": "2026-12-31"
   },
   {
    "f": "The5ers",
@@ -263,7 +306,7 @@
     "max": 10
    },
    "u": "https://www.fxempire.com/prop-firms/the5ers/rules",
-   "c": "2026-12-25"
+   "c": "2026-12-31"
   },
   {
    "f": "The5ers",
@@ -279,8 +322,8 @@
     "daily": 0,
     "max": 5
    },
-   "u": "https://www.fxempire.com/prop-firms/the5ers/rules",
-   "c": "2026-12-25"
+   "u": "https://the5ers.com/challenge-programs-bootcamp-high-stakes-hyper-growth-explained/",
+   "c": "2026-12-31"
   },
   {
    "f": "Alpha Capital",
@@ -296,7 +339,7 @@
     "lk": 1
    },
    "u": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026",
-   "c": "2026-12-25"
+   "c": "2026-12-31"
   },
   {
    "f": "Alpha Capital",
@@ -312,7 +355,7 @@
     "max": 6
    },
    "u": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026",
-   "c": "2026-12-25"
+   "c": "2026-12-31"
   },
   {
    "f": "Alpha Capital",
@@ -328,7 +371,7 @@
     "max": 8
    },
    "u": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026",
-   "c": "2026-12-25"
+   "c": "2026-12-31"
   },
   {
    "f": "Alpha Capital",
@@ -344,7 +387,7 @@
     "max": 10
    },
    "u": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026",
-   "c": "2026-12-25"
+   "c": "2026-12-31"
   },
   {
    "f": "Alpha Capital",
@@ -360,7 +403,7 @@
     "max": 10
    },
    "u": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026",
-   "c": "2026-12-25"
+   "c": "2026-12-31"
   },
   {
    "f": "Alpha Capital",
@@ -370,10 +413,11 @@
     "daily": 3,
     "dd": "trail",
     "lk": 1,
-    "max": 5
+    "max": 5,
+    "split": 90
    },
    "u": "https://alphacapitalgroup.uk/posts/alpha-capital-rules-explained-drawdown-profit-targets-daily-loss-and-evaluation-rules-2026",
-   "c": "2026-12-25"
+   "c": "2026-12-31"
   },
   {
    "f": "FXIFY",
@@ -501,8 +545,8 @@
     "max": 6,
     "lk": 1
    },
-   "u": "https://www.quantum-algo.com/blog/guides/blue-guardian-review/",
-   "c": "2026-12-25"
+   "u": "https://blueguardian.com/blogs/blue-guardian-forex-accounts-explained",
+   "c": "2026-12-31"
   },
   {
    "f": "Blue Guardian",
@@ -517,8 +561,25 @@
     "daily": 4,
     "max": 8
    },
-   "u": "https://www.quantum-algo.com/blog/guides/blue-guardian-review/",
-   "c": "2026-12-25"
+   "u": "https://blueguardian.com/faq/articles/18426783-2-step-standard-rules",
+   "c": "2026-12-31"
+  },
+  {
+   "f": "Blue Guardian",
+   "m": "2 Step Nano",
+   "r": {
+    "mode": "prop",
+    "steps": 2,
+    "t1": 8,
+    "t2": 5,
+    "dd": "static",
+    "mind": 0,
+    "daily": 3,
+    "max": 10,
+    "cons": 50
+   },
+   "u": "https://blueguardian.com/blogs/blue-guardian-forex-accounts-explained",
+   "c": "2026-12-31"
   },
   {
    "f": "Blue Guardian",
@@ -530,8 +591,8 @@
     "lk": 1,
     "max": 6
    },
-   "u": "https://blueguardian.com/blogs/blue-guardian-instant-funding-prop-firm-rules",
-   "c": "2026-12-25"
+   "u": "https://blueguardian.com/blogs/blue-guardian-forex-accounts-explained",
+   "c": "2026-12-31"
   },
   {
    "f": "Blue Guardian",
@@ -544,8 +605,8 @@
     "max": 5,
     "split": 90
    },
-   "u": "https://blueguardian.com/blogs/blue-guardian-instant-funding-prop-firm-rules",
-   "c": "2026-12-25"
+   "u": "https://blueguardian.com/blogs/blue-guardian-forex-accounts-explained",
+   "c": "2026-12-31"
   },
   {
    "f": "E8 Markets",
@@ -557,10 +618,11 @@
     "dd": "trail",
     "mind": 0,
     "daily": 3,
-    "max": 4
+    "max": 4,
+    "lk": 1
    },
-   "u": "https://tradetanto.com/learn/e8-markets-rules",
-   "c": "2026-12-25"
+   "u": "https://help.e8markets.com/en/articles/11775980-e8-one",
+   "c": "2026-12-31"
   },
   {
    "f": "E8 Markets",
@@ -572,10 +634,11 @@
     "dd": "trail",
     "mind": 0,
     "daily": 4,
-    "max": 6
+    "max": 6,
+    "lk": 1
    },
-   "u": "https://tradetanto.com/learn/e8-markets-rules",
-   "c": "2026-12-25"
+   "u": "https://e8markets.com/e8-one",
+   "c": "2026-12-31"
   },
   {
    "f": "E8 Markets",
@@ -587,7 +650,8 @@
     "dd": "trail",
     "mind": 0,
     "daily": 5.3,
-    "max": 8
+    "max": 8,
+    "lk": 1
    },
    "u": "https://tradetanto.com/learn/e8-markets-rules",
    "c": "2026-12-25"
@@ -602,7 +666,8 @@
     "dd": "trail",
     "mind": 0,
     "daily": 6.6,
-    "max": 10
+    "max": 10,
+    "lk": 1
    },
    "u": "https://tradetanto.com/learn/e8-markets-rules",
    "c": "2026-12-25"
@@ -617,10 +682,11 @@
     "dd": "trail",
     "mind": 0,
     "daily": 9.2,
-    "max": 14
+    "max": 14,
+    "lk": 1
    },
-   "u": "https://tradetanto.com/learn/e8-markets-rules",
-   "c": "2026-12-25"
+   "u": "https://e8markets.com/e8-one",
+   "c": "2026-12-31"
   },
   {
    "f": "E8 Markets",
@@ -632,14 +698,15 @@
     "dd": "eod",
     "mind": 0,
     "daily": 0,
-    "max": 4
+    "max": 4,
+    "lk": 1
    },
-   "u": "https://tradetanto.com/learn/e8-markets-rules",
-   "c": "2026-12-25"
+   "u": "https://help.e8markets.com/en/articles/11755943-e8-signature",
+   "c": "2026-12-31"
   },
   {
    "f": "E8 Markets",
-   "m": "Signature 1-Step (100K, 150K)",
+   "m": "Signature 1-Step (100K)",
    "r": {
     "mode": "prop",
     "steps": 1,
@@ -647,10 +714,27 @@
     "dd": "eod",
     "mind": 0,
     "daily": 0,
-    "max": 3
+    "max": 3,
+    "lk": 1
    },
-   "u": "https://tradetanto.com/learn/e8-markets-rules",
-   "c": "2026-12-25"
+   "u": "https://help.e8markets.com/en/articles/11755943-e8-signature",
+   "c": "2026-12-31"
+  },
+  {
+   "f": "E8 Markets",
+   "m": "Signature 1-Step (150K)",
+   "r": {
+    "mode": "prop",
+    "steps": 1,
+    "t1": 6,
+    "dd": "eod",
+    "mind": 0,
+    "daily": 0,
+    "max": 2.66,
+    "lk": 1
+   },
+   "u": "https://help.e8markets.com/en/articles/11755943-e8-signature",
+   "c": "2026-12-31"
   },
   {
    "f": "Goat Funded Trader",
@@ -661,11 +745,11 @@
     "t1": 10,
     "dd": "static",
     "mind": 3,
-    "daily": 4,
+    "daily": 3,
     "max": 6
    },
-   "u": "https://propvator.com/goat-funded-trader/challenges/",
-   "c": "2026-12-25"
+   "u": "https://help.goatfundedtrader.com/en/articles/10630134-1-step-model",
+   "c": "2026-12-31"
   },
   {
    "f": "Goat Funded Trader",
@@ -680,41 +764,8 @@
     "daily": 4,
     "max": 10
    },
-   "u": "https://propvator.com/goat-funded-trader/challenges/",
-   "c": "2026-12-25"
-  },
-  {
-   "f": "Goat Funded Trader",
-   "m": "2 Step PRO",
-   "r": {
-    "mode": "prop",
-    "steps": 2,
-    "t1": 8,
-    "t2": 4,
-    "dd": "static",
-    "mind": 3,
-    "daily": 4,
-    "max": 8
-   },
-   "u": "https://help.goatfundedtrader.com/2-step-pro.html",
-   "c": "2026-12-25"
-  },
-  {
-   "f": "Goat Funded Trader",
-   "m": "3 Step",
-   "r": {
-    "mode": "prop",
-    "steps": 3,
-    "t1": 6,
-    "t2": 6,
-    "t3": 6,
-    "dd": "static",
-    "mind": 0,
-    "daily": 4,
-    "max": 8
-   },
-   "u": "https://help.goatfundedtrader.com/en/articles/10630343-3-step-model",
-   "c": "2026-12-25"
+   "u": "https://help.goatfundedtrader.com/en/articles/13575348-2-step-goat-model",
+   "c": "2026-12-31"
   },
   {
    "f": "BrightFunded",
@@ -726,26 +777,27 @@
     "dd": "trail",
     "mind": 0,
     "daily": 3,
-    "max": 6
+    "max": 6,
+    "lk": 1
    },
-   "u": "https://cryptoslate.com/prop-firms/brightfunded-review/",
-   "c": "2026-12-25"
+   "u": "https://help.brightfunded.com/en/articles/18450319-1-step-daily-evaluation-rules",
+   "c": "2026-12-31"
   },
   {
    "f": "BrightFunded",
-   "m": "2-Step Classic",
+   "m": "2-Step Bright",
    "r": {
     "mode": "prop",
     "steps": 2,
-    "t1": 10,
+    "t1": 8,
     "t2": 5,
     "dd": "static",
-    "mind": 5,
-    "daily": 5,
-    "max": 10
+    "mind": 3,
+    "daily": 4,
+    "max": 8
    },
-   "u": "https://propfirmmatch.com/prop-firm-challenges/brightfunded-2-step-classic-2-steps-100k",
-   "c": "2026-12-25"
+   "u": "https://help.brightfunded.com/en/articles/18450320-2-step-bright-evaluation-rules",
+   "c": "2026-12-31"
   }
  ]
 }
