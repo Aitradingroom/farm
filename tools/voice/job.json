@@ -1,1 +1,15 @@
-{"models": ["gemini-3.8-flash-tts"], "tries": 1, "voice": "Sulafat", "style": "Read this in {language}, native accent, warmly and lightly, like someone telling friends a sweet true story about a young couple; natural speed, soft smile, a little worry in the second line, happy and relieved in the last line. Pause between the paragraphs:", "jobs": [{"id": "cw_fa", "language": "Persian (Iran)", "text": "آن‌ها فقط یک مبل می‌خواستند.\n\nولی اون می‌خواست همه‌ش رو بذاره روی یه معامله.\n\nتا اینکه یه نفر گفت: اول تستش کن!\n\nپول موند. مبل هم اومد."}, {"id": "cw_en", "language": "English", "text": "They only wanted a sofa.\n\nBut he wanted to put it all on one trade.\n\nUntil someone said: test it first!\n\nThe money stayed. And the sofa came."}, {"id": "cw_es", "language": "Spanish (Mexico)", "text": "Solo querían un sofá.\n\nPero él quería ponerlo todo en una sola operación.\n\nHasta que alguien dijo: ¡pruébala primero!\n\nEl dinero se quedó. Y el sofá llegó."}, {"id": "cw_de", "language": "German", "text": "Sie wollten nur ein Sofa.\n\nAber er wollte alles auf einen einzigen Trade setzen.\n\nBis jemand sagte: Teste es zuerst!\n\nDas Geld blieb. Und das Sofa kam."}, {"id": "cw_ar", "language": "Arabic (Modern Standard)", "text": "كانا يريدان أريكة فقط.\n\nلكنه أراد أن يضع كل شيء في صفقة واحدة.\n\nإلى أن قال أحدهم: اختبرها أولًا!\n\nبقي المال. ووصلت الأريكة."}, {"id": "cw_hi", "language": "Hindi", "text": "उन्हें बस एक सोफ़ा चाहिए था।\n\nलेकिन वो सब कुछ एक ही ट्रेड में लगाना चाहता था।\n\nतभी किसी ने कहा: पहले इसे टेस्ट करो!\n\nपैसा बच गया। और सोफ़ा भी आ गया।"}]}
+{
+ "models": [
+  "gemini-3.8-flash-tts"
+ ],
+ "tries": 1,
+ "voice": "Sulafat",
+ "style": "Read this in {language}, native accent, warmly and lightly, like someone telling friends a sweet true story about a young couple; natural speed, soft smile, a little worry in the second line, happy and relieved in the last line. Pause between the paragraphs:",
+ "jobs": [
+  {
+   "id": "cw_hi",
+   "language": "Hindi",
+   "text": "उन्हें बस एक सोफ़ा चाहिए था।\n\nलेकिन वो सब कुछ एक ही ट्रेड में लगाना चाहता था।\n\nतभी किसी ने कहा: पहले इसे टेस्ट करो!\n\nपैसा बच गया। और सोफ़ा भी आ गया।"
+  }
+ ]
+}
